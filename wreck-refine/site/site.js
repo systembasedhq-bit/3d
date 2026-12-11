@@ -107,6 +107,54 @@ const PHONE_SMS = '+15857275050'
     set()
   })
 
+  // full-screen photo viewer: every a.lb on the page, in page order; arrows, swipe, Esc
+  const lbs = $$('a.lb')
+  if (lbs.length) {
+    const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+    const box = document.createElement('div')
+    box.className = 'lbx'
+    box.setAttribute('role', 'dialog')
+    box.setAttribute('aria-modal', 'true')
+    box.setAttribute('aria-label', 'Photo viewer')
+    box.innerHTML = `<figure><img alt=""></figure><div class="bot"><p></p><span></span></div>
+      <button class="x" type="button" aria-label="Close">${ico('M6 6l12 12M18 6L6 18')}</button>
+      <button class="pv" type="button" aria-label="Previous photo">${ico('M15 6l-6 6 6 6')}</button>
+      <button class="nx" type="button" aria-label="Next photo">${ico('M9 6l6 6-6 6')}</button>`
+    ;(document.getElementById('wr-site') || document.body).appendChild(box)
+    const im = $('img', box), cap = $('p', box), cnt = $('span', box)
+    let i = 0, back = null
+    const show = (k) => {
+      i = (k + lbs.length) % lbs.length
+      const a = lbs[i]
+      im.src = a.getAttribute('href')
+      im.alt = a.dataset.cap || ''
+      cap.textContent = a.dataset.cap || ''
+      cnt.textContent = `${i + 1} / ${lbs.length}`
+      new Image().src = lbs[(i + 1) % lbs.length].getAttribute('href')
+    }
+    const open = (k) => { back = document.activeElement; show(k); box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; $('.x', box).focus() }
+    const close = () => { box.classList.remove('on'); document.documentElement.style.overflow = ''; back?.focus() }
+    lbs.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); open(k) }))
+    $('.x', box).addEventListener('click', close)
+    $('.pv', box).addEventListener('click', () => show(i - 1))
+    $('.nx', box).addEventListener('click', () => show(i + 1))
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.tagName === 'FIGURE') close() })
+    document.addEventListener('keydown', (e) => {
+      if (!box.classList.contains('on')) return
+      if (e.key === 'Escape') close()
+      else if (e.key === 'ArrowLeft') show(i - 1)
+      else if (e.key === 'ArrowRight') show(i + 1)
+    })
+    let x0 = null
+    box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX }, { passive: true })
+    box.addEventListener('touchend', (e) => {
+      if (x0 === null) return
+      const dx = e.changedTouches[0].clientX - x0
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1))
+      x0 = null
+    })
+  }
+
   // estimate form
   const form = $('#estimate-form')
   if (form) {

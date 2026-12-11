@@ -35,26 +35,42 @@ node wreck-refine/build.mjs
 
 ```bash
 node wreck-refine/tools/captions.cjs /tmp/cap
-python3 wreck-refine/tools/vsl.py land /tmp/cap
-python3 wreck-refine/tools/vsl.py tall /tmp/cap
+WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/vsl.py land /tmp/cap
+WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/vsl.py tall /tmp/cap
 ```
+
+`WR_FULL` and `WR_ALIGNED` are the photo folders described under Photos, so the video is cut from full-resolution originals.
 
 The script and captions are in `tools/vsl.json`. To use a recorded VSL of the owner, save it as `vsl.mp4` and `vsl-tall.mp4`.
 
 ## GoHighLevel
 
-`ghl/` has one paste-in block per page, built by `node wreck-refine/ghl.mjs <cdn-url>`. Each block loads the site's CSS, JS, photos and videos from jsDelivr, pinned to one commit of the small `wreck-cdn` branch. jsDelivr won't serve this branch, which is over 50 MB.
+`ghl/` has one paste-in block per page. Each block loads the site's CSS, JS, photos and videos from jsDelivr, a free file host that serves files straight from GitHub. jsDelivr won't serve a branch with more than 50 MB of files, so the files are split across small branches of at most 45 MB each: `wreck-cdn`, `wreck-cdn-2` and `wreck-cdn-3`. Each URL is pinned to the commit of the branch that holds the file. `ghl/cdn.json` lists which file is on which branch.
 
 1. In GHL, create a website with one blank page per row in `ghl/pages.json`, using the path shown (`/`, `/services`, `/tree-work`, …). Give each page the title and description from that file under its SEO settings.
 2. On each page, add one full-width section with a single **Custom JS/HTML** element and paste that page's file (`ghl/home.html` for `/`). The code lifts the site to the top of the page and hides GHL's empty wrapper; chat widgets and tracking scripts are left alone.
 3. Estimate form: **Automation → Workflows → new workflow → Inbound Webhook trigger**. Copy its URL into `LEAD_ENDPOINT` at the top of `ghl/estimate.html`. Send one test request, then map the fields in a **Create/Update Contact** action: `name`, `phone`, `email`, `address`, `property`, `services`, `timing`, `contact`, `details`, `source`, `page`. Add an owner notification (SMS or email) and a reply to the lead.
 4. Preview, then publish.
 
-When the site changes: rebuild, copy `site/` onto `wreck-cdn`, commit and push it, then rebuild `ghl/` with the new commit:
+When the site changes, rebuild it, re-pack the branches, push them, then rebuild `ghl/`:
 
 ```bash
-node wreck-refine/ghl.mjs https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@<wreck-cdn-commit>/
+node wreck-refine/build.mjs
 ```
+
+```bash
+node wreck-refine/tools/cdn.mjs /tmp/wr-cdn
+```
+
+```bash
+git push origin wreck-cdn wreck-cdn-2 wreck-cdn-3
+```
+
+```bash
+node wreck-refine/ghl.mjs
+```
+
+Then paste the changed blocks into GHL again.
 
 ## Estimate form outside GHL
 
@@ -62,10 +78,38 @@ Set `LEAD_ENDPOINT` in `site/site.js`, or `window.WR_CONFIG` before it loads. Th
 
 ## Hero film
 
-`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, used on phones) are cut from the client's real before/after photos. A green seam sweeps each wrecked yard into the finished one, and the caption card on the page flips from Wrecked to Refined in sync with it. To re-render it, run `python3 wreck-refine/tools/film.py land` and `… tall` (needs Pillow and ffmpeg).
+`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, used on phones) are cut from the client's real before/after photos. A green seam sweeps each wrecked yard into the finished one, and the caption card on the page flips from Wrecked to Refined in sync with it. To re-render it, run `python3 wreck-refine/tools/film.py land` and `… tall` with `WR_FULL` and `WR_ALIGNED` set as for the VSL (needs Pillow and ffmpeg).
 
 To use real drone or phone footage instead, drop it in under the same file names. If the timing changes, update the `FILM` cut list in `build.mjs` so the caption card matches the footage.
 
 ## Photos
 
-The project photos were cropped from screenshots of the current site, so they are softer than the originals. Swapping in the full-resolution originals under the same file names in `site/media/` makes the whole site sharper.
+All photos come from the client's Drive folder "Landscape photos-2" (281 photos). Each photo on the site is listed in `data.mjs`:
+
+- `photos`: each one's source file, caption and service category.
+- `projects`: the before/after pairs.
+
+Each category page shows its own pairs and photos. The Projects & Gallery page shows them all, grouped by category, and any photo opens full screen.
+
+- **Drag sliders.** Pairs marked `slide: true` were shot from about the same spot. `tools/align.py` lines them up (feature matching) and crops both to the area they share, so the wipe lands cleanly. Pairs taken from different angles sit side by side instead.
+- **Exporting.** `tools/export.py` writes each photo as WebP: `<name>.webp` at up to 2400 px for full-screen covers and 1600 px for the rest, plus `<name>-m.webp` for phones. It also writes `media/manifest.json` (pixel sizes) for the page builder.
+
+To change photos:
+
+1. Convert the originals to full-size JPEGs named after the Drive file (`IMG_1234.jpg`) in one folder (iPhone HEIC needs `pillow-heif`).
+2. Edit `data.mjs`.
+3. Run these:
+
+```bash
+python3 wreck-refine/tools/align.py wreck-refine/tools/pairs.json /path/full /path/aligned
+```
+
+```bash
+python3 wreck-refine/tools/export.py /path/full /path/aligned
+```
+
+```bash
+node wreck-refine/build.mjs
+```
+
+There are no snow photos in the folder yet, so the plow shot from the old site is still in use.

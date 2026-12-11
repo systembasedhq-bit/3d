@@ -1,30 +1,36 @@
 // Builds every page of the Wreck & Refine site into ./site from data.mjs.
 // Run: node wreck-refine/build.mjs
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { biz, categories, projects, gallery, faq } from './data.mjs'
+import { biz, categories, projects, photos, faq } from './data.mjs'
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), 'site')
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-const img = (n, alt, attrs = '') => `<img src="media/${n}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" ${attrs}>`
+// Every photo has its pixel size in media/manifest.json (from tools/export.py); [w,h,mw,mh] where
+// the last two are the phone-sized copy (<name>-m.webp), if one was made.
+const MAN = JSON.parse(readFileSync(join(OUT, 'media', 'manifest.json'), 'utf8'))
+const img = (n, alt, { sizes = '100vw', eager = false, pos = '', cls = '' } = {}) => {
+  const m = MAN[n]
+  if (!m) throw new Error('no manifest entry for ' + n)
+  const set = m[2] ? ` srcset="media/${n}-m.webp ${m[2]}w, media/${n}.webp ${m[0]}w" sizes="${sizes}"` : ''
+  return `<img src="media/${n}.webp"${set} width="${m[0]}" height="${m[1]}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${pos ? ` style="object-position:${pos}"` : ''}${cls ? ` class="${cls}"` : ''}>`
+}
+const catOf = (slug) => categories.find((c) => c.slug === slug)
+const photosIn = (slug) => Object.entries(photos).filter(([, p]) => p[2] === slug)
+const projectsIn = (slug) => Object.entries(projects).filter(([, p]) => p.cat === slug)
 const page = (c) => `${c.slug}.html`
 
 // Hero film cuts (from the film renderer). t/dur in seconds; wipe = seam sweeps wrecked -> refined.
-const FILM = {
-  land: [
-    { t: 0, dur: 4.4, title: 'Side yard → stone path', wipe: true },
-    { t: 4.4, dur: 4.4, title: 'Fence line and siding strip → stone and mulch beds', wipe: true },
-    { t: 8.8, dur: 3.2, title: 'Front bed → fresh mulch and stone', wipe: false },
-    { t: 12, dur: 3.2, title: 'Garden edge → clean mulch line', wipe: false },
-  ],
-  tall: [
-    { t: 0, dur: 4.4, title: 'Fence line → river rock bed', wipe: true },
-    { t: 4.4, dur: 4.4, title: 'Siding strip → mulch bed and shrubs', wipe: true },
-    { t: 8.8, dur: 3.2, title: 'Front bed → fresh mulch and stone', wipe: false },
-    { t: 12, dur: 4.4, title: 'Side yard → stone path', wipe: true },
-  ],
-}
+const FILM_SCENES = [
+    { t: 0, dur: 4.4, title: 'Dead lawn → striped turf', wipe: true },
+    { t: 4.4, dur: 4.4, title: 'Overgrown bed → clean curve', wipe: true },
+    { t: 8.8, dur: 4.4, title: 'Buried driveway → cleared', wipe: true },
+    { t: 13.2, dur: 4.4, title: 'Weedy strip → mulch and boulders', wipe: true },
+    { t: 17.6, dur: 3.2, title: 'Tree work at sundown', wipe: false },
+    { t: 20.8, dur: 3.2, title: 'New front walkway', wipe: false },
+  ]
+const FILM = { land: FILM_SCENES, tall: FILM_SCENES }
 
 const I = {
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -39,31 +45,7 @@ const I = {
   truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
 }
 
-// Cross-section of a driveway build: why the base matters. Drawn, not photographed.
-let secN = 0
-function section(w = 500, h = 400, labels = true) {
-  const id = 'xs' + ++secN
-  const g = h * 0.18, slab = h * 0.16, base = h * 0.24
-  const y1 = g, y2 = y1 + slab, y3 = y2 + base
-  let s = 7
-  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647
-  // one 180px tile of stone and soil, repeated across the width
-  let stones = '', soil = ''
-  for (let i = 0; i < 70; i++) stones += `<ellipse cx="${(rnd() * 180).toFixed(0)}" cy="${(4 + rnd() * (base - 8)).toFixed(0)}" rx="${(3 + rnd() * 5).toFixed(0)}" ry="${(2 + rnd() * 3).toFixed(0)}" fill="${rnd() > 0.5 ? '#8f8a7d' : '#6e6a5f'}"/>`
-  for (let i = 0; i < 40; i++) soil += `<circle cx="${(rnd() * 180).toFixed(0)}" cy="${(rnd() * 120).toFixed(0)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" fill="#4a3a2a"/>`
-  const lx = w - 16
-  const lab = (y, t) => labels ? `<text x="${lx}" y="${y}" text-anchor="end" font-family="DM Sans,system-ui,sans-serif" font-size="${Math.max(14, w * 0.032)}" font-weight="600" fill="#f2f2ee" paint-order="stroke" stroke="#0c0d0b" stroke-width="4">${t}</text>` : ''
-  return `<svg class="xsec" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cross-section of a driveway: concrete slab over a compacted stone base over prepared subgrade">
-<defs><pattern id="${id}s" width="180" height="${base}" patternUnits="userSpaceOnUse" y="${y2}"><rect width="180" height="${base}" fill="#3b3a35"/>${stones}</pattern><pattern id="${id}d" width="180" height="120" patternUnits="userSpaceOnUse" y="${y3}"><rect width="180" height="120" fill="#2e241a"/>${soil}</pattern></defs>
-<rect width="${w}" height="${h}" fill="#1a1c17"/>
-<rect y="${y3}" width="${w}" height="${h - y3}" fill="url(#${id}d)"/>
-<rect y="${y2}" width="${w}" height="${base}" fill="url(#${id}s)"/>
-<rect y="${y1}" width="${w}" height="${slab}" fill="#c9c6bb"/><rect y="${y1}" width="${w}" height="3" fill="#e8e6df"/>
-<line x1="0" y1="${y1 - 1}" x2="${w}" y2="${y1 - 1}" stroke="#5fd03f" stroke-width="3"/>
-${lab(y1 + slab / 2 + 6, 'Concrete slab')}${lab(y2 + base / 2 + 6, 'Compacted stone base')}${lab(y3 + (h - y3) / 2 + 6, 'Graded subgrade')}
-</svg>`
-}
-const catPic = (c, w, h, labels) => (c.photo ? img(c.photo, c.photoAlt) : section(w, h, labels))
+const catPic = (c, o = {}) => img(c.photo, c.photoAlt, { pos: c.pos, ...o })
 
 const megaMenu = () => `<div class="mega" role="region" aria-label="Services">
   <div class="grid">${categories.map((c) => `
@@ -153,18 +135,32 @@ ${footer()}
   console.log('wrote', file, html.length)
 }
 
-const baBlock = (key, open = 50) => {
+// A before/after pair. Pairs shot from the same spot get the drag slider; the rest sit side by side.
+const baBlock = (key, open = 50, sizes = '(max-width: 600px) 100vw, 50vw') => {
   const p = projects[key]
-  return `<figure class="figure${p.wide ? ' wide' : ''}" style="margin:0">
-  <div class="ba">
-    <img src="media/${p.before}.webp" alt="Before: ${esc(p.title)}" loading="lazy">
-    <img class="after" src="media/${p.after}.webp" alt="After: ${esc(p.title)}" loading="lazy">
+  const cat = catOf(p.cat)
+  const cap = `<figcaption><div class="cap"><h3>${esc(p.title)}</h3><a href="${page(cat)}">${esc(cat.name)}</a></div><p>${esc(p.text)}</p></figcaption>`
+  if (!p.slide) return `<figure class="figure pair" style="margin:0">
+  <div class="split">
+    <a class="lb" href="media/ba-${key}-b.webp" data-cap="Before: ${esc(p.title)}">${img(`ba-${key}-b`, `Before: ${p.title}`, { sizes: '(max-width: 600px) 50vw, 25vw' })}<span class="lab b">Wrecked</span></a>
+    <a class="lb" href="media/ba-${key}-a.webp" data-cap="After: ${esc(p.title)}">${img(`ba-${key}-a`, `After: ${p.title}`, { sizes: '(max-width: 600px) 50vw, 25vw' })}<span class="lab a">Refined</span></a>
+  </div>
+  ${cap}
+</figure>`
+  const [w, h] = MAN[`ba-${key}-a`]
+  return `<figure class="figure" style="margin:0">
+  <div class="ba" style="aspect-ratio:${w}/${h}">
+    ${img(`ba-${key}-b`, `Before: ${p.title}`, { sizes })}
+    ${img(`ba-${key}-a`, `After: ${p.title}`, { sizes, cls: 'after' })}
     <input type="range" min="0" max="100" value="${open}" aria-label="Drag to compare before and after: ${esc(p.title)}">
     <span class="seam"></span><span class="lab b">Wrecked</span><span class="lab a">Refined</span>
   </div>
-  <figcaption><div class="cap"><h3>${esc(p.title)}</h3><span>${esc(p.tag)}</span></div><p>${esc(p.text)}</p></figcaption>
+  ${cap}
 </figure>`
 }
+
+// Photo grid. Each photo opens full screen in the viewer (site.js); without JS the link opens the photo.
+const galBlock = (list) => `<div class="gal">${list.map(([slug, [, cap]]) => `<figure><a class="lb ph" href="media/${slug}.webp" data-cap="${esc(cap)}">${img(slug, cap, { sizes: '(max-width: 600px) 50vw, (max-width: 860px) 50vw, 33vw' })}</a><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`
 
 const faqBlock = (title = 'Straight answers.') => `
 <section class="band"><div class="wrap faq">
@@ -181,7 +177,7 @@ const winterBand = () => `
     <div class="opts"><div><b>Seasonal</b><span>On the route all winter</span></div><div><b>Per storm</b><span>Pay for the storms you need</span></div></div>
     <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="estimate.html?s=seasonal-plowing">Request winter service</a><a class="btn ghost" href="snow-plowing.html">Snow plowing details</a></div>
   </div>
-  <div class="pic">${img('plow', 'Black pickup truck with a red plow blade in fresh snow')}</div>
+  <div class="pic">${img('plow', 'Black pickup truck with a red plow blade in fresh snow', { sizes: '(max-width: 860px) 100vw, 45vw' })}</div>
 </div></section>`
 
 /* ---------- Home ---------- */
@@ -203,7 +199,7 @@ doc({
     </div>
     <div class="reel" aria-live="off">
       <div class="row"><span class="state"><i></i><b>Wrecked</b></span><button class="pp" type="button" aria-label="Pause film"></button></div>
-      <div class="t">Side yard → stone path</div>
+      <div class="t">Dead lawn → striped turf</div>
       <div class="ticks"></div>
     </div>
   </div>
@@ -228,7 +224,7 @@ doc({
   <div class="panels-head band"><div class="wrap head2"><div><h2>What we do.</h2><p class="lede">${categories.length} kinds of work, one crew, the owner on every job.</p></div><a class="lnk" href="services.html">All services <span class="arrow">→</span></a></div></div>
   ${categories.map((c) => `
   <article class="panel${c.winter ? ' cold' : ''}">
-    <div class="bg">${catPic(c, 1280, 800, false)}</div>
+    <div class="bg">${catPic(c)}</div>
     <div class="in">
       <a class="name" href="${page(c)}"><h3>${esc(c.name)}</h3></a>
       <p>${esc(c.intro)}</p>
@@ -239,12 +235,12 @@ doc({
 </section>
 
 <section class="band mid"><div class="wrap">
-  <div class="head2"><div><h2>Wrecked, then refined.</h2><p class="lede">Real jobs, same spot, same angle. Drag the green line.</p></div><a class="lnk" href="projects.html">More projects <span class="arrow">→</span></a></div>
-  <div class="bas">${baBlock('sideyard', 42)}${baBlock('fence')}${baBlock('wall')}</div>
+  <div class="head2"><div><h2>Wrecked, then refined.</h2><p class="lede">Real jobs, shot from the same spot before and after. Drag the green line.</p></div><a class="lnk" href="projects.html">All ${Object.keys(projects).length} projects <span class="arrow">→</span></a></div>
+  <div class="bas">${baBlock('lawn', 42, '100vw')}${baBlock('bed')}${baBlock('leaves')}</div>
 </div></section>
 
 <section class="band light"><div class="wrap how">
-  <div class="photo">${img('mulchbed', 'Finished mulch bed with pavers beside a white fence and hydrangeas')}</div>
+  <div class="photo">${img('rig', 'Wreck & Refine dump trailer, pickup and skid steer parked on a job', { sizes: '(max-width: 860px) 100vw, 45vw' })}</div>
   <div>
     <h2>How the work gets done.</h2>
     <p class="lede" style="margin-top:16px">Wreck & Refine is a Rochester landscaping company, and the owner is on every job. We take on the yards people keep putting off (overgrown beds, tired landscaping, properties that need a full reset) and we leave them clean.</p>
@@ -277,7 +273,7 @@ doc({
 <nav class="jump" aria-label="Service categories">${categories.map((c) => `<a href="#${c.slug}">${esc(c.name)}</a>`).join('')}</nav>
 <section class="band"><div class="wrap cats">${categories.map((c) => `
   <article class="catcard" id="${c.slug}">
-    <div class="ph${c.photo ? '' : ' fig'}">${catPic(c, 800, 350, true)}</div>
+    <div class="ph">${catPic(c, { sizes: '(max-width: 860px) 100vw, 50vw' })}</div>
     <div class="bd">
       <h2><a href="${page(c)}">${esc(c.name)}</a></h2>
       <p style="margin:0;color:var(--ink-dim)">${esc(c.intro)}</p>
@@ -292,10 +288,14 @@ ${closer('Not sure what it needs?', 'Describe the problem. The owner will walk i
 /* ---------- Category pages ---------- */
 for (const c of categories) {
   const others = categories.filter((o) => o !== c)
-  const proj = c.project ? `
+  const pr = projectsIn(c.slug).sort((x, y) => (y[1].slide ? 1 : 0) - (x[1].slide ? 1 : 0))
+  const lead = c.project ? [[c.project, projects[c.project]], ...pr.filter(([k]) => k !== c.project)] : pr
+  const ph = photosIn(c.slug)
+  const proj = pr.length || ph.length ? `
 <section class="band mid"><div class="wrap">
-  <div class="head2"><div><h2>From the job file.</h2><p class="lede">A real before and after. Drag the green line.</p></div><a class="lnk" href="projects.html">All projects <span class="arrow">→</span></a></div>
-  <div class="bas solo-proj">${baBlock(c.project)}</div>
+  <div class="head2"><div><h2>From the job file.</h2><p class="lede">${lead.length ? 'Real before and afters from our jobs, then the finished work.' : 'Real photos from our jobs.'} Tap any photo to see it full screen.</p></div><a class="lnk" href="projects.html#${c.slug}">All ${esc(c.name.toLowerCase())} work <span class="arrow">→</span></a></div>
+  ${lead.length ? `<div class="bas${lead.length === 1 ? ' solo-proj' : ''}">${lead.slice(0, 4).map(([k], i) => baBlock(k, 50, i === 0 && projects[k].slide ? '100vw' : undefined)).join('')}</div>` : ''}
+  ${ph.length ? galBlock(ph.slice(0, 9)) : ''}
 </div></section>` : ''
   doc({
     file: page(c),
@@ -303,7 +303,7 @@ for (const c of categories) {
     title: `${c.name} | Wreck & Refine Landscape, Rochester NY`,
     desc: `${c.name} in Rochester and Monroe County: ${c.services.map((s) => s[1].toLowerCase()).join(', ')}.`,
     body: `
-<section class="phead full${c.winter ? ' cold' : ''}"><div class="bg">${catPic(c, 1280, 800, false)}</div><div class="in">
+<section class="phead full${c.winter ? ' cold' : ''}"><div class="bg">${catPic(c, { eager: true })}</div><div class="in">
   <div>
     <div class="crumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>${esc(c.name)}</span></div>
     <h1>${esc(c.name)}.</h1>
@@ -327,26 +327,35 @@ ${closer()}`,
 }
 
 /* ---------- Projects ---------- */
-doc({
-  file: 'projects.html',
-  active: 'projects',
-  title: 'Projects & Gallery | Wreck & Refine Landscape, Rochester NY',
-  desc: 'Before and after landscaping projects from Wreck & Refine in Rochester, NY: stone paths, river rock beds, mulch beds and more.',
-  body: `
+{
+  const slides = Object.entries(projects).filter(([, p]) => p.slide)
+  const groups = categories.filter((c) => !c.winter).map((c) => [c, projectsIn(c.slug).filter(([, p]) => !p.slide), photosIn(c.slug)])
+  doc({
+    file: 'projects.html',
+    active: 'projects',
+    title: 'Projects & Gallery | Wreck & Refine Landscape, Rochester NY',
+    desc: 'Before and after photos from Wreck & Refine jobs around Rochester, NY: cleanups, mulch and stone beds, tree work, lawns and grading, walkways and walls, concrete driveways and power washing.',
+    search: 'Project gallery for a Rochester landscaping company: drag-to-compare before and after sliders, side-by-side before and after pairs and photo grids grouped by service, with a full-screen photo viewer.',
+    body: `
 <section class="phead solo"><div class="in"><div>
   <div class="crumb"><a href="index.html">Home</a><span>/</span><span>Projects & Gallery</span></div>
   <h1>Projects & gallery.</h1>
-  <p class="lede">Same spot, same angle, before and after. Drag the green line across each one.</p>
+  <p class="lede">${Object.keys(projects).length} before and afters and ${Object.keys(photos).length} photos from real jobs, grouped by the kind of work. Tap any photo to see it full screen.</p>
 </div></div></section>
-<section class="band"><div class="wrap">
-  <div class="bas" style="margin-top:0">${baBlock('sideyard', 40)}${baBlock('fence')}${baBlock('wall')}</div>
+<nav class="jump" aria-label="Jump to a kind of work"><a href="#same-spot">Drag to compare</a>${groups.map(([c]) => `<a href="#${c.slug}">${esc(c.name)}</a>`).join('')}</nav>
+<section class="band" id="same-spot"><div class="wrap">
+  <div class="head2"><div><h2>Same spot. Drag the line.</h2><p class="lede">Shot from the same place before and after, lined up so you can wipe between them.</p></div></div>
+  <div class="bas">${slides.map(([k], i) => baBlock(k, 50, i === 0 ? '100vw' : undefined)).join('')}</div>
 </div></section>
-<section class="band mid"><div class="wrap">
-  <div class="head2"><div><h2>Finished work.</h2><p class="lede">More from recent jobs.</p></div></div>
-  <div class="gal">${gallery.map(([n, t, cat]) => `<figure><div class="ph">${img(n, t)}</div><figcaption>${esc(t)}<span>${esc(cat)}</span></figcaption></figure>`).join('')}</div>
-</div></section>
+${groups.map(([c, pr, ph], i) => `
+<section class="band${i % 2 ? '' : ' mid'} group" id="${c.slug}"><div class="wrap">
+  <div class="head2"><div><h2>${esc(c.name)}.</h2><p class="lede">${esc(c.short)}</p></div><a class="lnk" href="${page(c)}">About ${esc(c.name.toLowerCase())} <span class="arrow">→</span></a></div>
+  ${pr.length ? `<div class="pairs">${pr.map(([k]) => baBlock(k)).join('')}</div>` : ''}
+  ${ph.length ? galBlock(ph) : ''}
+</div></section>`).join('')}
 ${closer('Your yard could be next.', 'Send a few details and the owner will be in touch to walk the property.')}`,
-})
+  })
+}
 
 /* ---------- Estimate ---------- */
 doc({

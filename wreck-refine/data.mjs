@@ -18,9 +18,10 @@ export const categories = [
     short: 'Cleanups, mulch, edging, planting and brush.',
     intro:
       'The yard you keep putting off. We clear it out, cut clean edges, lay fresh mulch and leave the beds looking finished, with every bag of debris hauled away.',
-    photo: 'mulchbed',
-    photoAlt: 'Fresh black mulch bed with stepping pavers along a white fence and hydrangeas',
-    project: 'wall',
+    photo: 'bed-after',
+    photoAlt: 'Front bed rebuilt in black mulch with boulders, clean curve along the walk',
+    pos: '50% 60%',
+    project: 'bed',
     services: [
       ['spring-fall-cleanups', 'Spring and fall cleanups', 'Leaves, sticks and winter debris cleared from beds and lawn, perennials cut back and everything hauled off the property.'],
       ['mulch', 'Mulch', 'Beds weeded and edged first, then fresh mulch laid at an even depth so it looks right and holds moisture.'],
@@ -34,16 +35,18 @@ export const categories = [
   {
     slug: 'tree-work',
     name: 'Tree Work',
-    short: 'Trimming, removals, storm cleanup and haul-off.',
+    short: 'Trimming, removals, stump grinding, storm cleanup and haul-off.',
     intro:
       'Limbs over the roof, trees that need to come down, a yard full of storm debris. We cut it back, take it down and haul every piece of it away.',
-    photo: 'trees',
-    photoAlt: 'Dense green tree canopy along a property line',
-    project: null,
+    photo: 'bucket-sunset',
+    photoAlt: 'Bucket truck working on a tree removal at sundown',
+    pos: '50% 40%',
+    project: 'stump',
     services: [
       ['tree-trimming', 'Tree trimming and pruning', 'Limbs cut back off the house, roof, driveway and wires, and trees shaped so they grow in healthy.'],
       ['tree-removal', 'Tree removal', 'Dead, damaged or unwanted trees taken down in sections and cleaned up.'],
       ['storm-cleanup', 'Storm damage cleanup', 'Downed limbs and trees cleared after a storm so the property is usable again.'],
+      ['stump-grinding', 'Stump grinding', 'Stumps ground below grade and the spot topsoiled so the lawn can fill back in.'],
       ['limb-haul-off', 'Limb and brush haul-off', 'Piles of limbs, brush and yard waste loaded up and hauled away.'],
     ],
   },
@@ -53,9 +56,10 @@ export const categories = [
     short: 'Sod, seed, topsoil, grading and drains.',
     intro:
       'Bare patches, soggy corners and water heading for the foundation. We fix the ground first, then put a lawn on it that lasts.',
-    photo: 'lawn',
-    photoAlt: 'Back lawn with fall trees and a shed',
-    project: 'wall',
+    photo: 'lawn-striped',
+    photoAlt: 'Renovated front lawn, thick and striped, in front of a split-level house',
+    pos: '50% 60%',
+    project: 'lawn',
     services: [
       ['sod', 'Sod', 'Ground cleared, graded and rolled, then sod laid tight for a finished lawn on day one.'],
       ['hydroseeding', 'Hydroseeding', 'Seed, mulch and fertilizer sprayed on together in one pass. Good value for larger areas.'],
@@ -72,9 +76,10 @@ export const categories = [
     short: 'Paver patios, walkways, steps and walls.',
     intro:
       'Hardscape done in the right order: dig out, build and compact the base, then lay it straight. A patio or wall is only as good as what is under it.',
-    photo: 'path-after',
-    photoAlt: 'Stone walkway with square stepping pavers between a house and a wood fence',
-    project: 'sideyard',
+    photo: 'walk-finished',
+    photoAlt: 'Finished front walkway curving between a lawn and planted beds',
+    pos: '50% 60%',
+    project: 'wallbed',
     services: [
       ['paver-patios-walkways', 'Paver patios and walkways', 'Excavated, base built and compacted, pavers laid to line and locked in with edging.'],
       ['flagstone-steps', 'Flagstone steps', 'Natural stone steps set solid so a slope is easy and safe to walk.'],
@@ -88,9 +93,10 @@ export const categories = [
     short: 'Concrete drives, walks, slabs, gravel and stone pads.',
     intro:
       'Driveways, walks and pads built on a base that is compacted properly, so they stay flat and drain the way they should.',
-    photo: null,
-    figure: 'section',
-    project: 'fence',
+    photo: 'concrete-drive',
+    photoAlt: 'New concrete driveway with a decorative border at a new-build house',
+    pos: '50% 62%',
+    project: null,
     services: [
       ['concrete-driveways', 'Concrete driveways', 'Formed, poured and finished on a compacted stone base.'],
       ['sidewalks-slabs', 'Sidewalks and slabs', 'Front walks, side paths and pads for sheds, grills and equipment.'],
@@ -104,9 +110,10 @@ export const categories = [
     short: 'Power washing, gutters and mailboxes.',
     intro:
       'The jobs that keep a property looking cared for between the big projects, handled by the same crew that does the landscaping.',
-    photo: 'deck',
-    photoAlt: 'Clean grey deck stairs leading down into a garden',
-    project: null,
+    photo: 'im-dirty',
+    photoAlt: 'Power washer writing I am dirty into a grimy concrete walk',
+    pos: '50% 52%',
+    project: 'deck',
     services: [
       ['power-washing', 'Power washing', 'Siding, decks, walks, patios and fences washed back to clean.'],
       ['gutter-cleanouts', 'Gutter cleanouts', 'Gutters and downspouts cleared out so water goes where it should.'],
@@ -119,10 +126,11 @@ export const categories = [
     short: 'Seasonal plowing and shoveling add-ons.',
     intro:
       'Rochester winters, handled. Get on the route for the season or call us per storm, for homes and commercial lots.',
+        winter: true,
     photo: 'plow',
     photoAlt: 'Black pickup truck with a red plow blade in fresh snow',
+    pos: '50% 50%',
     project: null,
-    winter: true,
     services: [
       ['seasonal-plowing', 'Seasonal plowing', 'On the route all winter. Driveways and lots cleared after every qualifying snowfall.'],
       ['per-storm-plowing', 'Per-storm plowing', 'No season commitment: pay for the storms you need us for.'],
@@ -131,40 +139,114 @@ export const categories = [
   },
 ]
 
-// Real jobs from the client's site. Before/after pairs share their framing.
-export const projects = {
-  sideyard: {
-    title: 'Side yard → stone path',
-    tag: 'Landscape remodel',
-    text: 'Weeds and ruts between the house and fence, cleared and rebuilt as a decorative stone walkway with stepping pavers.',
-    before: 'sideyard-before',
-    after: 'sideyard-after',
-    wide: true,
-  },
-  fence: {
-    title: 'Fence line → river rock bed',
-    tag: 'Stone & edging',
-    text: 'An overgrown strip along the pool fence, cleared out and rebuilt with river rock, a raised border and a paver path.',
-    before: 'fence-before',
-    after: 'fence-after',
-  },
-  wall: {
-    title: 'Siding strip → mulch bed',
-    tag: 'Beds & mulch',
-    text: 'A patchy strip along the siding turned into a clean black mulch bed with shrubs and a sharp lawn edge.',
-    before: 'wall-before',
-    after: 'wall-after',
-  },
+// Photos from the job files (Drive folder "Landscape photos-2").
+// slug: [source photo, caption, category slug]. tools/export.py turns each into media/<slug>.webp
+// (+ media/<slug>-m.webp for phones). Order inside a category = order on the page.
+export const photos = {
+  // Landscaping & Cleanups
+  'bed-after': ['IMG_1443', 'Front bed rebuilt: black mulch, boulders, clean curve along the walk', 'landscaping-cleanups'],
+  'backyard-bed': ['IMG_1079', 'Backyard bed along a white fence, edged and planted', 'landscaping-cleanups'],
+  'townhouse-mulch': ['IMG_1168', 'Fresh black mulch and boulders at a townhouse entry', 'landscaping-cleanups'],
+  'porch-planting': ['IMG_1126', 'New porch bed: plantings, stone edge and solar lights', 'landscaping-cleanups'],
+  'paver-edged-bed': ['IMG_0663', 'Mulch bed with a paver block border and red maple', 'landscaping-cleanups'],
+  'storefront-bed': ['IMG_0924', 'Commercial storefront strip, replanted in stone', 'landscaping-cleanups'],
+  'office-lawn-bed': ['IMG_1449', 'Office frontage: shrubs, mulch line and lawn', 'landscaping-cleanups'],
+  'pool-deck-stone': ['IMG_0384', 'Bare dirt under a pool deck, finished in stone with edging', 'landscaping-cleanups'],
+  'tree-ring-commercial': ['IMG_0233', 'Tree ring in black mulch on a commercial lawn', 'landscaping-cleanups'],
+  'tree-ring-edged': ['IMG_0616', 'Tree ring with new edging and fresh mulch', 'landscaping-cleanups'],
+  'colonial-beds': ['IMG_1165', 'Front beds and walk, mulched and edged', 'landscaping-cleanups'],
+  'land-clearing': ['IMG_3250', 'Wooded lot cleared, stumps pulled', 'landscaping-cleanups'],
+  'lot-cleared': ['IMG_0110', 'Overgrown lot opened back up', 'landscaping-cleanups'],
+  // Tree Work
+  'bucket-sunset': ['IMG_2452', 'Bucket truck on a removal at sundown', 'tree-work'],
+  'bucket-truck': ['IMG_0770', 'Bucket truck set up for trimming over the driveway', 'tree-work'],
+  'tree-takedown': ['IMG_0266', 'Big tree coming down in sections from the bucket', 'tree-work'],
+  'climber-cut': ['IMG_0271', 'Cutting from the bucket, sawdust flying', 'tree-work'],
+  'trunk-logs': ['IMG_0272', 'Trunk bucked into logs for haul-off', 'tree-work'],
+  'spruce-down': ['IMG_0273', 'Downed spruces cut up and cleared', 'tree-work'],
+  'loader-tree': ['IMG_0277', 'Loader carrying a tree out, root ball and all', 'tree-work'],
+  'tree-topped': ['IMG_0274', 'Tree topped and limbed before the final cut', 'tree-work'],
+  'storm-shed': ['IMG_0107', 'Storm damage: trees down across a shed', 'tree-work'],
+  // Lawns, Grading & Drainage
+  'lawn-striped': ['IMG_7989', 'Front lawn renovated: thick, green and striped', 'lawns-grading-drainage'],
+  'graded-yard': ['IMG_0576', 'Backyard graded and topsoiled for new lawn', 'lawns-grading-drainage'],
+  'grading-tractor': ['IMG_1042', 'Front yard stripped and graded', 'lawns-grading-drainage'],
+  'graded-side': ['IMG_0572', 'Side yard graded smooth, ready for seed', 'lawns-grading-drainage'],
+  'french-drain': ['IMG_0904', 'French drain trench cut through a wet lawn', 'lawns-grading-drainage'],
+  'drain-trench-house': ['IMG_0363', 'Drain trench dug along the foundation', 'lawns-grading-drainage'],
+  'topsoil-strip': ['IMG_1605', 'Topsoil laid along the house, raked out', 'lawns-grading-drainage'],
+  'island-topsoil': ['IMG_1416', 'Parking lot island filled with topsoil', 'lawns-grading-drainage'],
+  // Patios, Pavers & Retaining Walls
+  'walk-curve': ['IMG_1626', 'Curved front walk with a charcoal border', 'patios-pavers-retaining-walls'],
+  'walk-finished': ['IMG_1537', 'Finished front walkway, beds tucked in along it', 'patios-pavers-retaining-walls'],
+  'walk-border': ['IMG_1628', 'Walkway from the drive to the door', 'patios-pavers-retaining-walls'],
+  'paver-walk-stone': ['80203756096__A36101D8-4C2C-4745-BB65-DC86596B7886', 'Paver walk with a dark border and fresh beds', 'patios-pavers-retaining-walls'],
+  'stonehouse-walk': ['IMG_0752', 'Paver walk and curved seat walls at a stone house', 'patios-pavers-retaining-walls'],
+  'paver-patio': ['IMG_0383', 'Grey paver patio with seat wall, ready for dinner', 'patios-pavers-retaining-walls'],
+  'seat-wall': ['IMG_1631', 'Block seat wall along a new porch, base compacted', 'patios-pavers-retaining-walls'],
+  'porch-wall': ['IMG_0401', 'Block wall wrapping a new front porch', 'patios-pavers-retaining-walls'],
+  'laying-pavers': ['IMG_0560', 'Laying large pavers at the front entry', 'patios-pavers-retaining-walls'],
+  'screeding': ['IMG_1573', 'Screeding the bedding layer before the pavers go down', 'patios-pavers-retaining-walls'],
+  'base-prep': ['IMG_0558', 'Base dug out and leveled along the house', 'patios-pavers-retaining-walls'],
+  'paver-circle': ['IMG_0647', 'Paver landing and fresh bed at the back door', 'patios-pavers-retaining-walls'],
+  'tan-walk': ['IMG_0690-1', 'Tan walkway along a stone house', 'patios-pavers-retaining-walls'],
+  // Concrete & Stone Driveways
+  'concrete-drive': ['IMG_0068', 'New concrete driveway with a decorative border', 'concrete-stone-driveways'],
+  'concrete-drive-wide': ['IMG_0066', 'Driveway poured and finished to the street', 'concrete-stone-driveways'],
+  'drive-stamped-border': ['IMG_0612', 'Driveway with a stamped border at a brick garage', 'concrete-stone-driveways'],
+  'drive-slab': ['IMG_0613', 'Broom-finished slab meeting the stamped border', 'concrete-stone-driveways'],
+  'stamped-walk-door': ['IMG_0666', 'Stamped concrete walk to the front door', 'concrete-stone-driveways'],
+  'stamped-walk-curve': ['IMG_0667', 'Curved stamped concrete walkway', 'concrete-stone-driveways'],
+  'stamped-patio': ['IMG_0668', 'Stamped and sealed slate-pattern walk', 'concrete-stone-driveways'],
+  'stamped-tan': ['IMG_1410', 'Tan stamped walk and round step', 'concrete-stone-driveways'],
+  'barn-slab': ['IMG_0662', 'Concrete slab poured in a pole barn', 'concrete-stone-driveways'],
+  'forms-set': ['IMG_0261', 'Forms set on compacted stone before the pour', 'concrete-stone-driveways'],
+  // Property Maintenance
+  'im-dirty': ['IMG_1340', 'What a power washer finds on a walk', 'property-maintenance'],
+  'drive-half-washed': ['IMG_0355', 'Driveway halfway through a wash', 'property-maintenance'],
+  'drive-washed': ['IMG_0356', 'Driveway washed back to clean', 'property-maintenance'],
+  'deck-washing': ['IMG_0583', 'Deck boards being washed', 'property-maintenance'],
+  'smiley': ['IMG_1333', 'Proof the dirt is real', 'property-maintenance'],
+  'walk-washed': ['IMG_0352', 'Front walk washed, beds mulched', 'property-maintenance'],
+  'pavilion-wash': ['IMG_0577', 'Pavilion slab mid-wash', 'property-maintenance'],
+  'patio-washed': ['IMG_1353', 'Concrete patio, washed', 'property-maintenance'],
+  'mossy-gutter': ['IMG_1646', 'Gutters full and roof mossed over: next on the list', 'property-maintenance'],
+  // Crew
+  'rig': ['IMG_0806', 'Dump trailer, pickup and skid steer on site', null],
 }
 
-export const gallery = [
-  ['frontbed', 'Front bed: fresh mulch, stone accents', 'Landscaping & Cleanups'],
-  ['mulchbed', 'Garden edge: clean mulch line and pavers', 'Landscaping & Cleanups'],
-  ['path-after', 'Side yard stone path, finished', 'Patios, Pavers & Retaining Walls'],
-  ['deck', 'Deck stairs, washed', 'Property Maintenance'],
-  ['lawn', 'Back lawn, fall', 'Lawns, Grading & Drainage'],
-  ['fence-after', 'River rock bed and paver path by the pool', 'Landscaping & Cleanups'],
-]
+// Before and after pairs. slide: true = shot from the same spot, aligned for the drag slider
+// (tools/align.py). Otherwise shown side by side.
+export const projects = {
+  lawn: { title: 'Dead lawn → striped turf', cat: 'lawns-grading-drainage', text: 'A burnt-out front lawn, renovated into thick green turf. Same yard, same spot on the street.', before: 'IMG_6771', after: 'IMG_7989', slide: true },
+  bed: { title: 'Overgrown bed → clean curve', cat: 'landscaping-cleanups', text: 'Weeds and tall grass pulled out of the front bed, edged in a clean curve and finished in black mulch with boulders.', before: 'IMG_1435', after: 'IMG_1443', slide: true },
+  leaves: { title: 'Buried driveway → cleared', cat: 'landscaping-cleanups', text: 'A fall cleanup: a driveway under a foot of leaves, blown out and hauled off.', before: 'IMG_1490', after: 'IMG_2403', slide: true },
+  commercial: { title: 'Weedy strip → mulch and boulders', cat: 'landscaping-cleanups', text: 'A weedy strip along a commercial building, cleared and finished in black mulch with boulders.', before: 'IMG_1421', after: 'IMG_1466', slide: true },
+  colonial: { title: 'Front of the house, reset', cat: 'landscaping-cleanups', text: 'Overgrown conifers out, new plantings in and every bed refreshed across the whole front.', before: 'IMG_1269', after: 'IMG_1270', slide: true },
+  stone: { title: 'Faded stone → fresh red stone', cat: 'landscaping-cleanups', text: 'Tired grey stone between the shrubs replaced with fresh red stone and a clean lawn edge.', before: 'IMG_0362', after: 'IMG_0361', slide: true },
+  walkedge: { title: 'Messy edge → mulch strip', cat: 'landscaping-cleanups', text: 'Leaves and debris along the walk cleared out and finished as a crisp black mulch strip.', before: 'IMG_0408', after: 'IMG_0409', slide: true },
+  maple: { title: 'Red maple bed refresh', cat: 'landscaping-cleanups', text: 'Faded mulch around a red maple, re-edged and topped with fresh black mulch.', before: 'IMG_0378', after: 'IMG_0379' },
+  birch: { title: 'Birch bed, re-mulched', cat: 'landscaping-cleanups', text: 'A weedy bed under a birch, cleaned out and finished behind a stone border.', before: 'IMG_0348', after: 'IMG_0349' },
+  rock: { title: 'Weedy bed → river rock', cat: 'landscaping-cleanups', text: 'Weeds out around a Japanese maple, edging in and river rock down.', before: 'IMG_0370', after: 'IMG_0371' },
+  patio: { title: 'Dead grasses → river rock and mulch', cat: 'landscaping-cleanups', text: 'Dead ornamental grass by the patio cleared and rebuilt with river rock, boulders and black mulch.', before: 'IMG_0022', after: 'IMG_0172' },
+  treering: { title: 'Tree ring, planted', cat: 'landscaping-cleanups', text: 'A weedy ring between two trees, cleaned up, planted and mulched.', before: 'IMG_0426', after: 'IMG_0427' },
+  hedge: { title: 'Parking lot bed → boxwood hedge', cat: 'landscaping-cleanups', text: 'Weeds along a commercial building replaced with a boxwood hedge in fresh mulch.', before: 'IMG_0304', after: 'IMG_0309' },
+  boxwood: { title: 'Overgrown shrubs → boxwoods', cat: 'landscaping-cleanups', text: 'Oversized conifers off the front of the house, new boxwoods in fresh mulch along the paver walk.', before: 'IMG_1267', after: 'IMG_1268' },
+  ring: { title: 'Flagpole ring', cat: 'landscaping-cleanups', text: 'A loose stone ring reset tight and filled with black mulch.', before: 'IMG_0306', after: 'IMG_0307' },
+  fall: { title: 'Fall cleanup', cat: 'landscaping-cleanups', text: 'A big lawn under leaves, cleared down to the grass.', before: 'IMG_1744', after: 'IMG_1753' },
+  hillside: { title: 'Hillside leaf cleanup', cat: 'landscaping-cleanups', text: 'A leaf-covered slope blown clean and hauled off.', before: 'IMG_0366', after: 'IMG_0367' },
+  brush: { title: 'Fence line brush clearing', cat: 'landscaping-cleanups', text: 'Brush and saplings cut out along a commercial fence line, down to bare ground.', before: 'IMG_0995', after: 'IMG_1015' },
+  path: { title: 'Overgrowth → a walkable path', cat: 'landscaping-cleanups', text: 'Overgrowth cut back along a fence until there was a path again.', before: 'IMG_5480', after: 'IMG_5490' },
+  wallbed: { title: 'Loose stones → stacked stone wall', cat: 'patios-pavers-retaining-walls', text: 'A tired island bed with a stump, rebuilt behind a stacked fieldstone wall with a new tree.', before: 'IMG_1265', after: 'IMG_1266' },
+  walkwall: { title: 'Driveway bed → stone wall', cat: 'patios-pavers-retaining-walls', text: 'Dead grasses and loose stone along the paver walk, rebuilt as a stacked stone wall bed.', before: 'IMG_1275', after: 'IMG_1276' },
+  stonehouse: { title: 'Bare front → wall and paver walk', cat: 'patios-pavers-retaining-walls', text: 'A stone house with a dirt front yard: block walls first, then a paver walk between them.', before: 'IMG_0405', after: 'IMG_0752' },
+  lawn2: { title: 'Brown lawn → new grass', cat: 'lawns-grading-drainage', text: 'Stripped, graded and reseeded. The same lawn a season later.', before: 'IMG_1039', after: 'IMG_1043' },
+  island: { title: 'Rubble → topsoil', cat: 'lawns-grading-drainage', text: 'A parking lot island full of rubble, cleaned out and filled with topsoil.', before: 'IMG_1415', after: 'IMG_1416' },
+  stump: { title: 'Stump ground out', cat: 'tree-work', text: 'Stumps ground below grade and the spots topsoiled back into the lawn.', before: 'IMG_0268', after: 'IMG_0269' },
+  deck: { title: 'Deck stairs, washed', cat: 'property-maintenance', text: 'Grey, grimy stairs washed back to clean boards.', before: 'IMG_0479', after: 'IMG_0480' },
+  pavers: { title: 'Paver patio, washed', cat: 'property-maintenance', text: 'Dark, stained pavers washed back to their real color.', before: 'IMG_0424', after: 'IMG_0425' },
+  gutter: { title: 'Gutter face, washed', cat: 'property-maintenance', text: 'Black streaks off the gutter face and fascia.', before: 'IMG_0185', after: 'IMG_0186' },
+}
 
 // Only facts the business states on its own site.
 export const faq = [

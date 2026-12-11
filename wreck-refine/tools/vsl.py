@@ -1,25 +1,24 @@
 # Renders the captioned VSL from job photos + caption PNGs (from captions.cjs).
-# Usage: python3 vsl.py land|tall <captions-dir>
+# Usage: WR_FULL=.. WR_ALIGNED=.. python3 vsl.py land|tall <captions-dir>
 import sys, os, json, shutil, subprocess
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 HERE=os.path.dirname(os.path.abspath(__file__))
-M=os.path.join(HERE,'..','site','media')+'/'
+from src import load, M
 orient, CAP = sys.argv[1], sys.argv[2]
-W,H=(1280,720) if orient=='land' else (720,1280)
+W,H=(1920,1080) if orient=='land' else (1080,1920)
 FPS=30; XF=.5
 scenes=json.load(open(os.path.join(HERE,'vsl.json')))
-def load(n): return Image.open(M+n+'.webp').convert('RGB')
-def fit(im):
+def fit(im,f=(.5,.5)):
     r=W/H; w,h=im.size
     cw,ch=(h*r,h) if w/h>r else (w,w/r)
-    x=(w-cw)/2; y=(h-ch)/2
+    x=max(0,min(w-cw,f[0]*w-cw/2)); y=max(0,min(h-ch,f[1]*h-ch/2))
     return im.crop((int(x),int(y),int(x+cw),int(y+ch)))
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
-dark_bg={0:'sideyard-before',1:'sideyard-after',10:'frontbed'}
 for i,s in enumerate(scenes):
-    if s.get('before'): s['B']=fit(load(s['before'])); s['A']=fit(load(s['after']))
+    f=tuple(s.get('focusTall' if orient=='tall' else 'focus') or s.get('focus') or (.5,.5))
+    if s.get('before'): s['B']=fit(load(s['before']),f); s['A']=fit(load(s['after']),f)
     else:
-        n=s.get('bg') or dark_bg[i]; im=fit(load(n))
+        n=s.get('bg') or s['dark']; im=fit(load(n),f)
         if not s.get('bg'): im=ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(2))).enhance(.32)
         s['A']=im
     s['caps']=[Image.open(f'{CAP}/{orient}-{i}{v}.png').convert('RGBA') for v in 'ab' if os.path.exists(f'{CAP}/{orient}-{i}{v}.png')]
@@ -64,7 +63,7 @@ for f in range(n):
     if i==0 and lt<.6: img=Image.blend(black,img,ease(lt/.6))
     img.save(f'{tmp}/{f:04d}.jpg',quality=90)
 out=M+('vsl.mp4' if orient=='land' else 'vsl-tall.mp4')
-subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(FPS),'-i',f'{tmp}/%04d.jpg','-c:v','libx264','-preset','slow','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart','-an',out],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(FPS),'-i',f'{tmp}/%04d.jpg','-c:v','libx264','-preset','veryslow','-crf','32','-tune','film','-pix_fmt','yuv420p','-movflags','+faststart','-an',out],check=True)
 # poster: the opening title card
 Image.open(f'{tmp}/{int(2.0*FPS):04d}.jpg').save(M+('vsl-poster.webp' if orient=='land' else 'vsl-poster-tall.webp'),quality=82)
 print(orient,round(T,1),'s',os.path.getsize(out)//1024,'KB')

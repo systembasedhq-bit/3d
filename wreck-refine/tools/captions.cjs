@@ -24,7 +24,7 @@ body{font-family:'DM Sans',sans-serif;color:#f2f2ee;position:relative}
 ;(async () => {
   const b = await chromium.launch()
   for (const [W, H, tag] of [[1280, 720, 'land'], [720, 1280, 'tall']]) {
-    const p = await b.newPage({ viewport: { width: W, height: H } })
+    const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5 }) // 1920x1080 / 1080x1920 PNGs
     for (let i = 0; i < scenes.length; i++) {
       const s = scenes[i]
       const cls = s.end ? 'end' : s.pos === 'center' ? 'center' : s.winter ? 'winter' : ''
