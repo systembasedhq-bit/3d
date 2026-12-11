@@ -346,7 +346,7 @@ fieldset{border:0;padding:0;margin:0}
 .player .disc{display:grid;place-items:center;width:76px;height:76px;flex:none;border-radius:50%;background:var(--green);color:#0c0d0b;box-shadow:0 0 0 10px rgba(95,208,63,.25);transition:transform .2s,box-shadow .2s}
 .player .disc svg{width:32px;height:32px;margin-left:4px}
 .player .play:hover .disc{transform:scale(1.06);box-shadow:0 0 0 16px rgba(95,208,63,.2)}
-.player .lbl{align-self:center;padding:8px 14px;background:rgba(12,13,11,.75);border-radius:3px}
+.player .lbl{margin-bottom:20px;padding:8px 14px;background:rgba(12,13,11,.75);border-radius:3px}
 .player.on .play{display:none}
 .player .fs{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:rgba(12,13,11,.7);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .player .fs svg{width:20px;height:20px}

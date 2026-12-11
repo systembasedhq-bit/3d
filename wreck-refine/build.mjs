@@ -40,20 +40,24 @@ const I = {
 }
 
 // Cross-section of a driveway build: why the base matters. Drawn, not photographed.
+let secN = 0
 function section(w = 500, h = 400, labels = true) {
+  const id = 'xs' + ++secN
   const g = h * 0.18, slab = h * 0.16, base = h * 0.24
   const y1 = g, y2 = y1 + slab, y3 = y2 + base
-  let stones = '', s = 7
+  let s = 7
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647
-  for (let i = 0; i < Math.round(w * 0.5); i++) stones += `<ellipse cx="${(rnd() * w).toFixed(1)}" cy="${(y2 + 4 + rnd() * (base - 8)).toFixed(1)}" rx="${(3 + rnd() * 5).toFixed(1)}" ry="${(2 + rnd() * 3).toFixed(1)}" fill="${rnd() > 0.5 ? '#8f8a7d' : '#6e6a5f'}"/>`
-  let soil = ''
-  for (let i = 0; i < Math.round(w * 0.35); i++) soil += `<circle cx="${(rnd() * w).toFixed(1)}" cy="${(y3 + 6 + rnd() * (h - y3 - 8)).toFixed(1)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" fill="#4a3a2a"/>`
+  // one 180px tile of stone and soil, repeated across the width
+  let stones = '', soil = ''
+  for (let i = 0; i < 70; i++) stones += `<ellipse cx="${(rnd() * 180).toFixed(0)}" cy="${(4 + rnd() * (base - 8)).toFixed(0)}" rx="${(3 + rnd() * 5).toFixed(0)}" ry="${(2 + rnd() * 3).toFixed(0)}" fill="${rnd() > 0.5 ? '#8f8a7d' : '#6e6a5f'}"/>`
+  for (let i = 0; i < 40; i++) soil += `<circle cx="${(rnd() * 180).toFixed(0)}" cy="${(rnd() * 120).toFixed(0)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" fill="#4a3a2a"/>`
   const lx = w - 16
   const lab = (y, t) => labels ? `<text x="${lx}" y="${y}" text-anchor="end" font-family="DM Sans,system-ui,sans-serif" font-size="${Math.max(14, w * 0.032)}" font-weight="600" fill="#f2f2ee" paint-order="stroke" stroke="#0c0d0b" stroke-width="4">${t}</text>` : ''
   return `<svg class="xsec" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cross-section of a driveway: concrete slab over a compacted stone base over prepared subgrade">
+<defs><pattern id="${id}s" width="180" height="${base}" patternUnits="userSpaceOnUse" y="${y2}"><rect width="180" height="${base}" fill="#3b3a35"/>${stones}</pattern><pattern id="${id}d" width="180" height="120" patternUnits="userSpaceOnUse" y="${y3}"><rect width="180" height="120" fill="#2e241a"/>${soil}</pattern></defs>
 <rect width="${w}" height="${h}" fill="#1a1c17"/>
-<rect y="${y3}" width="${w}" height="${h - y3}" fill="#2e241a"/>${soil}
-<rect y="${y2}" width="${w}" height="${base}" fill="#3b3a35"/>${stones}
+<rect y="${y3}" width="${w}" height="${h - y3}" fill="url(#${id}d)"/>
+<rect y="${y2}" width="${w}" height="${base}" fill="url(#${id}s)"/>
 <rect y="${y1}" width="${w}" height="${slab}" fill="#c9c6bb"/><rect y="${y1}" width="${w}" height="3" fill="#e8e6df"/>
 <line x1="0" y1="${y1 - 1}" x2="${w}" y2="${y1 - 1}" stroke="#5fd03f" stroke-width="3"/>
 ${lab(y1 + slab / 2 + 6, 'Concrete slab')}${lab(y2 + base / 2 + 6, 'Compacted stone base')}${lab(y3 + (h - y3) / 2 + 6, 'Graded subgrade')}
