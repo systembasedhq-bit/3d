@@ -1,0 +1,13 @@
+[
+  {"bg": null, "dur": 3.2, "big": "Wreck the mess.", "pos": "center"},
+  {"bg": null, "dur": 3.0, "big": "Refine the rest.", "pos": "center", "green": true},
+  {"before": "sideyard-before", "after": "sideyard-after", "dur": 6.0, "small": "That side yard you keep putting off?", "big": "We take it down to the dirt.", "big2": "Then build it back right."},
+  {"before": "fence-before", "after": "fence-after", "dur": 6.0, "small": "Overgrown beds. Tired stone.", "big": "Cleared, edged, rebuilt."},
+  {"before": "wall-before", "after": "wall-after", "dur": 6.0, "small": "Bare strips and patchy edges", "big": "Fresh mulch. Clean lines."},
+  {"bg": "frontbed", "dur": 4.6, "small": "Mulch · stone · pavers · lawns · drainage · trees", "big": "One crew does it all."},
+  {"bg": "mulchbed", "dur": 4.6, "small": "Owner-operated", "big": "The owner is on every job."},
+  {"bg": "path-after", "dur": 4.6, "small": "We walk it with you", "big": "A straight quote. No runaround."},
+  {"bg": "deck", "dur": 4.2, "small": "When we leave", "big": "Debris gone. Walks swept."},
+  {"bg": "plow", "dur": 4.2, "small": "Rochester winters", "big": "We plow too.", "winter": true},
+  {"bg": null, "dur": 5.0, "end": true, "big": "Wreck the mess.", "big2": "Refine the rest."}
+]

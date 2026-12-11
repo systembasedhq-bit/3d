@@ -6,9 +6,10 @@ Static, multi-page site for Wreck & Refine Landscape LLC (Rochester, NY). No fra
 
 | Page | File |
 | --- | --- |
-| Home (hero film, services index, before/after, winter band, answers) | `site/index.html` |
+| Home (hero film, VSL, full-screen service panels, before/after, winter band, answers) | `site/index.html` |
 | All Services (the **Services** nav link) | `site/services.html` |
 | Landscaping & Cleanups | `site/landscaping-cleanups.html` |
+| Tree Work | `site/tree-work.html` |
 | Lawns, Grading & Drainage | `site/lawns-grading-drainage.html` |
 | Patios, Pavers & Retaining Walls | `site/patios-pavers-retaining-walls.html` |
 | Concrete & Stone Driveways | `site/concrete-stone-driveways.html` |
@@ -28,9 +29,36 @@ All copy, services and projects live in `data.mjs`. After you change it, rebuild
 node wreck-refine/build.mjs
 ```
 
-## Hooking the estimate form to the CRM
+## The VSL
 
-Paste an inbound webhook URL (GoHighLevel, Zapier, Make…) into `LEAD_ENDPOINT` at the top of `site/site.js`. The form POSTs JSON: name, phone, email, address, property, timing, contact, services[] and details. With no endpoint set, the form builds the request and gives the visitor a one-tap button to text it to (585) 727-5050.
+`site/media/vsl.mp4` (16:9) and `vsl-tall.mp4` (9:16, phones) are a 51-second captioned video, "Wreck the mess. Refine the rest.", cut from the job photos. Re-render with:
+
+```bash
+node wreck-refine/tools/captions.cjs /tmp/cap
+python3 wreck-refine/tools/vsl.py land /tmp/cap
+python3 wreck-refine/tools/vsl.py tall /tmp/cap
+```
+
+The script and captions are in `tools/vsl.json`. To use a recorded VSL of the owner, save it as `vsl.mp4` and `vsl-tall.mp4`.
+
+## GoHighLevel
+
+`ghl/` has one paste-in block per page, built by `node wreck-refine/ghl.mjs <cdn-url>`. Each block loads the site's CSS, JS, photos and videos from jsDelivr, pinned to one commit of the small `wreck-cdn` branch. jsDelivr won't serve this branch, which is over 50 MB.
+
+1. In GHL, create a website with one blank page per row in `ghl/pages.json`, using the path shown (`/`, `/services`, `/tree-work`, …). Give each page the title and description from that file under its SEO settings.
+2. On each page, add one full-width section with a single **Custom JS/HTML** element and paste that page's file (`ghl/home.html` for `/`). The code lifts the site to the top of the page and hides GHL's empty wrapper; chat widgets and tracking scripts are left alone.
+3. Estimate form: **Automation → Workflows → new workflow → Inbound Webhook trigger**. Copy its URL into `LEAD_ENDPOINT` at the top of `ghl/estimate.html`. Send one test request, then map the fields in a **Create/Update Contact** action: `name`, `phone`, `email`, `address`, `property`, `services`, `timing`, `contact`, `details`, `source`, `page`. Add an owner notification (SMS or email) and a reply to the lead.
+4. Preview, then publish.
+
+When the site changes: rebuild, copy `site/` onto `wreck-cdn`, commit and push it, then rebuild `ghl/` with the new commit:
+
+```bash
+node wreck-refine/ghl.mjs https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@<wreck-cdn-commit>/
+```
+
+## Estimate form outside GHL
+
+Set `LEAD_ENDPOINT` in `site/site.js`, or `window.WR_CONFIG` before it loads. The form sends one form-encoded POST: no CORS preflight, and it works with GHL inbound webhooks. With no endpoint set, the form builds the request and gives the visitor a one-tap button to text it to (585) 727-5050.
 
 ## Hero film
 

@@ -32,6 +32,22 @@ export const categories = [
     ],
   },
   {
+    slug: 'tree-work',
+    name: 'Tree Work',
+    short: 'Trimming, removals, storm cleanup and haul-off.',
+    intro:
+      'Limbs over the roof, trees that need to come down, a yard full of storm debris. We cut it back, take it down and haul every piece of it away.',
+    photo: 'trees',
+    photoAlt: 'Dense green tree canopy along a property line',
+    project: null,
+    services: [
+      ['tree-trimming', 'Tree trimming and pruning', 'Limbs cut back off the house, roof, driveway and wires, and trees shaped so they grow in healthy.'],
+      ['tree-removal', 'Tree removal', 'Dead, damaged or unwanted trees taken down in sections and cleaned up.'],
+      ['storm-cleanup', 'Storm damage cleanup', 'Downed limbs and trees cleared after a storm so the property is usable again.'],
+      ['limb-haul-off', 'Limb and brush haul-off', 'Piles of limbs, brush and yard waste loaded up and hauled away.'],
+    ],
+  },
+  {
     slug: 'lawns-grading-drainage',
     name: 'Lawns, Grading & Drainage',
     short: 'Sod, seed, topsoil, grading and drains.',

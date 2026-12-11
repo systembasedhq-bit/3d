@@ -108,9 +108,9 @@ const closer = (title = 'Walk the property with the owner.', text = 'Tell us wha
 const footer = () => `
 <footer class="foot">
   <div class="grid">
-    <div><img class="em" src="media/emblem.webp" alt="Wreck & Refine emblem" width="88" height="88" loading="lazy"><p class="tag">Landscapes wrecked.<br>Properties refined.</p><p style="color:var(--ink-dim);max-width:34ch">Owner-operated landscaping, hardscape and snow plowing for ${biz.area}.</p></div>
-    <div><h4>Services</h4><ul>${categories.slice(0, 3).map((c) => `<li><a href="${page(c)}">${esc(c.name)}</a></li>`).join('')}</ul></div>
-    <div><h4>&nbsp;</h4><ul>${categories.slice(3).map((c) => `<li><a href="${page(c)}">${esc(c.name)}</a></li>`).join('')}<li><a href="services.html">All services</a></li></ul></div>
+    <div><img class="em" src="media/emblem.webp" alt="Wreck & Refine emblem" width="88" height="88" loading="lazy"><p class="tag">Wreck the mess.<br>Refine the rest.</p><p style="color:var(--ink-dim);max-width:34ch">Owner-operated landscaping, hardscape and snow plowing for ${biz.area}.</p></div>
+    <div><h4>Services</h4><ul>${categories.slice(0, 4).map((c) => `<li><a href="${page(c)}">${esc(c.name)}</a></li>`).join('')}</ul></div>
+    <div><h4>&nbsp;</h4><ul>${categories.slice(4).map((c) => `<li><a href="${page(c)}">${esc(c.name)}</a></li>`).join('')}<li><a href="services.html">All services</a></li></ul></div>
     <div><h4>Get in touch</h4><ul><li><a href="tel:${biz.tel}">${biz.phone}</a></li><li><a href="estimate.html">Request an estimate</a></li><li><a href="projects.html">Projects & Gallery</a></li><li><a href="contact.html">Contact</a></li></ul><p style="color:var(--ink-dim);font-size:14px;margin-top:12px">Serving ${biz.area}</p></div>
   </div>
   <div class="fine"><span>© 2026 ${biz.legal}</span><span>${biz.city}</span></div>
@@ -184,8 +184,8 @@ const winterBand = () => `
 doc({
   file: 'index.html',
   active: 'home',
-  title: 'Wreck & Refine Landscape | Rochester, NY landscaping, hardscape & snow plowing',
-  desc: 'Owner-operated landscaping in Rochester, NY: cleanups, mulch, lawns, drainage, paver patios, retaining walls, driveways, property maintenance and snow plowing across Monroe County.',
+  title: 'Wreck & Refine Landscape | Wreck the mess. Refine the rest. | Rochester, NY',
+  desc: 'Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, lawns, drainage, paver patios, retaining walls, driveways, property maintenance and snow plowing across Monroe County.',
   search: 'Home page of a Rochester landscaping company. A full-screen film shows real yards being transformed as a green seam sweeps across them, followed by a services index, drag-to-compare before and after photos, a winter plowing band, answers and an estimate call to action.',
   body: `
 <section class="hero" data-land='${JSON.stringify(FILM.land)}' data-tall='${JSON.stringify(FILM.tall)}' data-src-land="media/hero-film.mp4" data-src-tall="media/hero-film-tall.mp4" data-poster-land="media/hero-poster.webp" data-poster-tall="media/hero-poster-tall.webp">
@@ -193,7 +193,7 @@ doc({
   <div class="grain"></div>
   <div class="in">
     <div>
-      <h1><span>Landscapes</span><span>wrecked.</span><span>Properties</span><span>refined.</span></h1>
+      <h1><span>Wreck the mess.</span><span class="g">Refine the rest.</span></h1>
       <p class="sub">Cleanups, mulch, stone, patios, lawns, drainage, driveways and winter plowing for homes and businesses across ${biz.area}.</p>
       <div class="ctas"><a class="btn go" href="estimate.html">Request an estimate <span class="arrow">→</span></a><a class="btn ghost" href="projects.html">See the work</a></div>
     </div>
@@ -205,12 +205,34 @@ doc({
   </div>
 </section>
 
-<section class="band"><div class="wrap">
-  <div class="head2"><div><h2>What we do.</h2><p class="lede">Six kinds of work, one crew, the owner on every job.</p></div><a class="lnk" href="services.html">All services <span class="arrow">→</span></a></div>
-  <ol class="sl">${categories.map((c) => `
-    <li><a href="${page(c)}"><h3>${esc(c.name)}</h3><p>${esc(c.services.map((s, i) => (i ? s[1].toLowerCase() : s[1])).join(', '))}</p><div class="ph${c.photo ? '' : ' fig'}">${catPic(c, 240, 168, false)}</div></a></li>`).join('')}
-  </ol>
-</div></section>
+<section class="vsl" id="watch" data-land="media/vsl.mp4" data-tall="media/vsl-tall.mp4" data-poster-land="media/vsl-poster.webp" data-poster-tall="media/vsl-poster-tall.webp">
+  <div class="in">
+    <div class="copy">
+      <h2>Wreck the mess. <span class="g">Refine the rest.</span></h2>
+      <p class="lede">One minute on how we work, told with real yards from real jobs. Watch the mess come out and the finished property go in.</p>
+      <div class="ctas"><a class="btn go" href="estimate.html">Request an estimate <span class="arrow">→</span></a><a class="btn ghost" href="tel:${biz.tel}">${I.phone}${biz.phone}</a></div>
+    </div>
+    <div class="player">
+      <video playsinline preload="none" aria-label="Wreck & Refine: Wreck the mess. Refine the rest. One-minute video"></video>
+      <button class="play" type="button" aria-label="Play the one-minute video"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span><span class="lbl">Watch the 1-minute video</span></button>
+      <button class="fs" type="button" aria-label="Watch full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="panels" aria-label="Services">
+  <div class="panels-head band"><div class="wrap head2"><div><h2>What we do.</h2><p class="lede">${categories.length} kinds of work, one crew, the owner on every job.</p></div><a class="lnk" href="services.html">All services <span class="arrow">→</span></a></div></div>
+  ${categories.map((c) => `
+  <article class="panel${c.winter ? ' cold' : ''}">
+    <div class="bg">${catPic(c, 1280, 800, false)}</div>
+    <div class="in">
+      <a class="name" href="${page(c)}"><h3>${esc(c.name)}</h3></a>
+      <p>${esc(c.intro)}</p>
+      <ul>${c.services.map(([id, n]) => `<li><a href="${page(c)}#${id}">${esc(n)}</a></li>`).join('')}</ul>
+      <div class="ctas"><a class="btn go" href="${page(c)}">See ${esc(c.name.toLowerCase())} <span class="arrow">→</span></a><a class="btn ghost" href="estimate.html?s=${c.services[0][0]}">Get an estimate</a></div>
+    </div>
+  </article>`).join('')}
+</section>
 
 <section class="band mid"><div class="wrap">
   <div class="head2"><div><h2>Wrecked, then refined.</h2><p class="lede">Real jobs, same spot, same angle. Drag the green line.</p></div><a class="lnk" href="projects.html">More projects <span class="arrow">→</span></a></div>
@@ -277,14 +299,13 @@ for (const c of categories) {
     title: `${c.name} | Wreck & Refine Landscape, Rochester NY`,
     desc: `${c.name} in Rochester and Monroe County: ${c.services.map((s) => s[1].toLowerCase()).join(', ')}.`,
     body: `
-<section class="phead"><div class="in">
+<section class="phead full${c.winter ? ' cold' : ''}"><div class="bg">${catPic(c, 1280, 800, false)}</div><div class="in">
   <div>
     <div class="crumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>${esc(c.name)}</span></div>
     <h1>${esc(c.name)}.</h1>
     <p class="lede">${esc(c.intro)}</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="estimate.html?s=${c.services[0][0]}">${c.winter ? 'Request winter service' : 'Request an estimate'} <span class="arrow">→</span></a><a class="btn ghost" href="tel:${biz.tel}">${I.phone}${biz.phone}</a></div>
   </div>
-  <div class="pic">${catPic(c, 500, 400, true)}</div>
 </div></section>
 <nav class="jump" aria-label="${esc(c.name)} services">${c.services.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
 <section class="band"><div class="wrap">

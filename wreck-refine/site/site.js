@@ -1,7 +1,9 @@
 // Wreck & Refine site behaviour. No dependencies.
-// To send estimate requests straight into a CRM, paste its inbound webhook URL here
-// (GoHighLevel inbound webhook, Zapier, Make, etc). It receives the form as JSON.
-const LEAD_ENDPOINT = ''
+// To send estimate requests straight into the CRM, set LEAD_ENDPOINT to a GoHighLevel
+// Inbound Webhook URL (or Zapier / Make). On GHL pages it is set in window.WR_CONFIG.
+// The form is sent as a simple form-encoded POST so no CORS preflight is needed.
+const CFG = Object.assign({ LEAD_ENDPOINT: '' }, window.WR_CONFIG || {})
+const LEAD_ENDPOINT = CFG.LEAD_ENDPOINT
 const PHONE_SMS = '+15857275050'
 
 {
@@ -75,6 +77,28 @@ const PHONE_SMS = '+15857275050'
     icon(); tick()
   }
 
+
+  // VSL: poster + play button; the vertical cut on phones, widescreen elsewhere
+  const vs = $('.vsl')
+  if (vs) {
+    const pl = $('.player', vs), vid = $('video', pl)
+    const tall = matchMedia('(max-width: 600px)').matches
+    pl.style.backgroundImage = `url(${vs.dataset[tall ? 'posterTall' : 'posterLand']})`
+    vid.poster = vs.dataset[tall ? 'posterTall' : 'posterLand']
+    const start = () => {
+      if (!vid.src) vid.src = vs.dataset[tall ? 'tall' : 'land']
+      vid.controls = true; pl.classList.add('on')
+      vid.play().catch(() => {})
+    }
+    $('.play', pl).addEventListener('click', start)
+    $('.fs', pl).addEventListener('click', () => {
+      start()
+      const fs = pl.requestFullscreen || pl.webkitRequestFullscreen
+      try { if (vid.webkitEnterFullscreen && !fs) vid.webkitEnterFullscreen(); else fs && fs.call(pl).catch?.(() => {}) } catch {}
+    })
+    vid.addEventListener('ended', () => { vid.controls = false; pl.classList.remove('on') })
+  }
+
   // before / after: the range input drives the seam (keyboard and touch included)
   $$('.ba').forEach((ba) => {
     const r = $('input', ba)
@@ -130,8 +154,9 @@ const PHONE_SMS = '+15857275050'
       if (LEAD_ENDPOINT) {
         btn.disabled = true; btn.textContent = 'Sending…'
         try {
-          const res = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, source: 'website estimate form' }) })
-          sent = res.ok
+          const body = new URLSearchParams({ ...data, services: services.join(', '), source: 'website estimate form', page: location.href })
+          const res = await fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body })
+          sent = res.type === 'opaque' || res.ok
         } catch {}
         btn.disabled = false; btn.textContent = 'Send my request'
       }
