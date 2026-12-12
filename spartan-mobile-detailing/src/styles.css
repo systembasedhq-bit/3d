@@ -85,18 +85,18 @@
 .smd .burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);position:relative}
 .smd .burger span{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:transform .35s var(--ease),opacity .2s}
 .smd .burger span:nth-child(1){top:16px}.smd .burger span:nth-child(2){top:22px}.smd .burger span:nth-child(3){top:28px}
-.smd .menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.smd .menu-open .burger span:nth-child(2){opacity:0}
-.smd .menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.smd.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.smd.menu-open .burger span:nth-child(2){opacity:0}
+.smd.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 @media(max-width:1120px){.smd .nav,.smd .hdr-phone span{display:none}.smd .burger{display:block}}
 @media(max-width:520px){.smd .hdr-cta .btn{display:none}.smd .brand small{display:none}}
 
 /* Mobile drawer */
-.smd .drawer{position:fixed;inset:0;z-index:79;background:rgba(6,8,11,.98);padding:calc(var(--hdr) + 1rem) 1.5rem 2rem;overflow-y:auto;clip-path:circle(0% at calc(100% - 44px) 38px);transition:clip-path .7s var(--ease2);visibility:hidden}
-.smd .menu-open .drawer{clip-path:circle(150% at calc(100% - 44px) 38px);visibility:visible}
+.smd .drawer{position:fixed;inset:0;z-index:79;background:#06080b;padding:calc(var(--hdr) + 1rem) 1.5rem 2rem;overflow-y:auto;clip-path:circle(0% at calc(100% - 44px) 38px);transition:clip-path .7s var(--ease2);visibility:hidden}
+.smd.menu-open .drawer{clip-path:circle(150% at calc(100% - 44px) 38px);visibility:visible}
 .smd .drawer a{display:block;font-family:var(--head);font-size:1.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s var(--ease)}
 .smd .drawer .sub a{font-size:1.1rem;font-weight:600;color:#c9d2db;padding:.45rem 0 .45rem 1rem}
-.smd .menu-open .drawer a{opacity:1;transform:none}
+.smd.menu-open .drawer a{opacity:1;transform:none}
 .smd .drawer h4{font-family:var(--head);color:var(--blue);letter-spacing:.24em;text-transform:uppercase;font-size:.85rem;margin:1.4rem 0 .3rem}
 .smd .drawer .btn{margin-top:1.4rem;width:100%}
 

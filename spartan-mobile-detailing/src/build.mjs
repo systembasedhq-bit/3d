@@ -435,4 +435,27 @@ pages.forEach((p, i) => {
   rows.push(`| ${i + 1} | ${p.name} | \`/${p.slug}\` | \`${file}\` | ${p.title} | ${p.description} |`);
 });
 fs.writeFileSync(path.join(GHL, 'SEO-SETTINGS.md'), `# GHL page list & SEO settings\n\nCreate one page per row in GHL (Sites → Websites), set the **path** exactly as shown (links between pages depend on it), paste the code file into a full-width Custom Code element, then copy the title and description into the page's **SEO Meta Data** settings.\n\nSocial image for every page: \`${CFG.cdn}/img/porsche-911-mobile-detail.webp\`\n\n| # | Page | Path | Code file | SEO title | Meta description |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`);
+
+// Single-file preview of the whole site (download + open in any browser; every page and link works).
+{
+  const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="${A}/logo/favicon-64.png">${FONTS}<style>html{scroll-behavior:smooth;background:#06080b}body{margin:0}${CSS}</style>`;
+  const data = Object.fromEntries(pages.map((p) => [p.slug, { t: p.title, b: shell({ active: p.active, main: p.main(), noauto: p.noauto }) }]));
+  const safe = (x) => JSON.stringify(x).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--');
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${esc(B.name)} — full site preview</title>
+<style>html,body{margin:0;height:100%;background:#06080b}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head><body>
+<iframe id="v" title="${esc(B.name)} site preview"></iframe>
+<script>
+var PAGES=${safe(data)},HEAD=${safe(head)},JS=${safe(JS)},v=document.getElementById('v');
+function slugOf(h){return (h||'').replace(/^#?\\/?/,'').replace(/\\/$/,'');}
+function render(){var s=slugOf(location.hash);if(!PAGES[s])s='';var p=PAGES[s];document.title=p.t;
+ v.srcdoc='<!DOCTYPE html><html lang="en"><head>'+HEAD+'<title>'+p.t+'</title></head><body>'+p.b+'<scr'+'ipt>'+JS+'</scr'+'ipt></body></html>';}
+v.addEventListener('load',function(){var d=v.contentDocument;if(!d)return;
+ d.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+  if(h.charAt(0)==='/'){e.preventDefault();var s=slugOf(h);if(slugOf(location.hash)===s)render();else location.hash='/'+s;}
+  else if(/^https?:/.test(h)){e.preventDefault();window.open(h,'_blank','noopener');}});});
+window.addEventListener('hashchange',render);render();
+</script></body></html>`;
+  fs.mkdirSync(path.join(ROOT, 'preview'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'preview', 'spartan-full-site.html'), html);
+}
 console.log(`Built ${pages.length} pages → ${path.relative(ROOT, SITE)}/ and ghl/`);
