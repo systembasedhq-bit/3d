@@ -33,7 +33,7 @@ const worktrees = git(['worktree', 'list', '--porcelain'])
 const out = { repo: 'systembasedhq-bit/3d', shards: [] }
 shards.forEach((s, i) => {
   const branch = i === 0 ? 'wreck-cdn' : `wreck-cdn-${i + 1}`
-  const m = worktrees.split('\n\n').find((b) => b.includes(`branch refs/heads/${branch}`))
+  const m = worktrees.split('\n\n').find((b) => b.split('\n').includes(`branch refs/heads/${branch}`))
   let dir = m ? m.match(/^worktree (.*)$/m)[1] : join(WORK, branch)
   if (!m) {
     mkdirSync(WORK, { recursive: true })
