@@ -1,0 +1,822 @@
+<!-- Spartan Mobile Detailing — Service Areas page. Paste into a GHL Custom Code element (full-width section, no padding). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>html{scroll-behavior:smooth}body{background:#06080b}/* Spartan Mobile Detailing — scoped design system (.smd) for GoHighLevel custom-code pages */
+.smd{--bg:#06080b;--bg2:#0b0f14;--panel:#10161d;--panel2:#151c25;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--text:#e9eef3;--muted:#98a4b1;--dim:#6b7785;--blue:#1fa9e9;--blue2:#0a6fd8;--blue-glow:rgba(31,169,233,.35);--silver:linear-gradient(180deg,#ffffff 0%,#c9d1d9 45%,#8d98a4 55%,#eef2f6 100%);--r:14px;--r2:22px;--ease:cubic-bezier(.2,.7,.1,1);--ease2:cubic-bezier(.65,0,.35,1);--head:'Barlow Condensed','Oswald','Arial Narrow',sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--maxw:1240px;--hdr:76px;
+background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;position:relative}
+.smd *,.smd *::before,.smd *::after{box-sizing:border-box}
+.smd img,.smd video,.smd svg{display:block;max-width:100%}
+.smd a{color:inherit;text-decoration:none}
+.smd h1,.smd h2,.smd h3,.smd h4,.smd p,.smd ul,.smd ol,.smd figure,.smd blockquote{margin:0;padding:0}
+.smd ul{list-style:none}
+.smd button,.smd input,.smd select,.smd textarea{font:inherit;color:inherit}
+.smd button{cursor:pointer;background:none;border:0}
+.smd :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.smd ::selection{background:var(--blue);color:#001018}
+.smd .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Type */
+.smd .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--head);font-weight:600;font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+.smd .eyebrow::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
+.smd .h-xl,.smd .h-lg,.smd .h-md,.smd .h-sm{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+.smd .h-xl{font-size:clamp(2.7rem,7.2vw,6.2rem)}
+.smd .h-lg{font-size:clamp(2.2rem,4.8vw,4rem)}
+.smd .h-md{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05}
+.smd .h-sm{font-size:1.35rem;line-height:1.1;letter-spacing:.03em}
+.smd .chrome{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.smd .blue{color:var(--blue)}
+.smd .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#c4cdd6;max-width:62ch}
+.smd .muted{color:var(--muted)}
+.smd .prose p+p{margin-top:1rem}
+.smd .prose p{color:#c4cdd6}
+/* Layout */
+.smd .wrap{width:min(var(--maxw),100% - 2.5rem);margin-inline:auto}
+.smd .sec{padding:clamp(4.5rem,9vw,8rem) 0;position:relative}
+.smd .sec.tight{padding:clamp(3rem,6vw,5rem) 0}
+.smd .sec-head{display:grid;gap:1rem;margin-bottom:clamp(2.2rem,4vw,3.5rem);max-width:820px}
+.smd .sec-head.center{margin-inline:auto;text-align:center;justify-items:center}
+.smd .alt{background:var(--bg2)}
+.smd .grid{display:grid;gap:1.25rem}
+.smd .g2{grid-template-columns:repeat(2,1fr)}.smd .g3{grid-template-columns:repeat(3,1fr)}.smd .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.smd .g3,.smd .g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.smd .g2,.smd .g3,.smd .g4{grid-template-columns:1fr}}
+.smd .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+/* Buttons */
+.smd .btn{--bc:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:.6rem;height:54px;padding:0 1.6rem;border-radius:999px;font-family:var(--head);font-weight:700;font-size:1.08rem;letter-spacing:.1em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s;white-space:nowrap}
+.smd .btn svg{width:20px;height:20px;flex:none}
+.smd .btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 10px 30px -10px var(--blue-glow),inset 0 1px 0 rgba(255,255,255,.25)}
+.smd .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease);z-index:-1}
+.smd .btn-primary:hover::after{transform:translateX(120%)}
+.smd .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px var(--blue-glow)}
+.smd .btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.smd .btn-ghost:hover{border-color:var(--blue);color:#fff;transform:translateY(-2px)}
+.smd .btn-sm{height:44px;padding:0 1.15rem;font-size:.95rem}
+.smd .btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.smd .link-arrow{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--head);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-size:.95rem}
+.smd .link-arrow svg{width:18px;transition:transform .3s var(--ease)}
+.smd .link-arrow:hover svg{transform:translateX(4px)}
+/* Header */
+.smd .hdr{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--hdr);display:flex;align-items:center;transition:background .4s,backdrop-filter .4s,border-color .4s,transform .45s var(--ease);border-bottom:1px solid transparent}
+.smd .hdr.solid{background:rgba(6,8,11,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-color:var(--line)}
+.smd .hdr.hide{transform:translateY(-100%)}
+.smd .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.smd .brand{display:flex;align-items:center;gap:.75rem}
+.smd .brand img{width:52px;height:auto;filter:drop-shadow(0 4px 14px rgba(31,169,233,.35))}
+.smd .brand b{font-family:var(--head);font-size:1.25rem;letter-spacing:.14em;line-height:1;text-transform:uppercase;display:block}
+.smd .brand small{display:block;font-family:var(--head);font-size:.72rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.smd .nav{display:flex;align-items:center;gap:.3rem}
+.smd .nav>li{position:relative}
+.smd .nav>li>a,.smd .nav>li>button{display:flex;align-items:center;gap:.3rem;padding:.6rem .85rem;font-family:var(--head);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.98rem;color:#d6dde4;border-radius:8px;transition:color .25s}
+.smd .nav>li>a:hover,.smd .nav>li>button:hover,.smd .nav>li>a[aria-current="page"]{color:#fff}
+.smd .nav>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--blue)}
+.smd .nav .chev{width:14px;transition:transform .3s}
+.smd .mega{position:absolute;top:calc(100% + 12px);left:50%;width:min(760px,92vw);transform:translate(-50%,8px);opacity:0;visibility:hidden;transition:opacity .3s,transform .35s var(--ease),visibility .3s;background:rgba(12,16,22,.97);border:1px solid var(--line2);border-radius:var(--r2);padding:1.2rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.smd .nav>li:hover .mega,.smd .nav>li:focus-within .mega,.smd .nav>li.open .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.smd .nav>li:hover .chev,.smd .nav>li.open .chev{transform:rotate(180deg)}
+.smd .mega a{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem .8rem;border-radius:12px;transition:background .25s}
+.smd .mega a:hover{background:rgba(31,169,233,.08)}
+.smd .mega .ic{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(31,169,233,.1);color:var(--blue)}
+.smd .mega .ic svg{width:20px}
+.smd .mega b{display:block;font-family:var(--head);font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+.smd .mega span{display:block;font-size:.82rem;color:var(--muted);line-height:1.4}
+.smd .hdr-cta{display:flex;align-items:center;gap:.6rem}
+.smd .hdr-phone{display:flex;align-items:center;gap:.5rem;font-family:var(--head);font-weight:600;letter-spacing:.08em;font-size:1.05rem;padding:.4rem .6rem}
+.smd .hdr-phone svg{width:18px;color:var(--blue)}
+.smd .burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);position:relative}
+.smd .burger span{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:transform .35s var(--ease),opacity .2s}
+.smd .burger span:nth-child(1){top:16px}.smd .burger span:nth-child(2){top:22px}.smd .burger span:nth-child(3){top:28px}
+.smd .menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.smd .menu-open .burger span:nth-child(2){opacity:0}
+.smd .menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:1120px){.smd .nav,.smd .hdr-phone span{display:none}.smd .burger{display:block}}
+@media(max-width:520px){.smd .hdr-cta .btn{display:none}.smd .brand small{display:none}}
+/* Mobile drawer */
+.smd .drawer{position:fixed;inset:0;z-index:79;background:rgba(6,8,11,.98);padding:calc(var(--hdr) + 1rem) 1.5rem 2rem;overflow-y:auto;clip-path:circle(0% at calc(100% - 44px) 38px);transition:clip-path .7s var(--ease2);visibility:hidden}
+.smd .menu-open .drawer{clip-path:circle(150% at calc(100% - 44px) 38px);visibility:visible}
+.smd .drawer a{display:block;font-family:var(--head);font-size:1.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s var(--ease)}
+.smd .drawer .sub a{font-size:1.1rem;font-weight:600;color:#c9d2db;padding:.45rem 0 .45rem 1rem}
+.smd .menu-open .drawer a{opacity:1;transform:none}
+.smd .drawer h4{font-family:var(--head);color:var(--blue);letter-spacing:.24em;text-transform:uppercase;font-size:.85rem;margin:1.4rem 0 .3rem}
+.smd .drawer .btn{margin-top:1.4rem;width:100%}
+/* Intro (cinematic logo) */
+.smd .intro{position:fixed;inset:0;z-index:200;background:#020305;display:grid;place-items:center;overflow:hidden;transition:clip-path 1.1s var(--ease2),opacity .4s;clip-path:inset(0 0 0 0)}
+.smd .intro.out{clip-path:inset(0 0 100% 0)}
+.smd .intro.gone{display:none}
+.smd .intro .beam{position:absolute;inset:-20%;background:radial-gradient(closest-side,rgba(31,169,233,.28),transparent 70%);opacity:0;animation:smdBeam 2.6s var(--ease) .1s forwards}
+.smd .intro .streak{position:absolute;top:50%;left:-60%;width:60%;height:2px;background:linear-gradient(90deg,transparent,#bfe9ff,transparent);filter:blur(.5px);box-shadow:0 0 18px 4px rgba(31,169,233,.6);animation:smdStreak 1.1s var(--ease) .25s forwards}
+.smd .intro .logo-stage{position:relative;width:min(46vw,360px);aspect-ratio:1245/1176}
+.smd .intro .logo-stage img{width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.35);filter:blur(16px) brightness(2);animation:smdLogoIn 1.4s var(--ease) .55s forwards}
+.smd .intro .shine{position:absolute;inset:0;-webkit-mask:var(--logo-mask) center/contain no-repeat;mask:var(--logo-mask) center/contain no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);background-size:300% 100%;background-position:150% 0;animation:smdShine 1.3s var(--ease) 1.65s forwards;mix-blend-mode:screen}
+.smd .intro .ring{position:absolute;inset:-4%;border-radius:50%;border:2px solid rgba(31,169,233,.7);opacity:0;transform:scale(.7);animation:smdRing 1.6s var(--ease) 1.2s forwards}
+.smd .intro .tag{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font-family:var(--head);letter-spacing:.5em;text-transform:uppercase;font-size:.85rem;color:#8fa3b5;opacity:0;animation:smdFadeUp .9s var(--ease) 1.8s forwards}
+.smd .intro .skip{position:absolute;bottom:24px;right:24px;font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:#6b7785}
+@keyframes smdBeam{0%{opacity:0;transform:scale(.6)}50%{opacity:1}100%{opacity:.55;transform:scale(1)}}
+@keyframes smdStreak{to{left:110%}}
+@keyframes smdLogoIn{0%{opacity:0;transform:scale(1.35);filter:blur(16px) brightness(2)}60%{opacity:1}100%{opacity:1;transform:scale(1);filter:blur(0) brightness(1)}}
+@keyframes smdShine{to{background-position:-50% 0}}
+@keyframes smdRing{0%{opacity:0;transform:scale(.7)}35%{opacity:.9}100%{opacity:0;transform:scale(1.45)}}
+@keyframes smdFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Hero */
+.smd .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--hdr) + 4rem) 0 clamp(3rem,7vh,5.5rem);overflow:hidden;isolation:isolate}
+.smd .hero-media{position:absolute;inset:0;z-index:-2}
+.smd .hero-media video,.smd .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.smd .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,8,11,.65) 0%,rgba(6,8,11,.25) 35%,rgba(6,8,11,.78) 75%,var(--bg) 100%),linear-gradient(90deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.2) 70%)}
+.smd .hero-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:end}
+.smd .hero h1{margin:.9rem 0 1.2rem}
+.smd .hero h1 .line{display:block;overflow:hidden}
+.smd .hero h1 .line>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.smd .hero.in h1 .line>span{transform:none}
+.smd .hero.in h1 .line:nth-child(2)>span{transition-delay:.1s}.smd .hero.in h1 .line:nth-child(3)>span{transition-delay:.2s}
+.smd .hero .lead{margin-bottom:1.8rem}
+.smd .hero-logo{justify-self:end;width:min(300px,100%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(31,169,233,.25));animation:smdFloat 7s ease-in-out infinite}
+@keyframes smdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.smd .rating-pill{display:inline-flex;align-items:center;gap:.7rem;padding:.5rem .9rem .5rem .6rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line2);backdrop-filter:blur(8px);font-size:.9rem}
+.smd .rating-pill .g{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.smd .rating-pill .g svg{width:16px}
+.smd .stars{display:inline-flex;gap:2px;color:#ffc74a}.smd .stars svg{width:15px}
+.smd .hero-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.smd .scroll-cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;border:2px solid rgba(255,255,255,.3);border-radius:14px;transform:translateX(-50%)}
+.smd .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--blue);transform:translateX(-50%);animation:smdCue 1.8s ease-in-out infinite}
+@keyframes smdCue{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+@media(max-width:900px){.smd .hero-inner{grid-template-columns:1fr}.smd .hero-logo{display:none}}
+/* Page hero (inner pages) */
+.smd .phero{position:relative;min-height:72svh;display:flex;align-items:flex-end;padding:calc(var(--hdr) + 3rem) 0 3.5rem;overflow:hidden;isolation:isolate}
+.smd .phero .hero-media img{object-position:center 60%}
+.smd .phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,8,11,.7),rgba(6,8,11,.35) 40%,rgba(6,8,11,.92) 88%,var(--bg)),linear-gradient(90deg,rgba(6,8,11,.85),transparent 75%)}
+.smd .phero.pattern{min-height:62svh}
+.smd .phero.pattern .hero-media{background:radial-gradient(60% 80% at 80% 30%,rgba(31,169,233,.22),transparent 60%),radial-gradient(40% 60% at 10% 90%,rgba(10,111,216,.18),transparent 60%),linear-gradient(180deg,#0b1118,#06080b)}
+.smd .phero .bigicon{position:absolute;right:4vw;top:50%;width:min(42vw,520px);transform:translateY(-45%);color:rgba(31,169,233,.13);z-index:-1}
+.smd .phero .bigicon svg{width:100%;height:auto;stroke-width:.6}
+.smd .crumbs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;font-size:.82rem;color:var(--muted);margin-bottom:1rem;letter-spacing:.04em}
+.smd .crumbs a:hover{color:#fff}
+.smd .crumbs li+li::before{content:"/";margin-right:.4rem;color:var(--dim)}
+/* Trust bar / marquee */
+.smd .trust{border-block:1px solid var(--line);background:linear-gradient(180deg,#090c11,#06080b);overflow:hidden}
+.smd .marquee{display:flex;gap:3rem;width:max-content;animation:smdMarquee 38s linear infinite;padding:1.15rem 0}
+.smd .marquee:hover{animation-play-state:paused}
+.smd .marquee span{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--head);font-weight:600;font-size:1.2rem;letter-spacing:.16em;text-transform:uppercase;color:#c8d1da;white-space:nowrap}
+.smd .marquee span svg{width:20px;color:var(--blue)}
+@keyframes smdMarquee{to{transform:translateX(-50%)}}
+/* Stats */
+.smd .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--panel)}
+.smd .stat{padding:1.8rem 1.5rem;border-right:1px solid var(--line)}
+.smd .stat:last-child{border-right:0}
+.smd .stat b{display:block;font-family:var(--head);font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;font-weight:700}
+.smd .stat>span{color:var(--muted);font-size:.9rem}
+@media(max-width:820px){.smd .stats{grid-template-columns:repeat(2,1fr)}.smd .stat:nth-child(2){border-right:0}.smd .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* Vehicle cards */
+.smd .vcards{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.smd .vcard{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:3/4.2;background:var(--panel);border:1px solid var(--line);isolation:isolate;display:flex;align-items:flex-end;padding:1.2rem;transition:transform .5s var(--ease),border-color .4s}
+.smd .vcard:hover{transform:translateY(-6px);border-color:rgba(31,169,233,.5)}
+.smd .vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.smd .vcard:hover img{transform:scale(1.08)}
+.smd .vcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(6,8,11,.92))}
+.smd .vcard .art{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 35%,rgba(31,169,233,.25),transparent 70%),linear-gradient(160deg,#0f1a26,#070a0e);color:rgba(140,210,245,.55)}
+.smd .vcard .art svg{width:52%;stroke-width:.9;transition:transform 1.2s var(--ease)}
+.smd .vcard:hover .art svg{transform:scale(1.08) translateY(-4px)}
+.smd .vcard h3{font-family:var(--head);font-size:1.45rem;text-transform:uppercase;letter-spacing:.05em;line-height:1}
+.smd .vcard p{font-size:.82rem;color:#aeb9c4;margin-top:.3rem;display:flex;align-items:center;gap:.35rem}
+.smd .vcard p svg{width:15px;color:var(--blue)}
+@media(max-width:1100px){.smd .vcards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.smd .vcards{grid-template-columns:repeat(2,1fr)}.smd .vcard{aspect-ratio:3/3.8}}
+/* Sticky service showcase (scroll-driven image swap) */
+.smd .showcase{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.smd .show-media{position:sticky;top:calc(var(--hdr) + 2rem);aspect-ratio:4/5;border-radius:var(--r2);overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.smd .show-media figure{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.smd .show-media figure.on{opacity:1;transform:none}
+.smd .show-media img{width:100%;height:100%;object-fit:cover}
+.smd .show-media .art{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 40%,rgba(31,169,233,.25),transparent 70%),linear-gradient(160deg,#0f1a26,#070a0e);color:rgba(140,210,245,.5)}
+.smd .show-media .art svg{width:45%;stroke-width:.8}
+.smd .show-media figcaption{position:absolute;left:1rem;bottom:1rem;right:1rem;padding:.7rem 1rem;border-radius:12px;background:rgba(6,8,11,.7);backdrop-filter:blur(8px);font-size:.82rem;color:#c4cdd6;border:1px solid var(--line)}
+.smd .show-list{display:grid}
+.smd .show-item{padding:2rem 0;border-bottom:1px solid var(--line);opacity:.38;transition:opacity .5s}
+.smd .show-item.on{opacity:1}
+.smd .show-item .num{font-family:var(--head);color:var(--blue);letter-spacing:.2em;font-size:.9rem}
+.smd .show-item h3{margin:.3rem 0 .6rem}
+.smd .show-item p{color:#c4cdd6;max-width:50ch}
+.smd .show-item .link-arrow{margin-top:.9rem}
+.smd .show-item .thumb{display:none}
+@media(max-width:900px){.smd .showcase{grid-template-columns:1fr}.smd .show-media{display:none}.smd .show-item{opacity:1}.smd .show-item .thumb{display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;margin-bottom:1rem;background:var(--panel)}.smd .show-item .thumb img{width:100%;height:100%;object-fit:cover}.smd .show-item .thumb .art{height:100%;display:grid;place-items:center;color:rgba(140,210,245,.5);background:linear-gradient(160deg,#0f1a26,#070a0e)}.smd .show-item .thumb .art svg{width:28%}}
+/* Service cards */
+.smd .scard{position:relative;padding:1.7rem;border-radius:var(--r2);background:linear-gradient(180deg,var(--panel),#0c1117);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .4s,background .4s;overflow:hidden;display:flex;flex-direction:column;gap:.7rem;min-height:100%}
+.smd .scard::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(31,169,233,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.smd .scard:hover{transform:translateY(-5px);border-color:rgba(31,169,233,.45)}
+.smd .scard:hover::before{opacity:1}
+.smd .scard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(31,169,233,.1);color:var(--blue);border:1px solid rgba(31,169,233,.25)}
+.smd .scard .ic svg{width:26px}
+.smd .scard h3{font-family:var(--head);font-size:1.45rem;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+.smd .scard p{color:var(--muted);font-size:.95rem;flex:1}
+/* Split / media */
+.smd .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.smd .split>*{min-width:0}
+.smd .split.rev>:first-child{order:2}
+@media(max-width:900px){.smd .split{grid-template-columns:1fr}.smd .split.rev>:first-child{order:0}}
+.smd .media{position:relative;border-radius:var(--r2);overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.smd .media img{width:100%;height:100%;object-fit:cover}
+.smd .media.tall{aspect-ratio:4/5}.smd .media.wide{aspect-ratio:16/11}
+.smd .media .tag{position:absolute;top:1rem;left:1rem;padding:.35rem .75rem;border-radius:999px;background:rgba(6,8,11,.75);backdrop-filter:blur(6px);font-family:var(--head);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;border:1px solid var(--line2)}
+.smd .checks{display:grid;gap:.7rem}
+.smd .checks.two{grid-template-columns:1fr 1fr;column-gap:1.5rem}
+@media(max-width:640px){.smd .checks.two{grid-template-columns:1fr}}
+.smd .checks li{display:flex;gap:.7rem;align-items:flex-start;color:#d2dae2}
+.smd .checks li svg{width:20px;flex:none;color:var(--blue);margin-top:3px}
+.smd .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.smd .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line2);font-size:.88rem;color:#d1d9e1;background:rgba(255,255,255,.02);transition:border-color .3s,color .3s,background .3s}
+.smd a.chip:hover{border-color:var(--blue);color:#fff;background:rgba(31,169,233,.08)}
+.smd .chip svg{width:14px;color:var(--blue)}
+/* 50/50 spotlight */
+.smd .spot{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.smd .spot .media{aspect-ratio:3/4}
+.smd .spot .split-line{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:rgba(255,255,255,.85);box-shadow:0 0 18px rgba(31,169,233,.9);pointer-events:none}
+.smd .spot .label{position:absolute;bottom:1rem;padding:.35rem .7rem;border-radius:8px;background:rgba(6,8,11,.78);font-family:var(--head);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}
+@media(max-width:900px){.smd .spot{grid-template-columns:1fr}}
+/* Video duo */
+.smd .vids{display:flex;gap:1.2rem;justify-content:center}
+.smd .vphone{width:min(260px,44vw);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:6px solid #1a2129;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px var(--line2);position:relative;background:#000}
+.smd .vphone video{width:100%;height:100%;object-fit:cover}
+.smd .vphone figcaption{position:absolute;left:.6rem;right:.6rem;bottom:.6rem;padding:.45rem .6rem;border-radius:10px;background:rgba(6,8,11,.72);font-size:.72rem;color:#cfd8e0;backdrop-filter:blur(6px)}
+.smd .vphone:nth-child(2){transform:translateY(2.5rem)}
+/* Process */
+.smd .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.smd .step{position:relative;padding:1.8rem 1.5rem;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line)}
+.smd .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--head);font-size:3.2rem;font-weight:700;line-height:1;background:linear-gradient(180deg,var(--blue),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:.6rem}
+.smd .step h3{font-family:var(--head);font-size:1.3rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem}
+.smd .step p{color:var(--muted);font-size:.93rem}
+@media(max-width:980px){.smd .steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.smd .steps{grid-template-columns:1fr}}
+/* Gallery */
+.smd .gal-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.smd .gal-filter button{padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--line2);font-family:var(--head);letter-spacing:.14em;text-transform:uppercase;font-size:.88rem;color:#c9d2db;transition:all .3s}
+.smd .gal-filter button[aria-pressed="true"],.smd .gal-filter button:hover{background:var(--blue);border-color:var(--blue);color:#001522}
+.smd .masonry{columns:3 300px;column-gap:1rem}
+.smd .gitem{break-inside:avoid;margin-bottom:1rem;border-radius:var(--r);overflow:hidden;position:relative;cursor:zoom-in;border:1px solid var(--line);background:var(--panel);transition:opacity .4s,transform .4s var(--ease)}
+.smd .gitem img{width:100%;height:auto;transition:transform 1s var(--ease)}
+.smd .gitem:hover img{transform:scale(1.05)}
+.smd .gitem figcaption{position:absolute;inset:auto 0 0 0;padding:2rem .9rem .8rem;background:linear-gradient(180deg,transparent,rgba(6,8,11,.92));font-size:.8rem;color:#d4dce4;opacity:0;transform:translateY(8px);transition:all .4s var(--ease)}
+.smd .gitem:hover figcaption{opacity:1;transform:none}
+.smd .gitem.hide{display:none}
+.smd .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,32%);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem;scrollbar-width:thin}
+.smd .strip .gitem{scroll-snap-align:start;margin:0;aspect-ratio:4/3}
+.smd .strip .gitem img{height:100%;object-fit:cover}
+@media(max-width:640px){.smd .strip{grid-auto-columns:82%}}
+/* Lightbox */
+.smd .lb{position:fixed;inset:0;z-index:150;background:rgba(3,4,6,.94);display:grid;place-items:center;padding:4rem 1rem;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.smd .lb.open{opacity:1;visibility:visible}
+.smd .lb img{max-height:82vh;width:auto;border-radius:12px;box-shadow:0 30px 100px rgba(0,0,0,.8)}
+.smd .lb p{margin-top:.9rem;text-align:center;color:#c4cdd6;font-size:.9rem;max-width:70ch}
+.smd .lb .x,.smd .lb .nav-b{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:rgba(255,255,255,.04)}
+.smd .lb .x{top:1rem;right:1rem}.smd .lb .prev{left:1rem;top:50%}.smd .lb .next{right:1rem;top:50%}
+.smd .lb svg{width:22px}
+/* Reviews */
+.smd .rev-sum{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem 2.5rem;padding:1.6rem 1.8rem;border-radius:var(--r2);background:linear-gradient(135deg,rgba(31,169,233,.12),rgba(10,111,216,.05));border:1px solid rgba(31,169,233,.25);margin-bottom:2.5rem}
+.smd .rev-sum .big{font-family:var(--head);font-size:4rem;line-height:.9;font-weight:700}
+.smd .rev-sum .stars svg{width:22px}
+.smd .rev-track-wrap{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.smd .rev-track{display:flex;gap:1.1rem;width:max-content;animation:smdMarquee 90s linear infinite}
+.smd .rev-track:hover{animation-play-state:paused}
+.smd .rev-track.r2{animation-direction:reverse;margin-top:1.1rem;animation-duration:110s}
+.smd .rcard{width:min(380px,82vw);flex:none;padding:1.5rem;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:.9rem}
+.smd .rcard blockquote{color:#d2dae2;font-size:.95rem;line-height:1.6}
+.smd .rcard footer{display:flex;align-items:center;gap:.7rem;margin-top:auto}
+.smd .rcard .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:700;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:1.05rem}
+.smd .rcard b{display:block;font-size:.92rem}
+.smd .rcard small{display:flex;align-items:center;gap:.35rem;color:var(--muted);font-size:.78rem}
+.smd .rcard small svg{width:13px}
+.smd .rgrid{columns:3 320px;column-gap:1.1rem}
+.smd .rgrid .rcard{width:auto;break-inside:avoid;margin-bottom:1.1rem}
+/* Areas */
+.smd .areas{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,4vw,4rem);align-items:stretch}
+.smd .map{border-radius:var(--r2);overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--panel);position:relative}
+.smd .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95)}
+@media(max-width:900px){.smd .areas{grid-template-columns:1fr}}
+/* FAQ */
+.smd .faq{display:grid;gap:.7rem;max-width:900px}
+.smd .faq details{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;transition:border-color .3s}
+.smd .faq details[open]{border-color:rgba(31,169,233,.4)}
+.smd .faq summary{list-style:none;cursor:pointer;padding:1.15rem 1.3rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-weight:600}
+.smd .faq summary::-webkit-details-marker{display:none}
+.smd .faq summary i{width:26px;height:26px;flex:none;border-radius:50%;border:1px solid var(--line2);position:relative}
+.smd .faq summary i::before,.smd .faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;background:var(--blue);transform:translate(-50%,-50%);transition:transform .3s}
+.smd .faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.smd .faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.smd .faq .ans{padding:0 1.3rem 1.2rem;color:#c0cad4}
+/* CTA band */
+.smd .cta-band{position:relative;border-radius:28px;overflow:hidden;padding:clamp(2.5rem,6vw,4.5rem);isolation:isolate;border:1px solid rgba(31,169,233,.3);background:linear-gradient(120deg,#0a1520,#06080b 60%)}
+.smd .cta-band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 120% at 90% 10%,rgba(31,169,233,.35),transparent 60%)}
+.smd .cta-band img.bg{position:absolute;right:-6%;top:50%;width:min(420px,45%);transform:translateY(-50%);opacity:.14;z-index:-1}
+.smd .cta-band .h-lg{max-width:16ch}
+.smd .cta-band .lead{margin:1rem 0 1.8rem}
+/* Footer */
+.smd .ftr{border-top:1px solid var(--line);background:#040507;padding:4.5rem 0 7rem}
+.smd .ftr-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem}
+.smd .ftr h4{font-family:var(--head);letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;color:var(--blue);margin-bottom:1rem}
+.smd .ftr li{margin:.35rem 0}
+.smd .ftr li a{color:#b5c0cb;font-size:.93rem;transition:color .25s}
+.smd .ftr li a:hover{color:#fff}
+.smd .ftr .nap{font-style:normal;color:#b5c0cb;font-size:.93rem;line-height:1.8;margin-top:1rem}
+.smd .ftr .nap a:hover{color:#fff}
+.smd .ftr .legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;color:var(--dim);font-size:.82rem}
+.smd .social{display:flex;gap:.6rem;margin-top:1.2rem}
+.smd .social a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;transition:all .3s}
+.smd .social a:hover{border-color:var(--blue);color:var(--blue)}
+.smd .social svg{width:18px}
+@media(max-width:900px){.smd .ftr-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.smd .ftr-grid{grid-template-columns:1fr}}
+/* Mobile sticky action bar */
+.smd .mbar{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:70;display:none;grid-template-columns:1fr 1.4fr;gap:.5rem;padding:.5rem;border-radius:20px;background:rgba(10,14,19,.9);backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 20px 50px -10px rgba(0,0,0,.8);transform:translateY(130%);transition:transform .5s var(--ease)}
+.smd .mbar.show{transform:none}
+.smd .mbar .btn{height:50px;font-size:.98rem;padding:0 .8rem}
+@media(max-width:820px){.smd .mbar{display:grid}}
+/* Quote modal + slider form */
+.smd .qmodal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:1rem;visibility:hidden;pointer-events:none}
+.smd .qmodal.open{visibility:visible;pointer-events:auto}
+.smd .qmodal .scrim{position:absolute;inset:0;background:rgba(2,3,5,.78);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}
+.smd .qmodal.open .scrim{opacity:1}
+.smd .qbox{position:relative;width:min(640px,100%);max-height:calc(100svh - 2rem);overflow:auto;border-radius:26px;background:linear-gradient(180deg,#0f151c,#0a0e13);border:1px solid rgba(31,169,233,.3);box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04);opacity:0;transform:translateY(30px) scale(.97);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.smd .qmodal.open .qbox{opacity:1;transform:none}
+.smd .qbox .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);z-index:3;background:rgba(6,8,11,.6)}
+.smd .qbox .x svg{width:18px}
+.smd .qform{padding:1.8rem 1.8rem 1.5rem}
+.smd .qform.inline{border-radius:26px;background:linear-gradient(180deg,#0f151c,#0a0e13);border:1px solid rgba(31,169,233,.3)}
+.smd .qhead{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;padding-right:2.5rem}
+.smd .qhead img{width:58px}
+.smd .qhead h3{font-family:var(--head);font-size:1.75rem;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+.smd .qhead p{font-size:.85rem;color:var(--muted)}
+.smd .qprog{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:.5rem}
+.smd .qprog i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--blue),#7fd6ff);transition:width .6s var(--ease)}
+.smd .qstep-label{font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:var(--muted);margin-bottom:1rem}
+.smd .qviewport{overflow:hidden;transition:height .5s var(--ease)}
+.smd .qslides{display:flex;transition:transform .65s var(--ease);align-items:flex-start}
+.smd .qslide{flex:0 0 100%;min-width:0;padding:2px}
+.smd .qslide h4{font-family:var(--head);font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:1rem;line-height:1.1}
+.smd .opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+@media(max-width:520px){.smd .opt-grid{grid-template-columns:repeat(2,1fr)}}
+.smd .opt{position:relative}
+.smd .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.smd .opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:98px;padding:.8rem .5rem;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.02);text-align:center;font-size:.88rem;font-weight:600;transition:all .25s}
+.smd .opt span svg{width:30px;color:var(--blue)}
+.smd .opt input:checked+span{border-color:var(--blue);background:rgba(31,169,233,.12);box-shadow:0 0 0 1px var(--blue) inset}
+.smd .opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.smd .opt.pill span{min-height:0;flex-direction:row;padding:.7rem .9rem;justify-content:flex-start;text-align:left;font-weight:500}
+.smd .opt.pill span::before{content:"";width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line2);flex:none}
+.smd .opt.pill input:checked+span::before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px #0b1016}
+.smd .pill-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+@media(max-width:520px){.smd .pill-grid{grid-template-columns:1fr}}
+.smd .field{display:grid;gap:.35rem;margin-bottom:.85rem}
+.smd .field label{font-size:.8rem;color:#aab5c0;letter-spacing:.03em}
+.smd .field input,.smd .field select,.smd .field textarea{width:100%;height:50px;padding:0 1rem;border-radius:12px;border:1px solid var(--line2);background:#0a0f14;color:#fff;outline:none;transition:border-color .25s,box-shadow .25s}
+.smd .field textarea{height:92px;padding:.8rem 1rem;resize:vertical}
+.smd .field input:focus,.smd .field select:focus,.smd .field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,169,233,.18)}
+.smd .field.err input,.smd .field.err select{border-color:#ff6b6b}
+.smd .row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media(max-width:520px){.smd .row2{grid-template-columns:1fr}}
+.smd .range{margin:.4rem 0 1.2rem}
+.smd .range input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue) var(--p,40%),rgba(255,255,255,.1) var(--p,40%));outline:none}
+.smd .range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--blue);box-shadow:0 4px 14px rgba(31,169,233,.5);cursor:grab}
+.smd .range input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--blue);cursor:grab}
+.smd .range .scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:.5rem}
+.smd .range output{display:block;font-family:var(--head);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem;color:#fff}
+.smd .consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.74rem;color:var(--muted);line-height:1.5;margin:.3rem 0 .6rem}
+.smd .consent input{margin-top:3px;accent-color:var(--blue);width:16px;height:16px;flex:none}
+.smd .qnav{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:1.2rem}
+.smd .qnav .back{font-family:var(--head);letter-spacing:.16em;text-transform:uppercase;font-size:.88rem;color:var(--muted);padding:.6rem .2rem}
+.smd .qnav .back[hidden]{display:block;visibility:hidden}
+.smd .qmsg{font-size:.82rem;color:#ff8f8f;min-height:1.2em;margin-top:.4rem}
+.smd .qdone{text-align:center;padding:1.5rem .5rem}
+.smd .qdone .ok{width:74px;height:74px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:rgba(31,169,233,.15);color:var(--blue);border:1px solid rgba(31,169,233,.4)}
+.smd .qdone .ok svg{width:36px;stroke-dasharray:40;stroke-dashoffset:40;animation:smdDraw .8s var(--ease) .2s forwards}
+@keyframes smdDraw{to{stroke-dashoffset:0}}
+.smd .qtrust{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:center;margin-top:1rem;font-size:.75rem;color:var(--muted)}
+.smd .qtrust span{display:inline-flex;align-items:center;gap:.3rem}
+.smd .qtrust svg{width:13px;color:var(--blue)}
+/* Reveal animations */
+.smd [data-reveal]{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.smd [data-reveal="left"]{transform:translateX(-50px)}
+.smd [data-reveal="right"]{transform:translateX(50px)}
+.smd [data-reveal="scale"]{transform:scale(.94)}
+.smd [data-reveal="clip"]{opacity:1;transform:none;clip-path:inset(12% 12% 12% 12% round 22px);transition:clip-path 1.4s var(--ease)}
+.smd [data-reveal].in{opacity:1;transform:none}
+.smd [data-reveal="clip"].in{clip-path:inset(0 0 0 0 round 22px)}
+.smd .noscript [data-reveal]{opacity:1;transform:none;clip-path:none}
+@media (prefers-reduced-motion:reduce){.smd *,.smd *::before,.smd *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.smd [data-reveal]{opacity:1;transform:none;clip-path:none}.smd .intro{display:none}.smd .hero h1 .line>span{transform:none}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoWash","LocalBusiness"],"@id":"https://spartanmobiledetailing.com/#business","name":"Spartan Mobile Detailing","alternateName":"Spartan Mobile Detailing RV's and Boats","description":"Licensed and insured mobile detailing for cars, trucks, RVs, boats, aircraft and fleets in Gainesville, FL and North Central Florida.","url":"https://spartanmobiledetailing.com/","telephone":"+1-352-870-9282","email":"weslie@spartanmobiledetailing.com","image":"https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/img/porsche-911-mobile-detail.webp","logo":"https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/logo/spartan-mobile-detailing-logo.png","address":{"@type":"PostalAddress","streetAddress":"501 SW 75th St","addressLocality":"Gainesville","addressRegion":"FL","postalCode":"32607","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Gainesville, FL"},{"@type":"City","name":"Alachua, FL"},{"@type":"City","name":"Newberry, FL"},{"@type":"City","name":"Jonesville, FL"},{"@type":"City","name":"High Springs, FL"},{"@type":"City","name":"Archer, FL"},{"@type":"City","name":"Micanopy, FL"},{"@type":"City","name":"Hawthorne, FL"},{"@type":"City","name":"Waldo, FL"},{"@type":"City","name":"Melrose, FL"},{"@type":"City","name":"Keystone Heights, FL"},{"@type":"City","name":"Starke, FL"},{"@type":"City","name":"Lake City, FL"},{"@type":"City","name":"Ocala, FL"},{"@type":"City","name":"Williston, FL"}],"sameAs":["https://www.facebook.com/weslie29/"],"priceRange":"$$","hasOfferCatalog":{"@type":"OfferCatalog","name":"Mobile detailing services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile Car & Truck Detailing","url":"https://spartanmobiledetailing.com/mobile-car-detailing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior Detailing & Odor Removal","url":"https://spartanmobiledetailing.com/interior-detailing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Paint Correction & Polishing","url":"https://spartanmobiledetailing.com/paint-correction"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ceramic Coating & Paint Sealants","url":"https://spartanmobiledetailing.com/ceramic-coating"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"RV & Motorhome Detailing","url":"https://spartanmobiledetailing.com/rv-detailing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Boat Detailing","url":"https://spartanmobiledetailing.com/boat-detailing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Aircraft Detailing","url":"https://spartanmobiledetailing.com/aircraft-detailing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fleet Washing","url":"https://spartanmobiledetailing.com/fleet-washing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Headlight Restoration","url":"https://spartanmobiledetailing.com/headlight-restoration"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Engine Bay Cleaning","url":"https://spartanmobiledetailing.com/engine-bay-cleaning"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Residential Pressure Washing","url":"https://spartanmobiledetailing.com/pressure-washing"}}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spartanmobiledetailing.com/"},{"@type":"ListItem","position":2,"name":"Service Areas","item":"https://spartanmobiledetailing.com/service-areas"}]}</script>
+<div class="smd" data-webhook="">
+<div class="intro" data-logo="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/logo/spartan-mobile-detailing-logo.png" aria-hidden="true"><div class="beam"></div><div class="streak"></div><div class="logo-stage"><div class="ring"></div><img src="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/logo/spartan-mobile-detailing-logo.webp" alt="" width="900" height="850"><div class="shine"></div></div><div class="tag">Mobile Detailing · Gainesville, FL</div><button class="skip">Skip ›</button></div>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="/" aria-label="Spartan Mobile Detailing home"><img src="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/logo/spartan-logo-180.png" alt="Spartan Mobile Detailing logo" width="52" height="49"><span><b>Spartan</b><small>Mobile Detailing</small></span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><button data-menu aria-expanded="false">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega"><a href="/mobile-car-detailing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2-5.2A2 2 0 0 1 6.9 6.5h10.2a2 2 0 0 1 1.9 1.3L21 13v3.5a1 1 0 0 1-1 1h-1.2"/><path d="M5.2 17.5H4a1 1 0 0 1-1-1"/><path d="M3.5 12.5h17"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg></span><span><b>Mobile Car &amp; Truck Detailing</b><span>Full interior and exterior detailing for cars, SUVs and pickups — done in your driveway.</span></span></a><a href="/interior-detailing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h3.5a1.5 1.5 0 0 1 1.5 1.6L12.6 12H7.4L6.5 5.2A1.5 1.5 0 0 1 8 3.5z"/><path d="M5.5 12h11a2 2 0 0 1 2 2v1.5H5a1 1 0 0 1-1-1v-1a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7 15.5V20M16 15.5V20"/><path d="M19.5 5.5c.8.8.8 2 0 2.8M21.5 4c1.6 1.6 1.6 4.2 0 5.8"/></svg></span><span><b>Interior Detailing &amp; Odor Removal</b><span>Steam cleaning, shampoo, leather care and smoke, pet &amp; spill odor removal.</span></span></a><a href="/paint-correction"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a6 2.2 0 0 0 12 0"/><path d="M4 15a6 2.2 0 0 1 12 0"/><path d="M8 13.2V11a2 2 0 0 1 2-2h7.5a3 3 0 0 1 3 3v0a1 1 0 0 1-1 1h-5"/><path d="M14.5 9V6.5h-3"/><path d="M3 20h14"/></svg></span><span><b>Paint Correction &amp; Polishing</b><span>Machine polishing to remove swirls, light scratches, water spots and oxidation.</span></span></a><a href="/ceramic-coating"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-3.2-7.5-9.5V5.8L12 3l7.5 2.8v5.7C19.5 17.8 12 21 12 21z"/><path d="M9.5 9.5c.7-1.4 2-2 3.6-1.8"/><path d="M8.5 13.5c1.5 2 4.5 2.4 6.5.4"/></svg></span><span><b>Ceramic Coating &amp; Paint Sealants</b><span>Long-lasting gloss and protection against UV, bugs, water spots and grime.</span></span></a><a href="/rv-detailing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5V6.5a1 1 0 0 1 1-1h13.8a2 2 0 0 1 1.7.9l2.3 3.6a2 2 0 0 1 .2.9v5.6h-2"/><path d="M5 16.5H2.5"/><circle cx="7" cy="16.8" r="2"/><circle cx="16.5" cy="16.8" r="2"/><path d="M9 16.8h5.5"/><rect x="5" y="8" width="4" height="3" rx=".5"/><rect x="11" y="8" width="3" height="5" rx=".5"/><path d="M17.5 8h1.7l1.8 3h-3.5z"/></svg></span><span><b>RV &amp; Motorhome Detailing</b><span>Wash, wax, roof cleaning and oxidation removal for Class A, B, C, fifth wheels &amp; trailers.</span></span></a><a href="/boat-detailing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18l-2.2 4.2a2 2 0 0 1-1.8 1.1H7a2 2 0 0 1-1.8-1.1z"/><path d="M6 14l1.5-4h7l3 4"/><path d="M10 10V6.5l4 1"/><path d="M2 21.5c1.5 0 1.5-.8 3-.8s1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8"/></svg></span><span><b>Boat Detailing</b><span>Hull &amp; deck wash, gelcoat oxidation removal, wax and interior cleaning.</span></span></a><a href="/aircraft-detailing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15.5v-1.6l-8-4.9V4.2a1.5 1.5 0 0 0-3 0V9l-7 4.9v1.6l7-2.1v4.1l-2 1.5V20l3.5-1 3.5 1v-1l-2-1.5v-4.1z"/></svg></span><span><b>Aircraft Detailing</b><span>Exterior wash, bug &amp; exhaust removal, polishing and interior cleaning for private aircraft.</span></span></a><a href="/fleet-washing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5V7.5a1 1 0 0 1 1-1h11l3.8 4h2.2a1 1 0 0 1 1 1v5h-2"/><path d="M5 16.5H2.5"/><circle cx="7" cy="16.8" r="2"/><circle cx="16.5" cy="16.8" r="2"/><path d="M9 16.8h5.5"/><path d="M14.5 6.5v4h3.8"/><path d="M5 10h6"/></svg></span><span><b>Fleet Washing</b><span>Scheduled on-site washing for company vans, trucks and work vehicles.</span></span></a><a href="/headlight-restoration"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5H7a4.5 4.5 0 0 0 0 9h2a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1z"/><path d="M14 7h7M14 10h7M14 13h7"/><path d="M4 18.5l2-2M8 19.5l.8-2.6"/></svg></span><span><b>Headlight Restoration</b><span>Remove yellowing and haze for brighter, safer night driving.</span></span></a><a href="/engine-bay-cleaning"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h2V8h3V6.5h5V8h2.5l2 2H21v6h-2.5l-2 2H8l-2-2H4z"/><path d="M2 11v4M9 6.5V5h5v1.5"/><path d="M11 11.5l-1.5 2.5H12l-1.5 2.5"/></svg></span><span><b>Engine Bay Cleaning</b><span>Safe degreasing and dressing for a clean, showroom-ready engine bay.</span></span></a><a href="/pressure-washing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l7.5-7.5 3 3L6 20z"/><path d="M10.5 9.5l2-2 4 4-2 2"/><path d="M17 5.5l1.5-1.5M19 8.5h2M16.5 3V1.5M20 5l1.5-1"/></svg></span><span><b>Residential Pressure Washing</b><span>Driveways, walkways, patios and home exteriors — cleaned while we are there.</span></span></a></div></li>
+<li><button data-menu aria-expanded="false">Service Areas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" style="grid-template-columns:repeat(3,1fr)"><a href="/mobile-detailing-gainesville-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Gainesville</b><span>Alachua County</span></span></a><a href="/mobile-detailing-alachua-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Alachua</b><span>Alachua County</span></span></a><a href="/mobile-detailing-newberry-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Newberry</b><span>Alachua County</span></span></a><a href="/mobile-detailing-jonesville-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Jonesville</b><span>Alachua County</span></span></a><a href="/mobile-detailing-high-springs-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>High Springs</b><span>Alachua County</span></span></a><a href="/mobile-detailing-archer-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Archer</b><span>Alachua County</span></span></a><a href="/mobile-detailing-micanopy-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Micanopy</b><span>Alachua County</span></span></a><a href="/mobile-detailing-hawthorne-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Hawthorne</b><span>Alachua County</span></span></a><a href="/mobile-detailing-waldo-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Waldo</b><span>Alachua County</span></span></a><a href="/mobile-detailing-melrose-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Melrose</b><span>Alachua, Putnam, Clay &amp; Bradford Counties</span></span></a><a href="/mobile-detailing-keystone-heights-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Keystone Heights</b><span>Clay County</span></span></a><a href="/mobile-detailing-starke-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Starke</b><span>Bradford County</span></span></a><a href="/mobile-detailing-lake-city-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Lake City</b><span>Columbia County</span></span></a><a href="/mobile-detailing-ocala-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Ocala</b><span>Marion County</span></span></a><a href="/mobile-detailing-williston-fl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Williston</b><span>Levy County</span></span></a></div></li>
+<li><a href="/gallery">Our Work</a></li>
+<li><a href="/reviews">Reviews</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+<div class="hdr-cta"><a class="hdr-phone" href="tel:+13528709282" aria-label="Call (352) 870-9282"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.8 1.8 0 0 1-2 1.8A18 18 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2H7a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.8.7 2.6a1.8 1.8 0 0 1-.4 1.9L8 10a14.5 14.5 0 0 0 6 6l1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.7.6 2.6.7a1.8 1.8 0 0 1 1.5 1.7z"/></svg><span>(352) 870-9282</span></a><a href="/free-quote" class="btn btn-primary btn-sm" data-quote ><b>Free Quote</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</div></header>
+<div class="drawer" role="dialog" aria-label="Menu">
+<a href="/">Home</a><h4>Services</h4><div class="sub"><a href="/mobile-car-detailing">Mobile Car &amp; Truck Detailing</a><a href="/interior-detailing">Interior Detailing &amp; Odor Removal</a><a href="/paint-correction">Paint Correction &amp; Polishing</a><a href="/ceramic-coating">Ceramic Coating &amp; Paint Sealants</a><a href="/rv-detailing">RV &amp; Motorhome Detailing</a><a href="/boat-detailing">Boat Detailing</a><a href="/aircraft-detailing">Aircraft Detailing</a><a href="/fleet-washing">Fleet Washing</a><a href="/headlight-restoration">Headlight Restoration</a><a href="/engine-bay-cleaning">Engine Bay Cleaning</a><a href="/pressure-washing">Residential Pressure Washing</a></div>
+<a href="/service-areas">Service Areas</a><a href="/gallery">Our Work</a><a href="/reviews">Reviews</a><a href="/about">About</a><a href="/free-quote">Free Quote</a>
+<a href="tel:+13528709282" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.8 1.8 0 0 1-2 1.8A18 18 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2H7a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.8.7 2.6a1.8 1.8 0 0 1-.4 1.9L8 10a14.5 14.5 0 0 0 6 6l1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.7.6 2.6.7a1.8 1.8 0 0 1 1.5 1.7z"/></svg><b>Call (352) 870-9282</b></a></div>
+<main><section class="phero"><div class="hero-media"><img data-parallax="0.1" class="" src="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/img/fifth-wheel-rv-tandara-800.webp" srcset="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/img/fifth-wheel-rv-tandara-800.webp 800w, https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/img/fifth-wheel-rv-tandara.webp 1600w" sizes="100vw" alt="East to West Tandara fifth wheel RV detailed on site next to the Spartan van" width="1200" height="900" fetchpriority="high" decoding="async"></div><div class="wrap"><ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><span aria-current="page">Service Areas</span></li></ol><span class="eyebrow">Service areas</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem">Where we <span class="chrome">detail</span></h1><p class="lead">From our base in west Gainesville we cover Alachua County and the surrounding North Central Florida communities. Do not see your town? Ask — we may still be able to come to you.</p><div class="btn-row" style="margin-top:1.8rem"><a href="/free-quote" class="btn btn-primary" data-quote ><b>Check My Area</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="tel:+13528709282" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.8 1.8 0 0 1-2 1.8A18 18 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2H7a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.8.7 2.6a1.8 1.8 0 0 1-.4 1.9L8 10a14.5 14.5 0 0 0 6 6l1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.7.6 2.6.7a1.8 1.8 0 0 1 1.5 1.7z"/></svg><b>(352) 870-9282</b></a></div></div></section>
+<section class="sec"><div class="wrap"><div class="grid g3"><a class="scard" href="/mobile-detailing-gainesville-fl" data-reveal style="--d:0s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Gainesville, FL</h3><p>Gainesville is home base. Our shop address is on SW 75th St in west Gainesville, so we are minutes from Haile Plantation, Kanapaha, Butler Plaza, Millhopper, the University of Florida area and Newnans Lake.</p><span class="link-arrow">Detailing in Gainesville <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-alachua-fl" data-reveal style="--d:0.06s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Alachua, FL</h3><p>North of Gainesville along US-441 and I-75, Alachua mixes quiet neighborhoods, acreage and a busy business district around Progress Park.</p><span class="link-arrow">Detailing in Alachua <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-newberry-fl" data-reveal style="--d:0.12s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Newberry, FL</h3><p>West of Gainesville on SR-26, Newberry is farm country, horse properties and growing neighborhoods — and plenty of trucks, trailers and RVs.</p><span class="link-arrow">Detailing in Newberry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-jonesville-fl" data-reveal style="--d:0s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Jonesville, FL</h3><p>Jonesville and the Tioga area sit between Gainesville and Newberry along Newberry Road — one of the closest service areas to our west Gainesville base.</p><span class="link-arrow">Detailing in Jonesville <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-high-springs-fl" data-reveal style="--d:0.06s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>High Springs, FL</h3><p>High Springs is the gateway to the Santa Fe River and the springs — Ginnie, Poe and more — which means boats, kayak haulers, campers and RVs.</p><span class="link-arrow">Detailing in High Springs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-archer-fl" data-reveal style="--d:0.12s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Archer, FL</h3><p>Southwest of Gainesville on SR-24, Archer is rural, spread out and full of hard-working trucks and equipment.</p><span class="link-arrow">Detailing in Archer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-micanopy-fl" data-reveal style="--d:0s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Micanopy, FL</h3><p>South of Gainesville on US-441, historic Micanopy sits between Paynes Prairie and Orange Lake.</p><span class="link-arrow">Detailing in Micanopy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-hawthorne-fl" data-reveal style="--d:0.06s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Hawthorne, FL</h3><p>East on SR-20, Hawthorne is surrounded by fishing water — Lochloosa Lake and Orange Lake are close by.</p><span class="link-arrow">Detailing in Hawthorne <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-waldo-fl" data-reveal style="--d:0.12s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Waldo, FL</h3><p>Northeast of Gainesville on US-301, Waldo is close to Lake Alto and Lake Santa Fe.</p><span class="link-arrow">Detailing in Waldo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-melrose-fl" data-reveal style="--d:0s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Melrose, FL</h3><p>Melrose wraps around beautiful Lake Santa Fe, where boats and lake homes are a way of life.</p><span class="link-arrow">Detailing in Melrose <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-keystone-heights-fl" data-reveal style="--d:0.06s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Keystone Heights, FL</h3><p>Keystone Heights is lake country — Lake Geneva, Lake Brooklyn and more — with plenty of boats and RVs.</p><span class="link-arrow">Detailing in Keystone Heights <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-starke-fl" data-reveal style="--d:0.12s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Starke, FL</h3><p>North along US-301, Starke is a hub for Bradford County families, commuters and service members near Camp Blanding.</p><span class="link-arrow">Detailing in Starke <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-lake-city-fl" data-reveal style="--d:0s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Lake City, FL</h3><p>Where I-75 meets I-10, Lake City sees plenty of RV travelers, trucks and local families — and has an airport for general aviation.</p><span class="link-arrow">Detailing in Lake City <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-ocala-fl" data-reveal style="--d:0.06s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Ocala, FL</h3><p>Ocala and Marion County — horse country, Silver Springs, Lake Weir, plenty of RV resorts and an active general-aviation airport.</p><span class="link-arrow">Detailing in Ocala <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/mobile-detailing-williston-fl" data-reveal style="--d:0.12s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Williston, FL</h3><p>Southwest of Gainesville in Levy County, Williston is home to farms, trucks, RV travelers and a municipal airport.</p><span class="link-arrow">Detailing in Williston <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section>
+<section class="sec"><div class="wrap areas"><div><div class="sec-head"><span class="eyebrow" data-reveal>Service areas</span><h2 class="h-lg" data-reveal style="--d:.05s">We come to <span class="blue">you</span></h2><p class="lead" data-reveal style="--d:.1s">Based in west Gainesville and serving homes, businesses, RV resorts, storage lots and hangars across North Central Florida.</p></div>
+<div class="chips" data-reveal><a class="chip" href="/mobile-detailing-gainesville-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gainesville</a><a class="chip" href="/mobile-detailing-alachua-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Alachua</a><a class="chip" href="/mobile-detailing-newberry-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Newberry</a><a class="chip" href="/mobile-detailing-jonesville-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jonesville</a><a class="chip" href="/mobile-detailing-high-springs-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>High Springs</a><a class="chip" href="/mobile-detailing-archer-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Archer</a><a class="chip" href="/mobile-detailing-micanopy-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Micanopy</a><a class="chip" href="/mobile-detailing-hawthorne-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hawthorne</a><a class="chip" href="/mobile-detailing-waldo-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Waldo</a><a class="chip" href="/mobile-detailing-melrose-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Melrose</a><a class="chip" href="/mobile-detailing-keystone-heights-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Keystone Heights</a><a class="chip" href="/mobile-detailing-starke-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Starke</a><a class="chip" href="/mobile-detailing-lake-city-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lake City</a><a class="chip" href="/mobile-detailing-ocala-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ocala</a><a class="chip" href="/mobile-detailing-williston-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Williston</a></div>
+<div class="btn-row" style="margin-top:2rem" data-reveal><a href="/free-quote" class="btn btn-primary" data-quote ><b>Check My Area</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="map" data-reveal="clip"><iframe title="Spartan Mobile Detailing service area map" src="https://maps.google.com/maps?q=Spartan+Mobile+Detailing+Rv%27s+and+Boats,+501+SW+75th+St,+Gainesville,+FL+32607&z=11&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section><section class="sec tight"><div class="wrap"><div class="cta-band" data-reveal="scale"><img class="bg" src="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/logo/spartan-mobile-detailing-logo.webp" alt="" loading="lazy"><span class="eyebrow">Free quote</span><h2 class="h-lg" style="margin-top:.8rem">Ready for a <span class="blue">showroom</span> finish?</h2><p class="lead">Tell us what you drive and we will send a free, no-obligation quote. We come to you anywhere in Gainesville and North Central Florida.</p><div class="btn-row"><a href="/free-quote" class="btn btn-primary" data-quote ><b>Get My Free Quote</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="tel:+13528709282" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.8 1.8 0 0 1-2 1.8A18 18 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2H7a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.8.7 2.6a1.8 1.8 0 0 1-.4 1.9L8 10a14.5 14.5 0 0 0 6 6l1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.7.6 2.6.7a1.8 1.8 0 0 1 1.5 1.7z"/></svg><b>(352) 870-9282</b></a></div></div></div></section></main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-grid">
+<div><a class="brand" href="/"><img src="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/logo/spartan-logo-180.png" alt="" width="52" height="49" loading="lazy"><span><b>Spartan</b><small>Mobile Detailing</small></span></a>
+<p class="muted" style="margin-top:1rem;max-width:34ch;font-size:.93rem">Licensed &amp; insured mobile detailing for cars, trucks, RVs, boats, aircraft and fleets across Gainesville and North Central Florida.</p>
+<address class="nap"><strong>Spartan Mobile Detailing</strong><br>501 SW 75th St<br>Gainesville, FL 32607<br><a href="tel:+13528709282">(352) 870-9282</a><br><a href="mailto:weslie@spartanmobiledetailing.com">weslie@spartanmobiledetailing.com</a></address>
+<div class="social"><a href="https://www.facebook.com/weslie29/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a><a href="https://www.google.com/search?q=Spartan+Mobile+Detailing+Rv%27s+and+Boats+Gainesville+FL" target="_blank" rel="noopener" aria-label="Google reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg></a><a href="sms:+13528709282" aria-label="Text us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></a></div></div>
+<div><h4>Services</h4><ul><li><a href="/mobile-car-detailing">Mobile Car &amp; Truck Detailing</a></li><li><a href="/interior-detailing">Interior Detailing &amp; Odor Removal</a></li><li><a href="/paint-correction">Paint Correction &amp; Polishing</a></li><li><a href="/ceramic-coating">Ceramic Coating &amp; Paint Sealants</a></li><li><a href="/rv-detailing">RV &amp; Motorhome Detailing</a></li><li><a href="/boat-detailing">Boat Detailing</a></li><li><a href="/aircraft-detailing">Aircraft Detailing</a></li><li><a href="/fleet-washing">Fleet Washing</a></li><li><a href="/headlight-restoration">Headlight Restoration</a></li><li><a href="/engine-bay-cleaning">Engine Bay Cleaning</a></li><li><a href="/pressure-washing">Residential Pressure Washing</a></li></ul></div>
+<div><h4>Service Areas</h4><ul><li><a href="/mobile-detailing-gainesville-fl">Gainesville, FL</a></li><li><a href="/mobile-detailing-alachua-fl">Alachua, FL</a></li><li><a href="/mobile-detailing-newberry-fl">Newberry, FL</a></li><li><a href="/mobile-detailing-jonesville-fl">Jonesville, FL</a></li><li><a href="/mobile-detailing-high-springs-fl">High Springs, FL</a></li><li><a href="/mobile-detailing-archer-fl">Archer, FL</a></li><li><a href="/mobile-detailing-micanopy-fl">Micanopy, FL</a></li><li><a href="/mobile-detailing-hawthorne-fl">Hawthorne, FL</a></li><li><a href="/mobile-detailing-waldo-fl">Waldo, FL</a></li><li><a href="/mobile-detailing-melrose-fl">Melrose, FL</a></li><li><a href="/mobile-detailing-keystone-heights-fl">Keystone Heights, FL</a></li><li><a href="/mobile-detailing-starke-fl">Starke, FL</a></li><li><a href="/mobile-detailing-lake-city-fl">Lake City, FL</a></li><li><a href="/mobile-detailing-ocala-fl">Ocala, FL</a></li><li><a href="/mobile-detailing-williston-fl">Williston, FL</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about">About Spartan</a></li><li><a href="/gallery">Our Work</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/services">All Services</a></li><li><a href="/service-areas">All Service Areas</a></li><li><a href="/free-quote">Free Quote</a></li></ul></div>
+</div>
+<div class="legal"><span>© <span data-year>2026</span> Spartan Mobile Detailing · Gainesville, FL</span><span>Licensed &amp; Insured · Mobile service — we come to you</span></div>
+</div></footer>
+<div class="mbar"><a href="tel:+13528709282" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.8 1.8 0 0 1-2 1.8A18 18 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2H7a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.8.7 2.6a1.8 1.8 0 0 1-.4 1.9L8 10a14.5 14.5 0 0 0 6 6l1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.7.6 2.6.7a1.8 1.8 0 0 1 1.5 1.7z"/></svg><b>(352) 870-9282</b></a><a href="/free-quote" class="btn btn-primary" data-quote ><b>Free Quote</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="qmodal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Free quote"><div class="scrim"></div><div class="qbox"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><form class="qform" novalidate>
+<div class="qhead"><img src="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets/logo/spartan-logo-180.png" alt="" width="58" height="55"><div><h3>Free Detailing Quote</h3><p>About 60 seconds · No obligation · We reply fast</p></div></div>
+<div class="qprog"><i></i></div><div class="qstep-label">Step 1</div>
+<div class="qviewport"><div class="qslides">
+<fieldset class="qslide" data-title="Vehicle" data-need="vehicle" style="border:0;margin:0"><h4>What are we detailing?</h4><div class="opt-grid"><label class="opt"><input type="radio" name="vehicle" value="car"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2-5.2A2 2 0 0 1 6.9 6.5h10.2a2 2 0 0 1 1.9 1.3L21 13v3.5a1 1 0 0 1-1 1h-1.2"/><path d="M5.2 17.5H4a1 1 0 0 1-1-1"/><path d="M3.5 12.5h17"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>Cars &amp; SUVs</span></label><label class="opt"><input type="radio" name="vehicle" value="truck"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5V12h9V7.5h5.2l2.8 4.5h1.5a.5.5 0 0 1 .5.5v4h-2"/><path d="M11.5 12h8"/><path d="M5 16.5H2.5"/><circle cx="7" cy="16.8" r="2"/><circle cx="17" cy="16.8" r="2"/><path d="M9 16.8h6"/><path d="M13.5 7.5V12"/></svg>Trucks</span></label><label class="opt"><input type="radio" name="vehicle" value="rv"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5V6.5a1 1 0 0 1 1-1h13.8a2 2 0 0 1 1.7.9l2.3 3.6a2 2 0 0 1 .2.9v5.6h-2"/><path d="M5 16.5H2.5"/><circle cx="7" cy="16.8" r="2"/><circle cx="16.5" cy="16.8" r="2"/><path d="M9 16.8h5.5"/><rect x="5" y="8" width="4" height="3" rx=".5"/><rect x="11" y="8" width="3" height="5" rx=".5"/><path d="M17.5 8h1.7l1.8 3h-3.5z"/></svg>RVs &amp; Campers</span></label><label class="opt"><input type="radio" name="vehicle" value="boat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18l-2.2 4.2a2 2 0 0 1-1.8 1.1H7a2 2 0 0 1-1.8-1.1z"/><path d="M6 14l1.5-4h7l3 4"/><path d="M10 10V6.5l4 1"/><path d="M2 21.5c1.5 0 1.5-.8 3-.8s1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8"/></svg>Boats</span></label><label class="opt"><input type="radio" name="vehicle" value="aircraft"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15.5v-1.6l-8-4.9V4.2a1.5 1.5 0 0 0-3 0V9l-7 4.9v1.6l7-2.1v4.1l-2 1.5V20l3.5-1 3.5 1v-1l-2-1.5v-4.1z"/></svg>Aircraft</span></label><label class="opt"><input type="radio" name="vehicle" value="fleet"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5V7.5a1 1 0 0 1 1-1h11l3.8 4h2.2a1 1 0 0 1 1 1v5h-2"/><path d="M5 16.5H2.5"/><circle cx="7" cy="16.8" r="2"/><circle cx="16.5" cy="16.8" r="2"/><path d="M9 16.8h5.5"/><path d="M14.5 6.5v4h3.8"/><path d="M5 10h6"/></svg>Fleets</span></label></div></fieldset>
+<fieldset class="qslide" data-title="Services" data-need="service" style="border:0;margin:0"><h4>Which services do you need?</h4><div class="pill-grid"><label class="opt pill"><input type="checkbox" name="services" value="mobile-car-detailing"><span>Mobile Car &amp; Truck Detailing</span></label><label class="opt pill"><input type="checkbox" name="services" value="interior-detailing"><span>Interior Detailing &amp; Odor Removal</span></label><label class="opt pill"><input type="checkbox" name="services" value="paint-correction"><span>Paint Correction &amp; Polishing</span></label><label class="opt pill"><input type="checkbox" name="services" value="ceramic-coating"><span>Ceramic Coating &amp; Paint Sealants</span></label><label class="opt pill"><input type="checkbox" name="services" value="rv-detailing"><span>RV &amp; Motorhome Detailing</span></label><label class="opt pill"><input type="checkbox" name="services" value="boat-detailing"><span>Boat Detailing</span></label><label class="opt pill"><input type="checkbox" name="services" value="aircraft-detailing"><span>Aircraft Detailing</span></label><label class="opt pill"><input type="checkbox" name="services" value="fleet-washing"><span>Fleet Washing</span></label><label class="opt pill"><input type="checkbox" name="services" value="headlight-restoration"><span>Headlight Restoration</span></label><label class="opt pill"><input type="checkbox" name="services" value="engine-bay-cleaning"><span>Engine Bay Cleaning</span></label><label class="opt pill"><input type="checkbox" name="services" value="pressure-washing"><span>Residential Pressure Washing</span></label></div></fieldset>
+<div class="qslide" data-title="Details"><h4>Tell us about it</h4>
+<div class="field"><label>Year, make &amp; model (or RV / boat length)</label><input name="vehicle_details" placeholder="e.g. 2022 Ford F-150 or 34 ft Class A"></div>
+<div class="field"><label>Size</label><select name="size"><option value="">Select size</option><option>Compact car</option><option>Sedan / small SUV</option><option>Full-size SUV / truck</option><option>Van / Sprinter</option><option>RV / trailer under 25 ft</option><option>RV / trailer 25–35 ft</option><option>RV / trailer 35 ft +</option><option>Boat under 20 ft</option><option>Boat 20 ft +</option><option>Aircraft</option><option>Multiple vehicles</option></select></div>
+<div class="range"><label class="sr" for="cond">Condition</label><output>Normal daily use</output><input id="cond" type="range" name="condition" min="1" max="5" step="1" value="2"><div class="scale"><span>Like new</span><span>Restoration</span></div></div></div>
+<div class="qslide" data-title="Location"><h4>Where &amp; when?</h4>
+<div class="row2"><div class="field"><label>City</label><select name="city"><option value="">Select city</option><option>Gainesville</option><option>Alachua</option><option>Newberry</option><option>Jonesville</option><option>High Springs</option><option>Archer</option><option>Micanopy</option><option>Hawthorne</option><option>Waldo</option><option>Melrose</option><option>Keystone Heights</option><option>Starke</option><option>Lake City</option><option>Ocala</option><option>Williston</option><option>Other</option></select></div>
+<div class="field"><label>Preferred date</label><input type="date" name="date"></div></div>
+<div class="field"><label>Service address (optional)</label><input name="address" autocomplete="street-address" placeholder="Street address or RV resort / storage lot"></div>
+<div class="field"><label>Anything we should know? (optional)</label><textarea name="notes" placeholder="Stains, odors, oxidation, pet hair, access notes…"></textarea></div></div>
+<div class="qslide" data-title="Contact"><h4>Where should we send your quote?</h4>
+<div class="field"><label>Full name</label><input name="full_name" autocomplete="name" required></div>
+<div class="row2"><div class="field"><label>Mobile phone</label><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="(352) 555-0123"></div>
+<div class="field"><label>Email (optional)</label><input type="email" name="email" autocomplete="email"></div></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes"><span>I agree to receive calls and text messages from Spartan Mobile Detailing about my quote and appointment. Message &amp; data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.</span></label></div>
+<div class="qslide qdone" data-title="Done"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5"/></svg></div><h4>Request received!</h4><p class="muted">Thanks — Weslie will reach out shortly with your quote. Need it sooner? Call or text <a class="blue" href="tel:+13528709282">(352) 870-9282</a>.</p></div>
+</div></div>
+<p class="qmsg" role="alert"></p>
+<div class="qnav"><button type="button" class="back" hidden>← Back</button><button type="button" class="btn btn-primary next"><b>Continue</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="qtrust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.6 5l3.4-.2.7 3.3 2.8 2-1.6 3 1 3.3-3.2 1.2-1.3 3.1-3.4-.7L12 22l-2.9-2-3.4.6-1.3-3.1-3.2-1.2 1-3.3-1.6-3 2.8-2 .7-3.3 3.4.2z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.4"/></svg>Licensed &amp; insured</span><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>4.7 on Google</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5V7.5a1 1 0 0 1 1-1h11l3.8 4h2.2a1 1 0 0 1 1 1v5h-2"/><circle cx="7" cy="16.8" r="2"/><circle cx="16.5" cy="16.8" r="2"/><path d="M9 16.8h5.5M5 16.5H2.5"/></svg>We come to you</span></div>
+</form></div></div>
+<div class="lb" role="dialog" aria-label="Photo viewer"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="nav-b prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><figure><img alt=""><p></p></figure><button class="nav-b next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</div>
+<script>/* Spartan Mobile Detailing — site interactions. Vanilla JS, no dependencies. */
+(function () {
+  'use strict';
+  var root = document.querySelector('.smd');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  var $ = function (s, c) { return (c || root).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    sget: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------- Cinematic logo intro ---------- */
+  var intro = $('.intro');
+  var hero = $('.hero');
+  function revealHero() { if (hero) hero.classList.add('in'); }
+  if (intro) {
+    var shine = $('.shine', intro);
+    if (shine) shine.style.setProperty('--logo-mask', 'url("' + intro.dataset.logo + '")');
+    if (reduce || store.sget('smd_intro')) {
+      intro.classList.add('gone'); revealHero();
+    } else {
+      store.sset('smd_intro', '1');
+      document.documentElement.style.overflow = 'hidden';
+      var done = false;
+      var finish = function () {
+        if (done) return; done = true;
+        intro.classList.add('out');
+        document.documentElement.style.overflow = '';
+        setTimeout(revealHero, 250);
+        setTimeout(function () { intro.classList.add('gone'); }, 1200);
+      };
+      intro.addEventListener('click', finish);
+      setTimeout(finish, 3100);
+    }
+  } else { setTimeout(revealHero, 60); }
+
+  /* ---------- Header, drawer, mega menu ---------- */
+  var hdr = $('.hdr'), mbar = $('.mbar'), lastY = 0;
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (hdr) {
+      hdr.classList.toggle('solid', y > 40);
+      hdr.classList.toggle('hide', y > 500 && y > lastY + 4 && !root.classList.contains('menu-open'));
+      if (y < lastY - 4) hdr.classList.remove('hide');
+    }
+    if (mbar) mbar.classList.toggle('show', y > 420);
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var burger = $('.burger');
+  if (burger) burger.addEventListener('click', function () {
+    var open = !root.classList.contains('menu-open');
+    root.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  });
+  $$('.drawer a').forEach(function (a, i) {
+    a.style.transitionDelay = (0.15 + i * 0.025) + 's';
+    a.addEventListener('click', function () { root.classList.remove('menu-open'); document.documentElement.style.overflow = ''; });
+  });
+  $$('.nav [data-menu]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var li = btn.parentElement, open = !li.classList.contains('open');
+      li.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    $$('.nav li.open').forEach(function (li) { if (!li.contains(e.target)) li.classList.remove('open'); });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    $$('[data-reveal]').forEach(function (el) { io.observe(el); });
+  } else { $$('[data-reveal]').forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ---------- Parallax (hero media & tagged elements) ---------- */
+  var px = $$('[data-parallax]');
+  if (px.length && !reduce) {
+    var ticking = false;
+    var runPx = function () {
+      var vh = window.innerHeight;
+      px.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var speed = parseFloat(el.dataset.parallax) || 0.15;
+        var off = (r.top + r.height / 2 - vh / 2) * -speed;
+        el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0) scale(1.08)';
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(runPx); } }, { passive: true });
+    runPx();
+  }
+
+  /* ---------- Sticky showcase image swap ---------- */
+  var figs = $$('.show-media figure'), items = $$('.show-item');
+  if (figs.length && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = items.indexOf(en.target);
+        items.forEach(function (it, j) { it.classList.toggle('on', j === i); });
+        figs.forEach(function (f, j) { f.classList.toggle('on', j === i); });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach(function (it) { sio.observe(it); });
+  }
+
+  /* ---------- Card spotlight follow ---------- */
+  $$('.scard').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---------- Count-up stats ---------- */
+  var counters = $$('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, t0 = null;
+        cio.unobserve(el);
+        if (reduce) { el.textContent = end.toFixed(dec) + (el.dataset.suffix || ''); return; }
+        var step = function (t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / 1600, 1), e = 1 - Math.pow(1 - p, 4);
+          el.textContent = (end * e).toFixed(dec) + (el.dataset.suffix || '');
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { cio.observe(c); });
+  }
+
+  /* ---------- Videos: play only while visible ---------- */
+  var vids = $$('video[data-auto]');
+  if (vids.length && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) {
+          if (!v.src && v.dataset.src) v.src = v.dataset.src;
+          if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { v.muted = true; vio.observe(v); });
+  }
+
+  /* ---------- Gallery filter + lightbox ---------- */
+  $$('.gal-filter').forEach(function (bar) {
+    var scope = bar.parentElement;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      $$('button', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      var f = b.dataset.filter;
+      $$('.gitem', scope).forEach(function (g) {
+        g.classList.toggle('hide', f !== 'all' && (' ' + g.dataset.tags + ' ').indexOf(' ' + f + ' ') < 0);
+      });
+    });
+  });
+  var lb = $('.lb');
+  if (lb) {
+    var lbImg = $('img', lb), lbCap = $('p', lb), list = [], idx = 0;
+    var show = function (i) {
+      idx = (i + list.length) % list.length;
+      var g = list[idx], im = $('img', g);
+      lbImg.src = g.dataset.full || im.currentSrc || im.src; lbImg.alt = im.alt; lbCap.textContent = im.alt;
+    };
+    root.addEventListener('click', function (e) {
+      var g = e.target.closest('.gitem'); if (!g) return;
+      list = $$('.gitem', g.parentElement).filter(function (x) { return !x.classList.contains('hide'); });
+      show(list.indexOf(g)); lb.classList.add('open'); $('.x', lb).focus();
+    });
+    var closeLb = function () { lb.classList.remove('open'); };
+    $('.x', lb).addEventListener('click', closeLb);
+    $('.prev', lb).addEventListener('click', function () { show(idx - 1); });
+    $('.next', lb).addEventListener('click', function () { show(idx + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
+
+  /* ---------- Quote slider form ---------- */
+  var WEBHOOK = window.SMD_WEBHOOK_URL || root.dataset.webhook || '';
+  var CONDITION = ['Well kept — light clean', 'Normal daily use', 'Needs some love', 'Heavily soiled', 'Full restoration'];
+
+  function initForm(form) {
+    var slides = $$('.qslide', form), track = $('.qslides', form), bar = $('.qprog i', form),
+      lbl = $('.qstep-label', form), back = $('.back', form), next = $('.next', form), msg = $('.qmsg', form),
+      total = slides.length - 1, cur = 0; // last slide = success
+    var range = $('input[type=range]', form), out = $('.range output', form);
+    function setRange() {
+      if (!range) return;
+      var v = +range.value; range.style.setProperty('--p', ((v - 1) / 4 * 100) + '%');
+      out.textContent = CONDITION[v - 1];
+    }
+    if (range) { range.addEventListener('input', setRange); setRange(); }
+    function go(i) {
+      cur = Math.max(0, Math.min(i, total));
+      track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+      var vp = track.parentElement, sh = slides[cur].offsetHeight; if (vp) vp.style.height = sh ? sh + 'px' : '';
+      if (bar) bar.style.width = (cur >= total ? 100 : ((cur + 1) / total) * 100) + '%';
+      if (lbl) lbl.textContent = cur >= total ? 'Sent' : 'Step ' + (cur + 1) + ' of ' + total + ' — ' + slides[cur].dataset.title;
+      if (back) back.hidden = cur === 0 || cur >= total;
+      if (next) { next.hidden = cur >= total; next.querySelector('b').textContent = cur === total - 1 ? 'Get My Free Quote' : 'Continue'; }
+      slides.forEach(function (s, j) { s.setAttribute('aria-hidden', j !== cur); s.inert = j !== cur; });
+      if (msg) msg.textContent = '';
+      var first = slides[cur].querySelector('input:not([type=hidden]),select,textarea');
+      if (first && form.closest('.qmodal.open') && window.innerWidth > 640) setTimeout(function () { first.focus({ preventScroll: true }); }, 450);
+    }
+    function valid() {
+      var s = slides[cur], ok = true;
+      if (s.dataset.need === 'vehicle' && !$('input[name=vehicle]:checked', form)) { msg.textContent = 'Choose what we are detailing.'; ok = false; }
+      if (s.dataset.need === 'service' && !$('input[name=services]:checked', form)) { msg.textContent = 'Pick at least one service.'; ok = false; }
+      $$('[required]', s).forEach(function (f) {
+        var bad = !f.value.trim() ||
+          (f.type === 'email' && f.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) ||
+          (f.type === 'tel' && f.value.replace(/\D/g, '').length < 10) ||
+          (f.type === 'checkbox' && !f.checked);
+        var wrap = f.closest('.field'); if (wrap) wrap.classList.toggle('err', bad);
+        if (bad) { ok = false; if (msg) msg.textContent = f.type === 'checkbox' ? 'Please agree so we can text or call you with your quote.' : 'Please complete the highlighted fields.'; }
+      });
+      return ok;
+    }
+    form.addEventListener('input', function (e) {
+      var w = e.target.closest && e.target.closest('.field.err'); if (w) w.classList.remove('err');
+      if (msg && !$('.field.err', slides[cur])) msg.textContent = '';
+    });
+    window.addEventListener('resize', function () { var vp = track.parentElement, sh = slides[cur].offsetHeight; if (vp) vp.style.height = sh ? sh + 'px' : ''; });
+    // auto-advance after choosing a vehicle (slider feel)
+    $$('input[name=vehicle]', form).forEach(function (r) {
+      r.addEventListener('change', function () { if (cur === 0) setTimeout(function () { go(1); }, 320); });
+    });
+    var phone = $('input[type=tel]', form);
+    if (phone) phone.addEventListener('input', function () {
+      var d = phone.value.replace(/\D/g, '').slice(0, 11); if (d.length === 11 && d[0] === '1') d = d.slice(1);
+      phone.value = d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6, 10) : d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d;
+    });
+    if (back) back.addEventListener('click', function () { go(cur - 1); });
+    if (next) next.addEventListener('click', function () {
+      if (!valid()) return;
+      if (cur === total - 1) submit(); else go(cur + 1);
+    });
+    form.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.type !== 'checkbox') { e.preventDefault(); next && next.click(); }
+    });
+    form.preset = function (vehicle, service) {
+      if (vehicle) { var r = $('input[name=vehicle][value="' + vehicle + '"]', form); if (r) r.checked = true; }
+      if (service) { var c = $('input[name=services][value="' + service + '"]', form); if (c) c.checked = true; }
+      go(vehicle ? 1 : 0);
+    };
+    function submit() {
+      var fd = new FormData(form), data = {};
+      fd.forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
+      var nm = (data.full_name || '').trim().split(/\s+/);
+      var params = new URLSearchParams(location.search);
+      var payload = {
+        first_name: nm[0] || '', last_name: nm.slice(1).join(' '), full_name: data.full_name || '',
+        phone: data.phone || '', email: data.email || '',
+        vehicle_type: data.vehicle || '', services: data.services || '',
+        vehicle_details: data.vehicle_details || '', vehicle_size: data.size || '',
+        condition: CONDITION[(+data.condition || 2) - 1], city: data.city || '', address: data.address || '',
+        preferred_date: data.date || '', notes: data.notes || '',
+        sms_consent: data.consent ? 'yes' : 'no', source: 'Website quote slider', page_url: location.href, page_title: document.title,
+        utm_source: params.get('utm_source') || '', utm_medium: params.get('utm_medium') || '', utm_campaign: params.get('utm_campaign') || '',
+        submitted_at: new Date().toISOString()
+      };
+      next.disabled = true; next.querySelector('b').textContent = 'Sending…';
+      var finish = function () {
+        store.set('smd_quote_sent', '1'); go(total); next.disabled = false;
+        try { (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form: 'quote_slider', vehicle: payload.vehicle_type }); } catch (e) {}
+        try { if (window.fbq) window.fbq('track', 'Lead'); } catch (e) {}
+      };
+      if (!WEBHOOK) { console.warn('[Spartan] No webhook URL set — set window.SMD_WEBHOOK_URL. Payload:', payload); finish(); return; }
+      fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
+        .catch(function () {
+          // CORS fallback: simple request the browser always allows
+          fetch(WEBHOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(payload) })
+            .then(finish).catch(function () {
+              next.disabled = false; next.querySelector('b').textContent = 'Get My Free Quote';
+              msg.textContent = 'Something went wrong. Please call or text (352) 870-9282.';
+            });
+        });
+    }
+    go(0);
+    return form;
+  }
+  var forms = $$('.qform').map(initForm);
+
+  // Modal
+  var modal = $('.qmodal'), mform = modal && $('.qform', modal), lastFocus = null;
+  function openQuote(vehicle, service) {
+    var inl0 = $('.qform.inline');
+    if (!modal || inl0) { var inl = inl0; if (inl) { inl.scrollIntoView({ behavior: 'smooth', block: 'center' }); inl.preset && inl.preset(vehicle, service); } return; }
+    lastFocus = document.activeElement;
+    if (vehicle || service) mform.preset(vehicle, service);
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(function () { var x = $('.x', modal); x && x.focus({ preventScroll: true }); }, 50);
+  }
+  function closeQuote() {
+    if (!modal) return;
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    store.set('smd_quote_dismissed', String(Date.now()));
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  window.SMDQuote = { open: openQuote, close: closeQuote };
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-quote]'); if (!t) return;
+    e.preventDefault(); openQuote(t.dataset.vehicle, t.dataset.service);
+  });
+  if (modal) {
+    $('.x', modal).addEventListener('click', closeQuote);
+    $('.scrim', modal).addEventListener('click', closeQuote);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeQuote(); });
+    // Auto pop-up for new visitors: after 9s or 40% scroll, not more than once every 3 days.
+    var dismissed = +store.get('smd_quote_dismissed') || 0;
+    var allowAuto = !root.dataset.noauto && !store.get('smd_quote_sent') && Date.now() - dismissed > 3 * 864e5;
+    if (allowAuto) {
+      var fired = false, fire = function () {
+        if (fired || root.classList.contains('menu-open') || (lb && lb.classList.contains('open'))) return;
+        fired = true; window.removeEventListener('scroll', onDepth); openQuote();
+      };
+      var onDepth = function () {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        if (h > 0 && window.scrollY / h > 0.4) fire();
+      };
+      setTimeout(fire, 9000);
+      window.addEventListener('scroll', onDepth, { passive: true });
+    }
+  }
+
+  // Footer year
+  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+</script>
