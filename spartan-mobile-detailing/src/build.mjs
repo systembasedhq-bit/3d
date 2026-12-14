@@ -5,15 +5,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { business as B, img, video, reviews, vehicles, services, cities, homeFaqs, process as steps } from './data.mjs';
+import { business as B, img, video, vsl, reviews, vehicles, services, cities, homeFaqs, process as steps } from './data.mjs';
 import { icons as I } from './icons.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CFG = {
-  siteUrl: process.env.SITE_URL || 'https://spartanmobiledetailing.com',
+  siteUrl: process.env.SITE_URL || `https://${B.domain}`,
   cdn: process.env.ASSET_CDN || 'https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@776da021b77c842eb8320019454ff91827b93b9c/spartan-mobile-detailing/assets',
   webhook: process.env.GHL_WEBHOOK_URL || '',
 };
+const MAN = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/img/manifest.json'), 'utf8'));
 const CSS = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8').replace(/\n\s*/g, '\n').trim();
 const JS = fs.readFileSync(path.join(ROOT, 'src/app.js'), 'utf8');
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">';
@@ -28,10 +29,25 @@ const ICON_FOR = { car: 'car', truck: 'truck', rv: 'rv', boat: 'boat', aircraft:
 let A = ''; // asset base, set per build target
 
 // ---------- small components ----------
-function pic(key, { sizes = '(max-width: 900px) 100vw, 50vw', eager = false, cls = '', alt } = {}) {
+// Every photo and clip may appear on the site exactly once. USE is on during the check pass.
+let USE = null, PAGE = '';
+function use(key) {
+  if (!USE) return;
+  if (USE.has(key)) throw new Error(`Duplicate media "${key}" on /${PAGE} (already used on /${USE.get(key)})`);
+  USE.set(key, PAGE);
+}
+function pic(key, { sizes = '(max-width: 900px) 100vw, 50vw', eager = false, cls = '', alt, again = false } = {}) {
   const m = img[key];
-  const w = 1200, h = Math.round((w * m.h) / m.w);
-  return `<img class="${cls}" src="${A}/img/${m.src}-800.webp" srcset="${A}/img/${m.src}-800.webp 800w, ${A}/img/${m.src}.webp 1600w" sizes="${sizes}" alt="${esc(alt || m.alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  if (!m) throw new Error(`Unknown image key "${key}"`);
+  if (!MAN[m.src]) throw new Error(`Image file missing for "${key}" (${m.src})`);
+  if (!again) use(key);
+  const [w, h] = MAN[m.src];
+  const srcset = w > 800 ? `${A}/img/${m.src}-800.webp 800w, ${A}/img/${m.src}.webp ${w}w` : `${A}/img/${m.src}.webp ${w}w`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="${A}/img/${m.src}-800.webp" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt || m.alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+function vid(key, { cls = '', parallax = '', label } = {}) {
+  const v = video[key]; use(`video:${key}`);
+  return `<video${cls ? ` class="${cls}"` : ''} data-auto data-src="${A}/video/${v.src}" poster="${A}/video/${v.poster}" muted loop playsinline preload="none"${parallax ? ` data-parallax="${parallax}"` : ''} aria-label="${esc(label || v.label || '')}"></video>`;
 }
 const art = (icon) => `<div class="art">${I[icon] || I.sparkle}</div>`;
 const stars = (r = 5) => `<span class="stars" aria-label="${r} out of 5 stars">${I.star.repeat(Math.floor(r))}${r % 1 ? I.starHalf : ''}</span>`;
@@ -74,7 +90,7 @@ function footer() {
   return `<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
 <div><a class="brand" href="/"><img src="${A}/logo/spartan-logo-180.png" alt="" width="52" height="49" loading="lazy"><span><b>Spartan</b><small>Mobile Detailing</small></span></a>
-<p class="muted" style="margin-top:1rem;max-width:34ch;font-size:.93rem">Licensed &amp; insured mobile detailing for cars, trucks, RVs, boats, aircraft and fleets across Gainesville and North Central Florida.</p>
+<p class="muted" style="margin-top:1rem;max-width:34ch;font-size:.93rem">Licensed &amp; insured mobile detailing for cars, trucks, RVs, boats, aircraft and commercial equipment across Gainesville and North Central Florida.</p>
 <address class="nap"><strong>${esc(B.name)}</strong><br>${B.street}<br>${B.city}, ${B.region} ${B.zip}<br><a href="${B.phoneHref}">${B.phone}</a><br><a href="mailto:${B.email}">${B.email}</a></address>
 <div class="social"><a href="${B.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${I.facebook}</a><a href="${B.googleSearch}" target="_blank" rel="noopener" aria-label="Google reviews">${I.google}</a><a href="${B.smsHref}" aria-label="Text us">${I.msg}</a></div></div>
 <div><h4>Services</h4><ul>${services.map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join('')}</ul></div>
@@ -86,32 +102,37 @@ function footer() {
 <div class="mbar">${btnCall('btn btn-ghost')}${btnQuote('Free Quote')}</div>`;
 }
 
-function quoteForm(inline = false) {
+let FORM_N = 0;
+function quoteForm({ inline = false, contactFirst = false, cls = '', source = '' } = {}) {
+  const n = ++FORM_N;
   const vopts = vehicles.map((v) => `<label class="opt"><input type="radio" name="vehicle" value="${v.key}"><span>${I[ICON_FOR[v.key]]}${esc(v.label)}</span></label>`).join('');
   const sopts = services.map((s) => `<label class="opt pill"><input type="checkbox" name="services" value="${s.slug}"><span>${esc(s.name)}</span></label>`).join('');
-  const sizes = ['Compact car', 'Sedan / small SUV', 'Full-size SUV / truck', 'Van / Sprinter', 'RV / trailer under 25 ft', 'RV / trailer 25–35 ft', 'RV / trailer 35 ft +', 'Boat under 20 ft', 'Boat 20 ft +', 'Aircraft', 'Multiple vehicles'];
+  const sizes = ['Compact car', 'Sedan / small SUV', 'Full-size SUV / truck', 'Van / Sprinter', 'RV / trailer under 25 ft', 'RV / trailer 25–35 ft', 'RV / trailer 35 ft +', 'Boat under 20 ft', 'Boat 20 ft +', 'Aircraft', 'Commercial truck / trailer / equipment', 'Multiple vehicles'];
   const copts = cities.map((c) => `<option>${esc(c.name)}</option>`).join('');
-  return `<form class="qform${inline ? ' inline' : ''}" novalidate>
+  const contact = `<div class="qslide" data-title="Contact"${contactFirst ? ' data-capture="1"' : ''}><h4>${contactFirst ? 'Start with your details' : 'Where should we send your quote?'}</h4>
+<div class="field"><label for="qn${n}">Full name</label><input id="qn${n}" name="full_name" autocomplete="name" required></div>
+<div class="row2"><div class="field"><label for="qp${n}">Mobile phone</label><input id="qp${n}" type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="(352) 555-0123"></div>
+<div class="field"><label for="qe${n}">Email${contactFirst ? '' : ' (optional)'}</label><input id="qe${n}" type="email" name="email" autocomplete="email"${contactFirst ? ' required' : ''}></div></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes"><span>I agree to receive calls and text messages from ${esc(B.name)} about my quote and appointment. Message &amp; data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.</span></label></div>`;
+  const vehicle = `<fieldset class="qslide" data-title="Vehicle" data-need="vehicle" style="border:0;margin:0"><h4>What are we detailing<span data-fname></span>?</h4><div class="opt-grid">${vopts}</div></fieldset>`;
+  const service = `<fieldset class="qslide" data-title="Services" data-need="service" style="border:0;margin:0"><h4>Which services do you need?</h4><div class="pill-grid">${sopts}</div></fieldset>`;
+  const details = `<div class="qslide" data-title="Details"><h4>Tell us about it</h4>
+<div class="field"><label for="qv${n}">Year, make &amp; model (or RV / boat length)</label><input id="qv${n}" name="vehicle_details" placeholder="e.g. 2022 Ford F-150 or 34 ft Class A"></div>
+<div class="field"><label for="qs${n}">Size</label><select id="qs${n}" name="size"><option value="">Select size</option>${sizes.map((x) => `<option>${x}</option>`).join('')}</select></div>
+<div class="range"><label class="sr" for="qc${n}">Condition</label><output>Normal daily use</output><input id="qc${n}" type="range" name="condition" min="1" max="5" step="1" value="2"><div class="scale"><span>Like new</span><span>Restoration</span></div></div></div>`;
+  const location = `<div class="qslide" data-title="Location"><h4>Where &amp; when?</h4>
+<div class="row2"><div class="field"><label for="qy${n}">City</label><select id="qy${n}" name="city"><option value="">Select city</option>${copts}<option>Other</option></select></div>
+<div class="field"><label for="qd${n}">Preferred date</label><input id="qd${n}" type="date" name="date"></div></div>
+<div class="field"><label for="qa${n}">Service address (optional)</label><input id="qa${n}" name="address" autocomplete="street-address" placeholder="Street address, business, RV resort or storage lot"></div>
+<div class="field"><label for="qt${n}">Anything we should know? (optional)</label><textarea id="qt${n}" name="notes" placeholder="Stains, odors, oxidation, pet hair, fleet size, access notes…"></textarea></div></div>`;
+  const done = `<div class="qslide qdone" data-title="Done"><div class="ok">${I.check}</div><h4>Request received<span data-fname></span>.</h4><p class="muted">Weslie will reach out shortly with your quote. Need it sooner? Call or text <a class="blue" href="${B.phoneHref}">${B.phone}</a>.</p></div>`;
+  const order = contactFirst ? [contact, vehicle, service, details, location] : [vehicle, service, details, location, contact];
+  return `<form class="qform${inline ? ' inline' : ''}${cls ? ' ' + cls : ''}" novalidate${contactFirst ? ' data-contact-first="1"' : ''}${source ? ` data-source="${esc(source)}"` : ''}>
 <div class="qhead"><img src="${A}/logo/spartan-logo-180.png" alt="" width="58" height="55"><div><h3>Free Detailing Quote</h3><p>About 60 seconds · No obligation · We reply fast</p></div></div>
 <div class="qprog"><i></i></div><div class="qstep-label">Step 1</div>
 <div class="qviewport"><div class="qslides">
-<fieldset class="qslide" data-title="Vehicle" data-need="vehicle" style="border:0;margin:0"><h4>What are we detailing?</h4><div class="opt-grid">${vopts}</div></fieldset>
-<fieldset class="qslide" data-title="Services" data-need="service" style="border:0;margin:0"><h4>Which services do you need?</h4><div class="pill-grid">${sopts}</div></fieldset>
-<div class="qslide" data-title="Details"><h4>Tell us about it</h4>
-<div class="field"><label>Year, make &amp; model (or RV / boat length)</label><input name="vehicle_details" placeholder="e.g. 2022 Ford F-150 or 34 ft Class A"></div>
-<div class="field"><label>Size</label><select name="size"><option value="">Select size</option>${sizes.map((x) => `<option>${x}</option>`).join('')}</select></div>
-<div class="range"><label class="sr" for="cond">Condition</label><output>Normal daily use</output><input id="cond" type="range" name="condition" min="1" max="5" step="1" value="2"><div class="scale"><span>Like new</span><span>Restoration</span></div></div></div>
-<div class="qslide" data-title="Location"><h4>Where &amp; when?</h4>
-<div class="row2"><div class="field"><label>City</label><select name="city"><option value="">Select city</option>${copts}<option>Other</option></select></div>
-<div class="field"><label>Preferred date</label><input type="date" name="date"></div></div>
-<div class="field"><label>Service address (optional)</label><input name="address" autocomplete="street-address" placeholder="Street address or RV resort / storage lot"></div>
-<div class="field"><label>Anything we should know? (optional)</label><textarea name="notes" placeholder="Stains, odors, oxidation, pet hair, access notes…"></textarea></div></div>
-<div class="qslide" data-title="Contact"><h4>Where should we send your quote?</h4>
-<div class="field"><label>Full name</label><input name="full_name" autocomplete="name" required></div>
-<div class="row2"><div class="field"><label>Mobile phone</label><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="(352) 555-0123"></div>
-<div class="field"><label>Email (optional)</label><input type="email" name="email" autocomplete="email"></div></div>
-<label class="consent"><input type="checkbox" name="consent" value="yes"><span>I agree to receive calls and text messages from ${esc(B.name)} about my quote and appointment. Message &amp; data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.</span></label></div>
-<div class="qslide qdone" data-title="Done"><div class="ok">${I.check}</div><h4>Request received!</h4><p class="muted">Thanks — Weslie will reach out shortly with your quote. Need it sooner? Call or text <a class="blue" href="${B.phoneHref}">${B.phone}</a>.</p></div>
+${order.join('\n')}
+${done}
 </div></div>
 <p class="qmsg" role="alert"></p>
 <div class="qnav"><button type="button" class="back" hidden>← Back</button><button type="button" class="btn btn-primary next"><b>Continue</b>${I.arrow}</button></div>
@@ -125,7 +146,7 @@ ${introOn ? `<div class="intro" data-logo="${A}/logo/spartan-mobile-detailing-lo
 ${header(active)}
 <main>${main}</main>
 ${footer()}
-<div class="qmodal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Free quote"><div class="scrim"></div><div class="qbox"><button class="x" aria-label="Close">${I.close}</button>${quoteForm()}</div></div>
+<div class="qmodal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Free quote"><div class="scrim"></div><div class="qbox"><button class="x" aria-label="Close">${I.close}</button>${quoteForm({ source: 'Website quote pop-up' })}</div></div>
 <div class="lb" role="dialog" aria-label="Photo viewer"><button class="x" aria-label="Close">${I.close}</button><button class="nav-b prev" aria-label="Previous">${I.left}</button><figure><img alt=""><p></p></figure><button class="nav-b next" aria-label="Next">${I.right}</button></div>
 </div>`;
 }
@@ -156,9 +177,8 @@ function servicesGrid(list = services, heading = true) {
   return `<section class="sec alt"><div class="wrap">${heading ? sectionHead('Services', 'Everything we do', 'Detailing services for every vehicle — and the paint, interior and protection work that keeps it looking new.') : ''}
 <div class="grid g3">${list.map((s, i) => `<a class="scard" href="${svcUrl(s)}" data-reveal style="--d:${(i % 3) * 0.06}s"><span class="ic">${I[s.icon]}</span><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="link-arrow">Learn more ${I.arrow}</span></a>`).join('')}</div></div></section>`;
 }
-function videoDuo() {
-  const v = (k) => `<figure class="vphone"><video data-auto data-src="${A}/video/${video[k].src}" poster="${A}/video/${video[k].poster}" muted loop playsinline preload="none" aria-label="${esc(video[k].label)}"></video><figcaption>${esc(video[k].label)}</figcaption></figure>`;
-  return `<div class="vids" data-reveal>${v('truck')}${v('rv')}</div>`;
+function clip(k) {
+  return `<div class="vids" data-reveal><figure class="vphone">${vid(k)}<figcaption>${esc(video[k].label)}</figcaption></figure></div>`;
 }
 
 // ---------- JSON-LD ----------
@@ -166,7 +186,7 @@ const bizId = `${CFG.siteUrl}/#business`;
 function bizSchema() {
   return {
     '@context': 'https://schema.org', '@type': ['AutoWash', 'LocalBusiness'], '@id': bizId,
-    name: B.name, alternateName: B.legalName, description: 'Licensed and insured mobile detailing for cars, trucks, RVs, boats, aircraft and fleets in Gainesville, FL and North Central Florida.',
+    name: B.name, alternateName: B.legalName, description: 'Licensed and insured mobile detailing for cars, trucks, RVs, boats, aircraft, commercial fleets and equipment in Gainesville, FL and North Central Florida.',
     url: CFG.siteUrl + '/', telephone: '+1-352-870-9282', email: B.email,
     image: `${CFG.cdn}/img/porsche-911-mobile-detail.webp`, logo: `${CFG.cdn}/logo/spartan-mobile-detailing-logo.png`,
     address: { '@type': 'PostalAddress', streetAddress: B.street, addressLocality: B.city, addressRegion: B.region, postalCode: B.zip, addressCountry: 'US' },
@@ -184,58 +204,83 @@ const pages = [];
 function add(p) { pages.push(p); }
 
 // HOME
+function filmHero() {
+  const W = video.vslWide, T = video.vslTall;
+  use('video:vslWide'); use('video:vslTall');
+  const cues = JSON.stringify(vsl.cues).replace(/'/g, '&#39;');
+  return `<section class="vsl" data-vsl data-cues='${cues}' data-duration="${vsl.duration}" aria-label="${esc(B.name)} — film">
+<div class="vsl-stage"><div class="vsl-pin">
+<video class="vsl-video" muted playsinline preload="metadata" poster="${A}/video/${W.poster}" data-wide="${A}/video/${W.src}" data-tall="${A}/video/${T.src}" data-poster-wide="${A}/video/${W.poster}" data-poster-tall="${A}/video/${T.poster}" aria-label="Spartan Mobile Detailing at work: commercial trucks, RVs, boats, engine bays, paint correction, cars and interiors"></video>
+<div class="vsl-grade" aria-hidden="true"></div><div class="vsl-bars" aria-hidden="true"><i></i><i></i></div>
+<div class="vsl-cap" aria-hidden="true"><span class="n"></span><span class="k"></span><span class="h"></span></div>
+<div class="vsl-ui"><div class="vsl-prog" aria-hidden="true"><i></i></div><button type="button" class="vsl-skip">Skip film <span aria-hidden="true">›</span></button><button type="button" class="vsl-play" hidden>${I.arrow}<b>Play film</b></button></div>
+</div></div>
+<div class="vsl-end"><div class="wrap vsl-grid">
+<div class="vsl-brand">
+<div class="vsl-logo" data-logo="${A}/logo/spartan-mobile-detailing-logo.png"><div class="ring"></div><img src="${A}/logo/spartan-mobile-detailing-logo.webp" alt="${esc(B.name)} logo" width="900" height="850" fetchpriority="high"><div class="shine"></div></div>
+<span class="eyebrow">Gainesville, FL · Licensed &amp; insured</span>
+<h1 class="h-xl"><span class="line"><span>Mobile detailing</span></span><span class="line"><span class="chrome">that comes to you</span></span></h1>
+<p class="lead">Cars, trucks, RVs, boats, aircraft and commercial equipment — detailed at your home, business, storage lot or hangar across North Central Florida.</p>
+<ul class="vsl-contact">
+<li>${I.badge}<span><small>Owner</small><b>${esc(B.owner)} · ${esc(B.name)}</b></span></li>
+<li>${I.phone}<span><small>Call or text</small><a href="${B.phoneHref}"><b>${B.phone}</b></a></span></li>
+<li>${I.mail}<span><small>Email</small><a href="mailto:${B.email}"><b>${B.email}</b></a></span></li>
+</ul>
+<div class="vsl-meta">${ratingPill()}<button type="button" class="vsl-replay">${I.arrow}<b>Replay film</b></button></div>
+</div>
+<div class="vsl-form">${quoteForm({ contactFirst: true, cls: 'film', source: 'Home film quote' })}</div>
+</div></div>
+<span class="scroll-cue" aria-hidden="true"></span></section>`;
+}
+
 add({
-  slug: '', name: 'Home', active: 'home',
-  title: 'Spartan Mobile Detailing | Mobile Car, RV, Boat & Aircraft Detailing in Gainesville, FL',
-  description: 'Licensed & insured mobile detailing in Gainesville, FL. Cars, trucks, RVs, boats, aircraft & fleets — interior detailing, paint correction, ceramic coating & more. 4.7★ on Google. Free quote.',
-  image: 'porsche-911-mobile-detail',
+  slug: '', name: 'Home', active: 'home', noauto: true, introOn: false,
+  title: 'Spartan Mobile Detailing | Mobile Car, RV, Boat & Commercial Detailing in Gainesville, FL',
+  description: 'Licensed & insured mobile detailing in Gainesville, FL. Cars, trucks, RVs, boats, aircraft, commercial fleets & equipment — interior detailing, paint correction, ceramic coating & more. 4.7★ on Google.',
+  image: 'spartan-mobile-detailing-service-vans',
   schema: () => [bizSchema(), faqSchema(homeFaqs)],
   main: () => {
     const show = [
-      ['mobile-car-detailing', 'porscheSide'], ['rv-detailing', 'rvSolitude'], ['paint-correction', 'shelbyRed'], ['interior-detailing', 'tesla'],
-      ['ceramic-coating', 'gmcGrille'], ['boat-detailing', null], ['aircraft-detailing', null], ['fleet-washing', 'vans'],
+      ['mobile-car-detailing', 'vetteZ06'], ['rv-detailing', 'rvSuperC'], ['paint-correction', 'shelbyRed'], ['interior-detailing', 'bmwLeather'],
+      ['ceramic-coating', 'shelbyGray'], ['boat-detailing', 'boatShearwater'],
     ];
+    const com = svc['commercial-fleet-washing'];
     return `
-<section class="hero"><div class="hero-media"><video data-auto data-src="${A}/video/${video.hero.src}" poster="${A}/video/${video.hero.poster}" muted loop playsinline preload="none" data-parallax="0.12" aria-hidden="true"></video></div>
-<div class="wrap hero-inner"><div>
-<span class="eyebrow">Gainesville, FL · Licensed &amp; insured</span>
-<h1 class="h-xl"><span class="line"><span>Mobile detailing</span></span><span class="line"><span class="chrome">built for every</span></span><span class="line"><span>ride you own</span></span></h1>
-<p class="lead">Cars, trucks, RVs, boats and aircraft — detailed at your home, office, storage lot or hangar. Hand washing, interior deep cleaning, paint correction and ceramic protection by Spartan Mobile Detailing.</p>
-<div class="btn-row">${btnQuote()}${btnCall()}</div>
-<div class="hero-badges">${ratingPill()}</div></div>
-<img class="hero-logo" src="${A}/logo/spartan-mobile-detailing-logo.webp" alt="Spartan Mobile Detailing logo" width="300" height="283" fetchpriority="high"></div>
-<span class="scroll-cue" aria-hidden="true"></span></section>
+${filmHero()}
 
-<div class="trust" aria-label="Highlights"><div class="marquee">${Array(2).fill(['Licensed &amp; Insured', 'We Come To You', `${B.rating}★ Google Rating`, 'Cars &amp; Trucks', 'RVs &amp; Motorhomes', 'Boats', 'Aircraft', 'Fleet Washing', 'Ceramic Coating', 'Paint Correction']).flat().map((t, i) => `<span>${[I.badge, I.van, I.star, I.car, I.rv, I.boat, I.plane, I.fleet, I.shield, I.polisher][i % 10]}${t}</span>`).join('')}</div></div>
+<div class="trust" aria-label="Highlights"><div class="marquee">${Array(2).fill(['Licensed &amp; Insured', 'We Come To You', `${B.rating}★ Google Rating`, 'Cars &amp; Trucks', 'RVs &amp; Motorhomes', 'Boats', 'Aircraft', 'Commercial &amp; Equipment', 'Ceramic Coating', 'Paint Correction']).flat().map((t, i) => `<span>${[I.badge, I.van, I.star, I.car, I.rv, I.boat, I.plane, I.fleet, I.shield, I.polisher][i % 10]}${t}</span>`).join('')}</div></div>
 
 <section class="sec"><div class="wrap">
 <div class="split" style="margin-bottom:clamp(3rem,6vw,5rem)"><div>${sectionHead('Why Spartan', 'One detailer. <span class="blue">Every vehicle.</span>', 'Spartan Mobile Detailing is owner-operated by Weslie and a small, hard-working crew. Customers mention the same things again and again: on-time arrivals, a heads-up text before we pull up, clear communication, and work that is checked with you before we leave.')}
 <div class="btn-row" data-reveal>${btnQuote('Start My Quote')}<a class="btn btn-ghost" href="/about"><b>About us</b></a></div></div>
-<div class="stats" data-reveal><div class="stat"><b><span data-count="${B.rating}">0</span>★</b><span>Google rating</span></div><div class="stat"><b><span data-count="${B.reviewCount}">0</span></b><span>Google reviews</span></div><div class="stat"><b><span data-count="6">0</span></b><span>Vehicle types we detail</span></div><div class="stat"><b><span data-count="${cities.length}">0</span></b><span>Communities served</span></div></div></div>
+<div class="stats" data-reveal><div class="stat"><b><span data-count="${B.rating}">0</span>★</b><span>Google rating</span></div><div class="stat"><b><span data-count="${B.reviewCount}">0</span></b><span>Google reviews</span></div><div class="stat"><b><span data-count="${vehicles.length}">0</span></b><span>Vehicle categories</span></div><div class="stat"><b><span data-count="${cities.length}">0</span></b><span>Communities served</span></div></div></div>
 ${sectionHead('What we detail', 'Pick your <span class="blue">ride</span>')}
 <div class="vcards">${vehicles.map((v, i) => `<a class="vcard" href="${svcUrl(svc[v.service])}" data-reveal style="--d:${i * 0.06}s">${v.image ? pic(v.image, { sizes: '(max-width:620px) 50vw, 17vw' }) : art(ICON_FOR[v.key])}<div><h3>${v.label}</h3><p>Explore ${I.arrow}</p></div></a>`).join('')}</div>
 </div></section>
 
 <section class="sec alt"><div class="wrap">${sectionHead('Services', 'Detailing, done <span class="blue">right</span>', 'Scroll through our core services — every one performed on-site with professional equipment and products.')}
-<div class="showcase"><div class="show-media" aria-hidden="true">${show.map(([s, k], i) => `<figure class="${i === 0 ? 'on' : ''}">${k ? pic(k, { sizes: '50vw' }) : art(svc[s].icon)}<figcaption>${k ? esc(img[k].alt) : esc(svc[s].name)}</figcaption></figure>`).join('')}</div>
-<div class="show-list">${show.map(([s, k], i) => { const x = svc[s]; return `<article class="show-item${i === 0 ? ' on' : ''}"><div class="thumb">${k ? pic(k, { sizes: '100vw' }) : art(x.icon)}</div><span class="num">0${i + 1}</span><h3 class="h-md">${esc(x.name)}</h3><p>${esc(x.intro[0])}</p><a class="link-arrow" href="${svcUrl(x)}">${esc(x.name)} ${I.arrow}</a></article>`; }).join('')}</div></div>
+<div class="showcase"><div class="show-media" aria-hidden="true">${show.map(([s, k], i) => `<figure class="${i === 0 ? 'on' : ''}">${pic(k, { sizes: '50vw' })}<figcaption>${esc(img[k].alt)}</figcaption></figure>`).join('')}</div>
+<div class="show-list">${show.map(([s, k], i) => { const x = svc[s]; return `<article class="show-item${i === 0 ? ' on' : ''}"><div class="thumb">${pic(k, { sizes: '100vw', again: true })}</div><span class="num">0${i + 1}</span><h3 class="h-md">${esc(x.name)}</h3><p>${esc(x.intro[0])}</p><a class="link-arrow" href="${svcUrl(x)}">${esc(x.name)} ${I.arrow}</a></article>`; }).join('')}</div></div>
 <div class="chips" style="margin-top:2.5rem" data-reveal>${services.filter((s) => !show.find(([k]) => k === s.slug)).map((s) => `<a class="chip" href="${svcUrl(s)}">${I.sparkle}${esc(s.name)}</a>`).join('')}<a class="chip" href="/services">${I.arrow}All services</a></div>
 </div></section>
 
-<section class="sec"><div class="wrap spot"><div class="media" data-reveal="clip">${pic('rvOxidation', { sizes: '(max-width:900px) 100vw, 45vw' })}<span class="tag">50/50 test panel</span></div>
+<section class="sec commercial"><div class="wrap split"><div class="media wide" data-reveal="clip">${pic('commTrucks1', { sizes: '(max-width:900px) 100vw, 50vw' })}<span class="tag">Commercial</span></div>
+<div>${sectionHead('Commercial &amp; equipment', 'Fleets, trucks &amp; <span class="blue">heavy equipment</span>', 'Work trucks, box trucks, semis, trailers and job-site equipment washed on site — at your yard, shop or job site, on a schedule that keeps your vehicles working.')}
+<ul class="checks" data-reveal><li>${I.checkCircle}Fleet programs: weekly, bi-weekly or monthly</li><li>${I.checkCircle}Semis, trailers, box trucks &amp; service vans</li><li>${I.checkCircle}Equipment degreasing &amp; cab interiors</li><li>${I.checkCircle}Licensed &amp; insured for commercial sites</li></ul>
+<div class="btn-row" style="margin-top:2rem" data-reveal>${btnQuote('Quote My Fleet', `data-vehicle="fleet" data-service="${com.slug}"`)}<a class="btn btn-ghost" href="${svcUrl(com)}"><b>Commercial washing</b></a></div></div></div></section>
+
+<section class="sec alt"><div class="wrap spot"><div class="media" data-reveal="clip">${pic('rvOxidation', { sizes: '(max-width:900px) 100vw, 45vw' })}<span class="tag">50/50 test panel</span></div>
 <div>${sectionHead('Project spotlight', 'Faded fiberglass, <span class="blue">brought back</span>', 'This Thor Windsport shows a 50/50 test spot: chalky, oxidized fiberglass beside a section we compounded and polished. Florida sun does this to every RV and boat — machine polishing and protection reverse it.')}
 <ul class="checks" data-reveal><li>${I.checkCircle}Oxidation &amp; chalking removed by machine compounding</li><li>${I.checkCircle}Black streaks and water stripes buffed out</li><li>${I.checkCircle}Finished with wax, sealant or ceramic protection</li></ul>
 <div class="btn-row" style="margin-top:2rem" data-reveal>${btnQuote('Quote My RV', 'data-vehicle="rv" data-service="rv-detailing"')}<a class="btn btn-ghost" href="/rv-detailing"><b>RV detailing</b></a></div></div></div></section>
 
-<section class="sec alt" style="overflow:hidden"><div class="wrap split"><div>${sectionHead('On the job', 'Watch the <span class="blue">shine</span> happen', 'Real clips from real Spartan jobs — a Ford Super Duty exterior detail and an RV polish and wax.')}
-<div class="btn-row" data-reveal><a class="btn btn-ghost" href="/gallery"><b>See all our work</b>${I.arrow}</a></div></div>${videoDuo()}</div></section>
+<section class="sec equip"><div class="wrap">${sectionHead('Fully mobile', 'A detail shop <span class="blue">on wheels</span>', 'Every Spartan van rolls up stocked with a pressure washer, hoses, polishers, extractors and professional products — so the full job happens in your driveway, lot or hangar.', true)}
+<div class="equip-grid"><div class="media e1" data-reveal="clip">${pic('vanRear', { sizes: '(max-width:900px) 100vw, 55vw' })}</div>
+<div class="media e2" data-reveal="clip" style="--d:.08s">${pic('porscheVan', { sizes: '(max-width:900px) 100vw, 30vw' })}</div>
+<div class="media e3" data-reveal="clip" style="--d:.16s">${pic('vetteConvVan', { sizes: '(max-width:900px) 100vw, 30vw' })}</div></div>
+<div class="btn-row" style="justify-content:center;margin-top:2.2rem" data-reveal>${btnQuote('Book a Mobile Detail')}<a class="btn btn-ghost" href="/gallery"><b>See our work</b>${I.arrow}</a></div></div></section>
 
 ${processSection()}
-
-<section class="sec alt"><div class="wrap">${sectionHead('Our work', 'Recent <span class="blue">details</span>')}
-<div class="masonry">${['porscheSide', 'shelbyRed', 'rvClassA', 'gmcSide', 'airstreamSide', 'escalade', 'rvTandara', 'tesla', 'shelbyGray'].map(gitem).join('')}</div>
-<div class="btn-row" style="justify-content:center;margin-top:2rem"><a class="btn btn-ghost" href="/gallery"><b>View full gallery</b>${I.arrow}</a></div></div></section>
-
 ${reviewsMarquee()}
 ${areasSection()}
 <section class="sec alt"><div class="wrap">${sectionHead('FAQ', 'Questions, <span class="blue">answered</span>')}${faqBlock(homeFaqs)}</div></section>
@@ -250,22 +295,22 @@ for (const s of services) {
   const others = services.filter((x) => x.slug !== s.slug).slice(0, 6);
   const bc = [['Home', '/'], ['Services', '/services'], [s.name, svcUrl(s)]];
   add({
-    slug: s.slug, name: s.name, active: 'services', title: s.title, description: s.description, image: s.hero ? img[s.hero].src : 'spartan-fleet-vans',
+    slug: s.slug, name: s.name, active: 'services', title: s.title, description: s.description, image: s.hero ? img[s.hero].src : s.gallery[0] ? img[s.gallery[0]].src : 'spartan-fleet-vans',
     schema: () => [bizSchema(), { '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, provider: { '@id': bizId }, areaServed: cities.map((c) => ({ '@type': 'City', name: `${c.name}, FL` })), url: CFG.siteUrl + svcUrl(s) }, faqSchema(s.faqs), crumbSchema(bc)],
     main: () => `
-<section class="phero${s.hero ? '' : ' pattern'}"><div class="hero-media">${s.hero ? pic(s.hero, { eager: true, sizes: '100vw', cls: '' }).replace('<img ', '<img data-parallax="0.1" ') : ''}</div>${s.hero ? '' : `<div class="bigicon">${I[s.icon]}</div>`}
+<section class="phero${s.hero || s.heroVideo ? '' : ' pattern'}"><div class="hero-media">${s.hero ? pic(s.hero, { eager: true, sizes: '100vw' }).replace('<img ', '<img data-parallax="0.1" ') : s.heroVideo ? vid(s.heroVideo, { parallax: '0.1' }) : ''}</div>${s.hero || s.heroVideo ? '' : `<div class="bigicon">${I[s.icon]}</div>`}
 <div class="wrap">${crumbs(bc)}<span class="eyebrow">${esc(B.name)} · Gainesville, FL</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem;max-width:18ch;font-size:clamp(2.5rem,6vw,5rem)">${esc(s.h1)}</h1><p class="lead">${esc(s.short)}</p>
 <div class="btn-row" style="margin-top:1.8rem">${btnQuote('Get a Free Quote', `data-vehicle="${s.vehicle || ''}" data-service="${s.slug}"`)}${btnCall()}</div><div class="hero-badges">${ratingPill()}</div></div></section>
 
 <section class="sec"><div class="wrap split"><div class="prose" data-reveal><span class="eyebrow">Overview</span><h2 class="h-md" style="margin:.8rem 0 1.2rem">${esc(s.name)} near you</h2>${s.intro.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-<div>${s.gallery[0] ? `<div class="media tall" data-reveal="clip">${pic(s.gallery[0], { sizes: '(max-width:900px) 100vw, 45vw' })}</div>` : s.video ? videoDuo() : `<div class="media tall" data-reveal="clip" style="display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,rgba(31,169,233,.25),transparent 70%),linear-gradient(160deg,#0f1a26,#070a0e)"><img src="${A}/logo/spartan-mobile-detailing-logo.webp" alt="${esc(B.name)} — ${esc(s.name)}" width="900" height="850" loading="lazy" style="width:62%;height:auto;object-fit:contain;filter:drop-shadow(0 20px 50px rgba(31,169,233,.35))"></div>`}</div></div></section>
+<div>${s.gallery[0] ? `<div class="media tall" data-reveal="clip">${pic(s.gallery[0], { sizes: '(max-width:900px) 100vw, 45vw' })}</div>` : s.video ? clip(s.video) : `<div class="media tall" data-reveal="clip" style="display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,rgba(31,169,233,.25),transparent 70%),linear-gradient(160deg,#0f1a26,#070a0e)"><img src="${A}/logo/spartan-mobile-detailing-logo.webp" alt="${esc(B.name)} — ${esc(s.name)}" width="900" height="850" loading="lazy" style="width:62%;height:auto;object-fit:contain;filter:drop-shadow(0 20px 50px rgba(31,169,233,.35))"></div>`}</div></div></section>
 
 <section class="sec alt"><div class="wrap split rev"><div>${sectionHead("What's included", 'The Spartan <span class="blue">standard</span>')}<ul class="checks two" data-reveal>${s.included.map((x) => `<li>${I.checkCircle}${esc(x)}</li>`).join('')}</ul>
 <h3 class="h-sm" style="margin:2rem 0 1rem" data-reveal>Popular add-ons</h3><div class="chips" data-reveal>${s.upgrades.map((u) => `<span class="chip">${I.sparkle}${esc(u)}</span>`).join('')}</div></div>
 <div class="cta-band" data-reveal="scale" style="padding:2.2rem"><span class="eyebrow">Free quote</span><h3 class="h-md" style="margin:.7rem 0">Get your ${esc(s.name.toLowerCase())} price</h3><p class="muted" style="margin-bottom:1.4rem">Answer a few quick questions — we reply with an exact quote. No obligation.</p><div class="btn-row">${btnQuote('Start Quote', `data-vehicle="${s.vehicle || ''}" data-service="${s.slug}"`)}</div><ul class="checks" style="margin-top:1.6rem"><li>${I.badge}Licensed &amp; insured</li><li>${I.van}Fully mobile — we come to you</li><li>${I.star}${B.rating}★ from ${B.reviewCount} Google reviews</li></ul></div></div></section>
 
-${s.gallery.length > 1 ? `<section class="sec"><div class="wrap">${sectionHead('Recent work', `${esc(s.name)} <span class="blue">results</span>`)}<div class="strip">${s.gallery.map(gitem).join('')}</div></div></section>` : ''}
-${s.video && s.gallery[0] ? `<section class="sec alt" style="overflow:hidden"><div class="wrap split"><div>${sectionHead('On the job', 'See it in <span class="blue">motion</span>')}</div>${videoDuo()}</div></section>` : ''}
+${s.gallery.length > 1 ? `<section class="sec"><div class="wrap">${sectionHead('Recent work', `${esc(s.name)} <span class="blue">results</span>`)}<div class="strip n${Math.min(s.gallery.length - 1, 3)}">${s.gallery.slice(1).map(gitem).join('')}</div></div></section>` : ''}
+${s.video && s.gallery[0] ? `<section class="sec alt" style="overflow:hidden"><div class="wrap split"><div>${sectionHead('On the job', 'See it in <span class="blue">motion</span>', esc(video[s.video].label) + ' — a real clip from a Spartan job.')}</div>${clip(s.video)}</div></section>` : ''}
 ${processSection()}
 ${reviewsMarquee(relReviews, 'Customers love the results')}
 <section class="sec"><div class="wrap">${sectionHead('FAQ', `${esc(s.name)} <span class="blue">questions</span>`)}${faqBlock(s.faqs)}</div></section>
@@ -278,10 +323,9 @@ ${ctaBand(undefined, undefined, `data-vehicle="${s.vehicle || ''}" data-service=
 // CITY PAGES
 for (const c of cities) {
   const bc = [['Home', '/'], ['Service Areas', '/service-areas'], [`${c.name}, FL`, cityUrl(c)]];
-  const heroKey = ['porscheSide', 'rvSolitude', 'gmcSide', 'shelbyRed', 'rvTandara', 'escalade', 'airstreamSide', 'rvClassA'][cities.indexOf(c) % 8];
   const faqs = [
     [`Do you offer mobile detailing in ${c.name}, FL?`, `Yes. Spartan Mobile Detailing serves ${c.name} and ${c.county}. We come to your home, business, storage lot or RV site with a fully equipped detailing van.`],
-    [`What can you detail in ${c.name}?`, 'Cars, SUVs, trucks, RVs and campers, boats, aircraft and company fleets — plus residential pressure washing.'],
+    [`What can you detail in ${c.name}?`, 'Cars, SUVs, trucks, RVs and campers, boats, aircraft, commercial fleets and equipment — plus residential pressure washing.'],
     [`How do I book a detail in ${c.name}?`, `Request a free quote online or call/text ${B.phone}. We confirm your price, day and time, and send a heads-up when we are on the way.`],
     ['Are you licensed and insured?', 'Yes — Spartan Mobile Detailing is licensed and insured.'],
   ];
@@ -289,20 +333,19 @@ for (const c of cities) {
     slug: cityUrl(c).slice(1), name: `${c.name}, FL`, active: 'areas',
     title: `Mobile Detailing ${c.name} FL | Car, RV & Boat Detailing | Spartan`,
     description: `Mobile car, truck, RV, boat & aircraft detailing in ${c.name}, FL (${c.county}). Interior detailing, paint correction & ceramic coating at your location. 4.7★ Google. Free quote: ${B.phone}.`,
-    image: img[heroKey].src,
+    image: 'spartan-mobile-detailing-service-vans',
     schema: () => [bizSchema(), { '@context': 'https://schema.org', '@type': 'Service', name: `Mobile Detailing in ${c.name}, FL`, serviceType: 'Mobile vehicle detailing', provider: { '@id': bizId }, areaServed: { '@type': 'City', name: `${c.name}, FL` }, url: CFG.siteUrl + cityUrl(c) }, faqSchema(faqs), crumbSchema(bc)],
     main: () => `
-<section class="phero"><div class="hero-media">${pic(heroKey, { eager: true, sizes: '100vw' }).replace('<img ', '<img data-parallax="0.1" ')}</div>
+<section class="phero pattern city"><div class="hero-media"></div><div class="bigicon">${I.pin}</div>
 <div class="wrap">${crumbs(bc)}<span class="eyebrow">${esc(c.county)}</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem;font-size:clamp(2.5rem,6vw,5rem)">Mobile Detailing in <span class="chrome">${esc(c.name)}, FL</span></h1><p class="lead">${esc(c.intro)}</p>
 <div class="btn-row" style="margin-top:1.8rem">${btnQuote(`Get a ${esc(c.name)} Quote`)}${btnCall()}</div><div class="hero-badges">${ratingPill()}</div></div></section>
 
 <section class="sec"><div class="wrap split"><div class="prose" data-reveal><span class="eyebrow">Local service</span><h2 class="h-md" style="margin:.8rem 0 1.2rem">Detailing that comes to ${esc(c.name)}</h2><p>${esc(c.local)}</p><p>Every appointment includes the same Spartan standard: a careful hand wash, attention to the details most car washes skip, honest recommendations and a final walkthrough with you. We are licensed and insured, and we confirm everything — price, time and any access needs — before we arrive.</p>
-<ul class="checks" style="margin-top:1.5rem"><li>${I.checkCircle}Cars, SUVs &amp; trucks detailed in your driveway</li><li>${I.checkCircle}RVs, fifth wheels &amp; campers on site</li><li>${I.checkCircle}Boats on the trailer, aircraft at the hangar</li><li>${I.checkCircle}Fleet washing for ${esc(c.name)} businesses</li></ul></div>
+<ul class="checks" style="margin-top:1.5rem"><li>${I.checkCircle}Cars, SUVs &amp; trucks detailed in your driveway</li><li>${I.checkCircle}RVs, fifth wheels &amp; campers on site</li><li>${I.checkCircle}Boats on the trailer, aircraft at the hangar</li><li>${I.checkCircle}Commercial fleet &amp; equipment washing for ${esc(c.name)} businesses</li></ul></div>
 <div class="map" data-reveal="clip"><iframe title="Map of ${esc(c.name)}, FL" src="https://maps.google.com/maps?q=${encodeURIComponent(c.name + ', FL')}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
 
 ${servicesGrid(services, false).replace('<div class="wrap">', `<div class="wrap">${sectionHead('Services in ' + esc(c.name), `Our ${esc(c.name)} <span class="blue">services</span>`)}`)}
 ${reviewsMarquee(reviews.slice(0, 12), `Trusted by drivers near ${esc(c.name)}`)}
-<section class="sec"><div class="wrap">${sectionHead('Recent work', 'From our <span class="blue">gallery</span>')}<div class="strip">${['porscheFront', 'rvSolitude', 'gmcGrille', 'airstreamFront', 'shelbyGray', 'rvOxidation'].map(gitem).join('')}</div></div></section>
 <section class="sec alt"><div class="wrap">${sectionHead('FAQ', `${esc(c.name)} detailing <span class="blue">FAQ</span>`)}${faqBlock(faqs)}</div></section>
 <section class="sec tight"><div class="wrap">${sectionHead('Nearby', 'Also serving nearby')}<div class="chips" data-reveal>${c.nearby.map((n) => `<a class="chip" href="${cityUrl(city[n])}">${I.pin}Mobile detailing ${esc(city[n].name)}, FL</a>`).join('')}<a class="chip" href="/service-areas">${I.arrow}All service areas</a></div></div></section>
 ${ctaBand(`Detailing in <span class="blue">${esc(c.name)}</span>, without the drive`)}`,
@@ -313,10 +356,10 @@ ${ctaBand(`Detailing in <span class="blue">${esc(c.name)}</span>, without the dr
 add({
   slug: 'services', name: 'Services', active: 'services',
   title: 'Detailing Services | Car, RV, Boat & Aircraft Detailing | Spartan Gainesville',
-  description: 'All Spartan Mobile Detailing services in Gainesville, FL: car & truck detailing, interior & odor removal, paint correction, ceramic coating, RV, boat & aircraft detailing, fleet washing and more.',
-  image: 'shelby-gt500-paint-polish',
+  description: 'All Spartan Mobile Detailing services in Gainesville, FL: car & truck detailing, interior & odor removal, paint correction, ceramic coating, RV, boat & aircraft detailing, commercial fleet & equipment washing and more.',
+  image: 'corvette-z06-detail-spartan-van',
   schema: () => [bizSchema(), crumbSchema([['Home', '/'], ['Services', '/services']])],
-  main: () => `<section class="phero"><div class="hero-media">${pic('shelbyRed', { eager: true, sizes: '100vw' }).replace('<img ', '<img data-parallax="0.1" ')}</div><div class="wrap">${crumbs([['Home', '/'], ['Services', '/services']])}<span class="eyebrow">Services</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem">Mobile detailing <span class="chrome">services</span></h1><p class="lead">Interior, exterior, paint and protection — for cars, trucks, RVs, boats, aircraft and fleets. All performed on-site across Gainesville and North Central Florida.</p><div class="btn-row" style="margin-top:1.8rem">${btnQuote()}${btnCall()}</div></div></section>
+  main: () => `<section class="phero"><div class="hero-media">${pic('vetteFrontVan', { eager: true, sizes: '100vw' }).replace('<img ', '<img data-parallax="0.1" ')}</div><div class="wrap">${crumbs([['Home', '/'], ['Services', '/services']])}<span class="eyebrow">Services</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem">Mobile detailing <span class="chrome">services</span></h1><p class="lead">Interior, exterior, paint and protection — for cars, trucks, RVs, boats, aircraft and commercial equipment. All performed on-site across Gainesville and North Central Florida.</p><div class="btn-row" style="margin-top:1.8rem">${btnQuote()}${btnCall()}</div></div></section>
 ${servicesGrid(services, false)}${processSection()}${reviewsMarquee()}${ctaBand()}`,
 });
 add({
@@ -329,18 +372,20 @@ add({
 <section class="sec"><div class="wrap"><div class="grid g3">${cities.map((c, i) => `<a class="scard" href="${cityUrl(c)}" data-reveal style="--d:${(i % 3) * 0.06}s"><span class="ic">${I.pin}</span><h3>${esc(c.name)}, FL</h3><p>${esc(c.intro)}</p><span class="link-arrow">Detailing in ${esc(c.name)} ${I.arrow}</span></a>`).join('')}</div></div></section>
 ${areasSection()}${ctaBand()}`,
 });
+let GALLERY = [];
 add({
   slug: 'gallery', name: 'Our Work', active: 'gallery',
-  title: 'Our Work | Detailing Gallery — Cars, Trucks & RVs | Spartan Mobile Detailing',
-  description: 'Photos and videos of real Spartan Mobile Detailing jobs in Gainesville, FL: Porsche, Shelby GT500, GMC AT4X, Escalade, Class A motorhomes, fifth wheels, Airstream and Sprinter camper vans.',
-  image: 'porsche-911-front-gloss',
+  title: 'Our Work | Detailing Gallery — Cars, Trucks, RVs & Boats | Spartan Mobile Detailing',
+  description: 'Photos and video of real Spartan Mobile Detailing jobs around Gainesville, FL: classic cars, Corvettes, Mustangs, Teslas, Jeeps, motorcycles, Airstream and Sprinter camper vans, boats and more.',
+  image: 'corvette-c3-classic-detail',
   schema: () => [bizSchema(), crumbSchema([['Home', '/'], ['Our Work', '/gallery']])],
   main: () => {
-    const filters = [['all', 'All'], ['cars', 'Cars & SUVs'], ['trucks', 'Trucks'], ['rv', 'RVs'], ['paint', 'Paint & Gloss'], ['interior', 'Interiors'], ['fleet', 'Fleet']];
-    return `<section class="phero"><div class="hero-media">${pic('porscheFront', { eager: true, sizes: '100vw' }).replace('<img ', '<img data-parallax="0.1" ')}</div><div class="wrap">${crumbs([['Home', '/'], ['Our Work', '/gallery']])}<span class="eyebrow">Gallery</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem">Our <span class="chrome">work</span></h1><p class="lead">Real vehicles, real customers, detailed on-site around Gainesville. Tap any photo to view it full size.</p></div></section>
+    const all = [['all', 'All'], ['cars', 'Cars & SUVs'], ['trucks', 'Trucks'], ['rv', 'RVs'], ['boats', 'Boats'], ['paint', 'Paint & Gloss'], ['interior', 'Interiors'], ['commercial', 'Commercial']];
+    const filters = all.filter(([k]) => k === 'all' || GALLERY.some((g) => img[g].tags.includes(k)));
+    return `<section class="phero"><div class="hero-media">${vid('hero', { parallax: '0.1' })}</div><div class="wrap">${crumbs([['Home', '/'], ['Our Work', '/gallery']])}<span class="eyebrow">Gallery</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem">Our <span class="chrome">work</span></h1><p class="lead">Real vehicles, real customers, detailed on-site around Gainesville. Every photo on this site is a Spartan job — tap any one to view it full size.</p></div></section>
 <section class="sec"><div class="wrap"><div class="gal-filter" role="toolbar" aria-label="Filter photos">${filters.map(([k, l], i) => `<button data-filter="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
-<div class="masonry">${Object.keys(img).map(gitem).join('')}</div></div></section>
-<section class="sec alt" style="overflow:hidden"><div class="wrap split"><div>${sectionHead('Video', 'Jobs in <span class="blue">motion</span>', 'Short clips straight from the job site.')}</div>${videoDuo()}</div></section>
+<div class="masonry">${GALLERY.map(gitem).join('')}</div></div></section>
+<section class="sec tight alt"><div class="wrap">${sectionHead('By service', 'More work, <span class="blue">by service</span>', 'Each service page shows its own recent jobs.')}<div class="chips" data-reveal>${services.map((s) => `<a class="chip" href="${svcUrl(s)}">${I[s.icon] || I.sparkle}${esc(s.name)}</a>`).join('')}</div></div></section>
 ${ctaBand()}`;
   },
 });
@@ -348,38 +393,50 @@ add({
   slug: 'reviews', name: 'Reviews', active: 'reviews',
   title: `Reviews | ${B.rating}★ Google Rating | Spartan Mobile Detailing Gainesville`,
   description: `Read real Google reviews for Spartan Mobile Detailing in Gainesville, FL — ${B.rating} stars from ${B.reviewCount} reviews for car, truck, RV and boat detailing.`,
-  image: 'spartan-fleet-vans',
+  image: 'spartan-mobile-detailing-service-vans',
   schema: () => [bizSchema(), crumbSchema([['Home', '/'], ['Reviews', '/reviews']])],
-  main: () => `<section class="phero pattern"><div class="hero-media"></div><div class="bigicon">${I.star}</div><div class="wrap">${crumbs([['Home', '/'], ['Reviews', '/reviews']])}<span class="eyebrow">Google reviews</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem"><span class="chrome">${B.rating}★</span> from ${B.reviewCount} reviews</h1><p class="lead">Here is what Gainesville-area customers say about working with Weslie and the Spartan crew — quoted straight from Google.</p><div class="btn-row" style="margin-top:1.8rem"><a class="btn btn-primary" href="${B.googleSearch}" target="_blank" rel="noopener">${I.google}<b>See us on Google</b></a>${btnQuote('Get a Free Quote', '', 'btn btn-ghost')}</div></div></section>
+  main: () => `<section class="phero"><div class="hero-media">${pic('vansFront', { eager: true, sizes: '100vw' }).replace('<img ', '<img data-parallax="0.1" ')}</div><div class="wrap">${crumbs([['Home', '/'], ['Reviews', '/reviews']])}<span class="eyebrow">Google reviews</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem"><span class="chrome">${B.rating}★</span> from ${B.reviewCount} reviews</h1><p class="lead">Here is what Gainesville-area customers say about working with Weslie and the Spartan crew — quoted straight from Google.</p><div class="btn-row" style="margin-top:1.8rem"><a class="btn btn-primary" href="${B.googleSearch}" target="_blank" rel="noopener">${I.google}<b>See us on Google</b></a>${btnQuote('Get a Free Quote', '', 'btn btn-ghost')}</div></div></section>
 <section class="sec"><div class="wrap"><div class="rgrid">${reviews.map((r) => `<div data-reveal>${rcard(r)}</div>`).join('')}</div></div></section>
 ${ctaBand('Join our <span class="blue">happy</span> customers')}`,
 });
 add({
   slug: 'about', name: 'About', active: 'about',
   title: 'About Spartan Mobile Detailing | Owner-Operated Detailer in Gainesville, FL',
-  description: 'Meet Spartan Mobile Detailing — an owner-operated, licensed and insured mobile detailing company in Gainesville, FL serving cars, trucks, RVs, boats, aircraft and fleets.',
+  description: 'Meet Spartan Mobile Detailing — an owner-operated, licensed and insured mobile detailing company in Gainesville, FL serving cars, trucks, RVs, boats, aircraft and commercial equipment.',
   image: 'spartan-fleet-vans',
   schema: () => [bizSchema(), crumbSchema([['Home', '/'], ['About', '/about']])],
   main: () => `<section class="phero"><div class="hero-media">${pic('vans', { eager: true, sizes: '100vw' }).replace('<img ', '<img data-parallax="0.1" ')}</div><div class="wrap">${crumbs([['Home', '/'], ['About', '/about']])}<span class="eyebrow">About us</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem">The <span class="chrome">Spartan</span> standard</h1><p class="lead">Owner-operated. Licensed &amp; insured. Fully mobile. Built on doing the job right — and coming back if it is not.</p></div></section>
 <section class="sec"><div class="wrap split"><div class="prose" data-reveal><span class="eyebrow">Our story</span><h2 class="h-md" style="margin:.8rem 0 1.2rem">Detailing with discipline</h2>
-<p>Spartan Mobile Detailing is led by owner Weslie and based in west Gainesville. What started with cars and trucks grew into RVs, boats, aircraft and fleets — because customers kept asking us to take care of everything they own.</p>
+<p>Spartan Mobile Detailing is led by owner Weslie and based in west Gainesville. What started with cars and trucks grew into RVs, boats, aircraft and commercial equipment — because customers kept asking us to take care of everything they own.</p>
 <p>The name says it: discipline, preparation and pride in the work. Our vans are fully stocked so the job gets done at your home, storage lot, RV resort or hangar — no drop-offs, no waiting rooms.</p>
 <p>Read our reviews and you will see the same themes: on time, a heads-up before arrival, great communication, honest advice about your paint, and a willingness to come back the next day if something is not perfect.</p></div>
-<div class="media tall" data-reveal="clip">${pic('porscheSide', { sizes: '(max-width:900px) 100vw, 45vw' })}</div></div></section>
+<div class="media tall" data-reveal="clip">${pic('escaladeVan', { sizes: '(max-width:900px) 100vw, 45vw' })}</div></div></section>
 <section class="sec alt"><div class="wrap"><div class="grid g3">${[[I.badge, 'Licensed & insured', 'Fully licensed and insured to work at homes, businesses, RV resorts and airports.'], [I.van, 'We come to you', 'Equipped vans bring professional tools and products right to your vehicle.'], [I.msg, 'Clear communication', 'Quotes up front, confirmed appointments and a heads-up when we are on the way.']].map(([ic, t, d], i) => `<div class="scard" data-reveal style="--d:${i * 0.06}s"><span class="ic">${ic}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>
 ${processSection()}${reviewsMarquee()}${ctaBand()}`,
 });
 add({
   slug: 'free-quote', name: 'Free Quote', active: 'quote', noauto: true,
   title: 'Free Detailing Quote | Spartan Mobile Detailing Gainesville, FL',
-  description: `Get a free mobile detailing quote in about 60 seconds — cars, trucks, RVs, boats, aircraft and fleets in Gainesville & North Central Florida. Or call/text ${B.phone}.`,
-  image: 'porsche-911-mobile-detail',
+  description: `Get a free mobile detailing quote in about 60 seconds — cars, trucks, RVs, boats, aircraft and commercial equipment in Gainesville & North Central Florida. Or call/text ${B.phone}.`,
+  image: 'spartan-detailing-van-services-gainesville',
   schema: () => [bizSchema(), crumbSchema([['Home', '/'], ['Free Quote', '/free-quote']])],
   main: () => `<section class="sec" style="padding-top:calc(var(--hdr) + 3rem)"><div class="wrap split" style="align-items:start"><div>${crumbs([['Home', '/'], ['Free Quote', '/free-quote']])}<span class="eyebrow">Free quote</span><h1 class="h-xl" style="margin:.9rem 0 1.2rem;font-size:clamp(2.6rem,6vw,5rem)">Get your <span class="chrome">price</span></h1><p class="lead">Answer a few quick questions and we will reply with an exact quote — usually the same day. Prefer to talk? Call or text anytime.</p>
 <ul class="checks" style="margin:1.8rem 0"><li>${I.phone}<a href="${B.phoneHref}">${B.phone}</a></li><li>${I.mail}<a href="mailto:${B.email}">${B.email}</a></li><li>${I.pin}${B.street}, ${B.city}, ${B.region} ${B.zip} — mobile service area</li></ul>
 <div class="hero-badges">${ratingPill()}</div><div class="map" style="margin-top:2rem;min-height:300px"><iframe title="Spartan Mobile Detailing location" src="${B.mapEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
-<div data-reveal="right">${quoteForm(true)}</div></div></section>${reviewsMarquee(reviews.slice(0, 10))}`,
+<div data-reveal="right">${quoteForm({ inline: true, source: 'Free quote page' })}</div></div></section>${reviewsMarquee(reviews.slice(0, 10))}`,
 });
+
+// ---------- media check: every photo/clip used once; gallery gets everything else ----------
+{
+  USE = new Map();
+  for (const p of pages) if (p.slug !== 'gallery') { PAGE = p.slug; p.main(); }
+  GALLERY = Object.keys(img).filter((k) => !USE.has(k));
+  PAGE = 'gallery'; pages.find((p) => p.slug === 'gallery').main();
+  const unusedVideo = Object.keys(video).filter((k) => !USE.has(`video:${k}`));
+  if (unusedVideo.length) console.warn('Unused videos:', unusedVideo.join(', '));
+  console.log(`Media check passed: ${USE.size} unique photos/clips, no duplicates (${GALLERY.length} in the gallery).`);
+  USE = null; FORM_N = 0;
+}
 
 // ---------- render ----------
 function headTags(p) {
@@ -395,14 +452,14 @@ function renderSite(p) {
   return `<!DOCTYPE html><html lang="en"><head>${headTags(p)}
 ${FONTS}<style>html{scroll-behavior:smooth;background:#06080b}body{margin:0}${CSS}</style>
 ${ld(p.schema())}</head><body>
-${shell({ active: p.active, main: p.main(), noauto: p.noauto })}
+${shell({ active: p.active, main: p.main(), noauto: p.noauto, introOn: p.introOn !== false })}
 <script>${JS}</script></body></html>`;
 }
 function renderGhl(p) {
   return `<!-- ${B.name} — ${p.name} page. Paste into a GHL Custom Code element (full-width section, no padding). -->
 ${FONTS}<style>html{scroll-behavior:smooth}body{background:#06080b}${CSS}</style>
 ${ld(p.schema())}
-${shell({ active: p.active, main: p.main(), noauto: p.noauto })}
+${shell({ active: p.active, main: p.main(), noauto: p.noauto, introOn: p.introOn !== false })}
 <script>${JS}</script>`;
 }
 
@@ -434,12 +491,12 @@ pages.forEach((p, i) => {
   fs.writeFileSync(path.join(GHL, file), renderGhl(p));
   rows.push(`| ${i + 1} | ${p.name} | \`/${p.slug}\` | \`${file}\` | ${p.title} | ${p.description} |`);
 });
-fs.writeFileSync(path.join(GHL, 'SEO-SETTINGS.md'), `# GHL page list & SEO settings\n\nCreate one page per row in GHL (Sites → Websites), set the **path** exactly as shown (links between pages depend on it), paste the code file into a full-width Custom Code element, then copy the title and description into the page's **SEO Meta Data** settings.\n\nSocial image for every page: \`${CFG.cdn}/img/porsche-911-mobile-detail.webp\`\n\n| # | Page | Path | Code file | SEO title | Meta description |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`);
+fs.writeFileSync(path.join(GHL, 'SEO-SETTINGS.md'), `# GHL page list & SEO settings\n\nCreate one page per row in GHL (Sites → Websites), set the **path** exactly as shown (links between pages depend on it), paste the code file into a full-width Custom Code element, then copy the title and description into the page's **SEO Meta Data** settings.\n\nEach page's social share image is set in its own HTML (og:image).\n\n| # | Page | Path | Code file | SEO title | Meta description |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`);
 
 // Single-file preview of the whole site (download + open in any browser; every page and link works).
 {
   const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="${A}/logo/favicon-64.png">${FONTS}<style>html{scroll-behavior:smooth;background:#06080b}body{margin:0}${CSS}</style>`;
-  const data = Object.fromEntries(pages.map((p) => [p.slug, { t: p.title, b: shell({ active: p.active, main: p.main(), noauto: p.noauto }) }]));
+  const data = Object.fromEntries(pages.map((p) => [p.slug, { t: p.title, b: shell({ active: p.active, main: p.main(), noauto: p.noauto, introOn: p.introOn !== false }) }]));
   const safe = (x) => JSON.stringify(x).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--');
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${esc(B.name)} — full site preview</title>
 <style>html,body{margin:0;height:100%;background:#06080b}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head><body>

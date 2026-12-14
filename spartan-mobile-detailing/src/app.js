@@ -39,6 +39,72 @@
     }
   } else { setTimeout(revealHero, 60); }
 
+  /* ---------- Home film (VSL): work footage → logo → contact → quote ---------- */
+  var film = $('[data-vsl]');
+  if (film) (function (sec) {
+    var v = $('.vsl-video', sec), cap = $('.vsl-cap', sec), cN = $('.n', cap), cK = $('.k', cap), cH = $('.h', cap),
+      bar = $('.vsl-prog i', sec), skip = $('.vsl-skip', sec), play = $('.vsl-play', sec), replay = $('.vsl-replay', sec),
+      logo = $('.vsl-logo', sec), cues = [], ci = -1, ended = false, timer = 0;
+    try { cues = JSON.parse(sec.dataset.cues || '[]'); } catch (e) {}
+    var lshine = logo && $('.shine', logo);
+    if (lshine) lshine.style.setProperty('--logo-mask', 'url("' + logo.dataset.logo + '")');
+    var tall = window.innerWidth / window.innerHeight < 0.85;
+    v.poster = tall ? v.dataset.posterTall : v.dataset.posterWide;
+    v.src = tall ? v.dataset.tall : v.dataset.wide;
+    v.muted = true; v.playsInline = true;
+    var pad = function (x) { return (x < 10 ? '0' : '') + x; };
+    function cue(i) {
+      if (i === ci) return; ci = i;
+      cap.classList.remove('on'); clearTimeout(timer);
+      if (i < 0 || ended) return;
+      timer = setTimeout(function () {
+        cN.textContent = pad(i + 1) + ' / ' + pad(cues.length); cK.textContent = cues[i].k; cH.textContent = cues[i].h;
+        cap.classList.add('on');
+      }, 140);
+    }
+    function toEnd() { try { if (v.duration) v.currentTime = Math.max(0, v.duration - 0.05); } catch (e) {} }
+    function finale(instant) {
+      if (ended) return; ended = true;
+      v.pause(); cue(-1); cap.classList.remove('on');
+      sec.classList.remove('playing'); sec.classList.add('done');
+      if (instant) sec.classList.add('instant');
+      skip.hidden = true; play.hidden = true;
+      store.sset('smd_film', '1'); store.sset('smd_intro', '1');
+      if (v.readyState >= 1) toEnd(); else v.addEventListener('loadedmetadata', toEnd, { once: true });
+      window.removeEventListener('scroll', scrollSkip);
+    }
+    function start() {
+      ended = false; ci = -1; sec.classList.remove('done', 'instant');
+      try { v.currentTime = 0; } catch (e) {}
+      skip.hidden = false; play.hidden = true;
+      var p = v.play();
+      sec.classList.add('playing');
+      if (p && p.catch) p.catch(function () { sec.classList.remove('playing'); play.hidden = false; });
+      window.addEventListener('scroll', scrollSkip, { passive: true });
+    }
+    // Scrolling down while the film plays moves straight to the logo + quote (no layout jump: content is already in place).
+    function scrollSkip() { if (!ended && (window.scrollY || 0) > window.innerHeight * 0.22) finale(); }
+    v.addEventListener('timeupdate', function () {
+      var t = v.currentTime, d = v.duration || +sec.dataset.duration || 1, i = -1;
+      for (var j = 0; j < cues.length; j++) if (t >= cues[j].t) i = j;
+      cue(i);
+      if (bar) bar.style.transform = 'scaleX(' + Math.min(t / d, 1).toFixed(4) + ')';
+      if (t > d - 1.2) cap.classList.remove('on');
+    });
+    v.addEventListener('ended', function () { finale(); });
+    skip.addEventListener('click', function () { finale(); });
+    play.addEventListener('click', start);
+    replay.addEventListener('click', function () {
+      if ((window.scrollY || 0) > 10) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(start, (window.scrollY || 0) > 10 ? 450 : 0);
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      if (ended) return;
+      if (en[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    }, { threshold: 0.35 }).observe(sec);
+    if (reduce || store.sget('smd_film')) finale(true); else start();
+  })(film);
+
   /* ---------- Header, drawer, mega menu ---------- */
   var hdr = $('.hdr'), mbar = $('.mbar'), lastY = 0;
   function onScroll() {
@@ -203,10 +269,19 @@
   var WEBHOOK = window.SMD_WEBHOOK_URL || root.dataset.webhook || '';
   var CONDITION = ['Well kept — light clean', 'Normal daily use', 'Needs some love', 'Heavily soiled', 'Full restoration'];
 
+  function savedContact() { try { return JSON.parse(store.get('smd_contact') || 'null') || {}; } catch (e) { return {}; } }
+  function setFirstName(name) {
+    var f = (name || '').trim().split(/\s+/)[0];
+    $$('[data-fname]').forEach(function (el) { el.textContent = f ? ', ' + f : ''; });
+  }
+  setFirstName(savedContact().full_name);
+  var leadSeq = 0;
+
   function initForm(form) {
     var slides = $$('.qslide', form), track = $('.qslides', form), bar = $('.qprog i', form),
       lbl = $('.qstep-label', form), back = $('.back', form), next = $('.next', form), msg = $('.qmsg', form),
-      total = slides.length - 1, cur = 0; // last slide = success
+      total = slides.length - 1, cur = 0, // last slide = success
+      leadId = 'smd-' + Date.now().toString(36) + '-' + (++leadSeq) + Math.random().toString(36).slice(2, 7), captured = false;
     var range = $('input[type=range]', form), out = $('.range output', form);
     function setRange() {
       if (!range) return;
@@ -248,7 +323,7 @@
     window.addEventListener('resize', function () { var vp = track.parentElement, sh = slides[cur].offsetHeight; if (vp) vp.style.height = sh ? sh + 'px' : ''; });
     // auto-advance after choosing a vehicle (slider feel)
     $$('input[name=vehicle]', form).forEach(function (r) {
-      r.addEventListener('change', function () { if (cur === 0) setTimeout(function () { go(1); }, 320); });
+      r.addEventListener('change', function () { if (slides[cur].dataset.need === 'vehicle') setTimeout(function () { go(cur + 1); }, 320); });
     });
     var phone = $('input[type=tel]', form);
     if (phone) phone.addEventListener('input', function () {
@@ -258,8 +333,23 @@
     if (back) back.addEventListener('click', function () { go(cur - 1); });
     if (next) next.addEventListener('click', function () {
       if (!valid()) return;
-      if (cur === total - 1) submit(); else go(cur + 1);
+      if (slides[cur].dataset.title === 'Contact') remember();
+      if (cur === total - 1) submit();
+      else {
+        if (slides[cur].dataset.capture && !captured) { captured = true; send(payload('contact_captured')).catch(function () {}); }
+        go(cur + 1);
+      }
     });
+    function remember() {
+      var c = { full_name: fieldVal('full_name'), phone: fieldVal('phone'), email: fieldVal('email') };
+      store.set('smd_contact', JSON.stringify(c)); setFirstName(c.full_name);
+    }
+    function fieldVal(n) { var f = form.elements[n]; return f ? (f.value || '').trim() : ''; }
+    form.prefill = function () {
+      var c = savedContact();
+      ['full_name', 'phone', 'email'].forEach(function (n) { var f = form.elements[n]; if (f && !f.value && c[n]) f.value = c[n]; });
+    };
+    form.prefill();
     form.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.type !== 'checkbox') { e.preventDefault(); next && next.click(); }
     });
@@ -268,39 +358,44 @@
       if (service) { var c = $('input[name=services][value="' + service + '"]', form); if (c) c.checked = true; }
       go(vehicle ? 1 : 0);
     };
-    function submit() {
+    function payload(stage) {
       var fd = new FormData(form), data = {};
       fd.forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
       var nm = (data.full_name || '').trim().split(/\s+/);
       var params = new URLSearchParams(location.search);
-      var payload = {
-        first_name: nm[0] || '', last_name: nm.slice(1).join(' '), full_name: data.full_name || '',
-        phone: data.phone || '', email: data.email || '',
+      return {
+        stage: stage, lead_id: leadId,
+        first_name: nm[0] || '', last_name: nm.slice(1).join(' '), full_name: (data.full_name || '').trim(),
+        phone: data.phone || '', email: (data.email || '').trim(),
         vehicle_type: data.vehicle || '', services: data.services || '',
         vehicle_details: data.vehicle_details || '', vehicle_size: data.size || '',
-        condition: CONDITION[(+data.condition || 2) - 1], city: data.city || '', address: data.address || '',
+        condition: stage === 'contact_captured' ? '' : CONDITION[(+data.condition || 2) - 1], city: data.city || '', address: data.address || '',
         preferred_date: data.date || '', notes: data.notes || '',
-        sms_consent: data.consent ? 'yes' : 'no', source: 'Website quote slider', page_url: location.href, page_title: document.title,
+        sms_consent: data.consent ? 'yes' : 'no', source: form.dataset.source || 'Website quote slider', page_url: location.href, page_title: document.title,
         utm_source: params.get('utm_source') || '', utm_medium: params.get('utm_medium') || '', utm_campaign: params.get('utm_campaign') || '',
         submitted_at: new Date().toISOString()
       };
-      next.disabled = true; next.querySelector('b').textContent = 'Sending…';
-      var finish = function () {
-        store.set('smd_quote_sent', '1'); go(total); next.disabled = false;
-        try { (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form: 'quote_slider', vehicle: payload.vehicle_type }); } catch (e) {}
-        try { if (window.fbq) window.fbq('track', 'Lead'); } catch (e) {}
-      };
-      if (!WEBHOOK) { console.warn('[Spartan] No webhook URL set — set window.SMD_WEBHOOK_URL. Payload:', payload); finish(); return; }
-      fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
+    }
+    function send(p) {
+      if (!WEBHOOK) { console.warn('[Spartan] No webhook URL set — set window.SMD_WEBHOOK_URL. Payload:', p); return Promise.resolve(); }
+      return fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); })
         .catch(function () {
-          // CORS fallback: simple request the browser always allows
-          fetch(WEBHOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(payload) })
-            .then(finish).catch(function () {
-              next.disabled = false; next.querySelector('b').textContent = 'Get My Free Quote';
-              msg.textContent = 'Something went wrong. Please call or text (352) 870-9282.';
-            });
+          // CORS fallback: a simple request the browser always allows
+          return fetch(WEBHOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(p) });
         });
+    }
+    function submit() {
+      var p = payload('quote_completed');
+      next.disabled = true; next.querySelector('b').textContent = 'Sending…';
+      send(p).then(function () {
+        store.set('smd_quote_sent', '1'); go(total); next.disabled = false;
+        try { (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form: p.source, vehicle: p.vehicle_type }); } catch (e) {}
+        try { if (window.fbq) window.fbq('track', 'Lead'); } catch (e) {}
+      }).catch(function () {
+        next.disabled = false; next.querySelector('b').textContent = 'Get My Free Quote';
+        msg.textContent = 'Something went wrong. Please call or text (352) 870-9282.';
+      });
     }
     go(0);
     return form;
@@ -313,6 +408,7 @@
     var inl0 = $('.qform.inline');
     if (!modal || inl0) { var inl = inl0; if (inl) { inl.scrollIntoView({ behavior: 'smooth', block: 'center' }); inl.preset && inl.preset(vehicle, service); } return; }
     lastFocus = document.activeElement;
+    if (mform.prefill) mform.prefill();
     if (vehicle || service) mform.preset(vehicle, service);
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
