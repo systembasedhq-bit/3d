@@ -33,7 +33,8 @@ QL,QM=int(os.environ.get('QL',76)),int(os.environ.get('QM',74))
 man={}
 def out(im,slug,L,Mx):
     im=trim(ImageOps.exif_transpose(im).convert('RGB'))
-    a=save(im,slug,L,QL); b=save(im,slug+'-m',Mx,QM,True) if max(im.size)>Mx*1.15 else None
+    # a photo already smaller than the target keeps its full size at higher quality
+    a=save(im,slug,L,QL if max(im.size)>L else 90); b=save(im,slug+'-m',Mx,QM,True) if max(im.size)>Mx*1.15 else None
     if b is None and os.path.exists(M+slug+'-m.webp'): os.remove(M+slug+'-m.webp')
     man[slug]=a+(b or [])
 for slug,(src,cap,cat) in data['photos'].items():
@@ -45,7 +46,7 @@ for key,p in data['projects'].items():
     else:
         out(Image.open(FULL+p['before']+'.jpg'),f'ba-{key}-b',1200,640); out(Image.open(FULL+p['after']+'.jpg'),f'ba-{key}-a',1200,640)
 # keep sizes of hand-made assets
-for n in ['plow','emblem','wordmark']:
+for n in ['emblem','wordmark']:
     man[n]=list(Image.open(M+n+'.webp').size)
 json.dump(man,open(M+'manifest.json','w'),separators=(',',':'))
 print(len(man),'images')

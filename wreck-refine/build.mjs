@@ -10,11 +10,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // Every photo has its pixel size in media/manifest.json (from tools/export.py); [w,h,mw,mh] where
 // the last two are the phone-sized copy (<name>-m.webp), if one was made.
 const MAN = JSON.parse(readFileSync(join(OUT, 'media', 'manifest.json'), 'utf8'))
-const img = (n, alt, { sizes = '100vw', eager = false, pos = '', cls = '' } = {}) => {
+const img = (n, alt, { sizes = '100vw', eager = false, pos = '', posM = '', cls = '' } = {}) => {
   const m = MAN[n]
   if (!m) throw new Error('no manifest entry for ' + n)
   const set = m[2] ? ` srcset="media/${n}-m.webp ${m[2]}w, media/${n}.webp ${m[0]}w" sizes="${sizes}"` : ''
-  return `<img src="media/${n}.webp"${set} width="${m[0]}" height="${m[1]}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${pos ? ` style="object-position:${pos}"` : ''}${cls ? ` class="${cls}"` : ''}>`
+  return `<img src="media/${n}.webp"${set} width="${m[0]}" height="${m[1]}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${pos ? ` style="--pos:${pos}${posM ? `;--pos-m:${posM}` : ''}"` : ''}${cls ? ` class="${cls}"` : ''}>`
 }
 const catOf = (slug) => categories.find((c) => c.slug === slug)
 const photosIn = (slug) => Object.entries(photos).filter(([, p]) => p[2] === slug)
@@ -29,6 +29,7 @@ const FILM_SCENES = [
     { t: 13.2, dur: 4.4, title: 'Weedy strip → mulch and boulders', wipe: true },
     { t: 17.6, dur: 3.2, title: 'Tree work at sundown', wipe: false },
     { t: 20.8, dur: 3.2, title: 'New front walkway', wipe: false },
+    { t: 24, dur: 3.6, title: 'Winter: plowing after the storm', wipe: false },
   ]
 const FILM = { land: FILM_SCENES, tall: FILM_SCENES }
 
@@ -45,7 +46,7 @@ const I = {
   truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
 }
 
-const catPic = (c, o = {}) => img(c.photo, c.photoAlt, { pos: c.pos, ...o })
+const catPic = (c, o = {}) => img(c.photo, c.photoAlt, { pos: c.pos, posM: c.posM, ...o })
 
 const megaMenu = () => `<div class="mega" role="region" aria-label="Services">
   <div class="grid">${categories.map((c) => `
@@ -177,7 +178,7 @@ const winterBand = () => `
     <div class="opts"><div><b>Seasonal</b><span>On the route all winter</span></div><div><b>Per storm</b><span>Pay for the storms you need</span></div></div>
     <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="estimate.html?s=seasonal-plowing">Request winter service</a><a class="btn ghost" href="snow-plowing.html">Snow plowing details</a></div>
   </div>
-  <div class="pic">${img('plow', 'Black pickup truck with a red plow blade in fresh snow', { sizes: '(max-width: 860px) 100vw, 45vw' })}</div>
+  <div class="pic">${img('plow-truck', 'Black pickup with a red Western plow pushing fresh snow off a driveway', { sizes: '(max-width: 860px) 100vw, 45vw', pos: '60% 50%' })}</div>
 </div></section>`
 
 /* ---------- Home ---------- */
@@ -205,20 +206,20 @@ doc({
   </div>
 </section>
 
-<section class="vsl" id="watch" data-land="media/vsl.mp4" data-tall="media/vsl-tall.mp4" data-poster-land="media/vsl-poster.webp" data-poster-tall="media/vsl-poster-tall.webp">
-  <div class="in">
-    <div class="copy">
-      <h2>Wreck the mess. <span class="g">Refine the rest.</span></h2>
-      <p class="lede">One minute on how we work, told with real yards from real jobs. Watch the mess come out and the finished property go in.</p>
-      <div class="ctas"><a class="btn go" href="estimate.html">Request an estimate <span class="arrow">→</span></a><a class="btn ghost" href="tel:${biz.tel}">${I.phone}${biz.phone}</a></div>
-    </div>
-    <div class="player">
-      <video playsinline preload="none" aria-label="Wreck & Refine: Wreck the mess. Refine the rest. One-minute video"></video>
-      <button class="play" type="button" aria-label="Play the one-minute video"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span><span class="lbl">Watch the 1-minute video</span></button>
-      <button class="fs" type="button" aria-label="Watch full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    </div>
+<section class="vsl" id="watch" aria-label="The one-minute video" data-land="media/vsl.mp4" data-tall="media/vsl-tall.mp4" data-poster-land="media/vsl-poster.webp" data-poster-tall="media/vsl-poster-tall.webp">
+  <video muted playsinline loop preload="none" aria-label="Wreck & Refine: Wreck the mess. Refine the rest. One-minute captioned video"></video>
+  <div class="vtop"><span class="tag"><i></i>The 1-minute video</span><span class="hint">Captioned · plays as you scroll</span></div>
+  <div class="vbar">
+    <button class="vpp" type="button" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button>
+    <div class="vprog" aria-hidden="true"><b></b></div>
+    <button class="vre" type="button" aria-label="Watch from the start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <button class="vfs" type="button" aria-label="Watch full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </section>
+<section class="band vsl-cta"><div class="wrap in">
+  <div><h2>Wreck the mess. <span class="g">Refine the rest.</span></h2><p class="lede">Real yards from real jobs. Tell us about yours and the owner will walk it with you.</p></div>
+  <div class="ctas"><a class="btn go" href="estimate.html">Request an estimate <span class="arrow">→</span></a><a class="btn ghost" href="tel:${biz.tel}">${I.phone}${biz.phone}</a></div>
+</div></section>
 
 <section class="panels" aria-label="Services">
   <div class="panels-head band"><div class="wrap head2"><div><h2>What we do.</h2><p class="lede">${categories.length} kinds of work, one crew, the owner on every job.</p></div><a class="lnk" href="services.html">All services <span class="arrow">→</span></a></div></div>

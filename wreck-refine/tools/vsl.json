@@ -10,6 +10,6 @@
   {"bg": "concrete-drive", "focus": [0.5, 0.6], "focusTall": [0.55, 0.5], "dur": 4.2, "small": "Concrete & stone driveways", "big": "Poured right."},
   {"bg": "im-dirty", "focus": [0.5, 0.5], "dur": 4.2, "small": "Power washing", "big": "We find the dirt."},
   {"bg": "rig", "focus": [0.5, 0.6], "focusTall": [0.55, 0.5], "dur": 4.4, "small": "Owner-operated", "big": "The owner is on every job."},
-  {"bg": "plow", "dur": 4.0, "small": "Rochester winters", "big": "We plow too.", "winter": true},
+  {"bg": "plow-truck", "focusTall": [0.57, 0.5], "dur": 4.4, "small": "Rochester winters", "big": "We plow too.", "winter": true},
   {"bg": null, "dark": "bed-after", "dur": 5.0, "end": true, "big": "Wreck the mess.", "big2": "Refine the rest."}
 ]

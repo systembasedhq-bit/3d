@@ -31,7 +31,7 @@ node wreck-refine/build.mjs
 
 ## The VSL
 
-`site/media/vsl.mp4` (16:9) and `vsl-tall.mp4` (9:16, phones) are a 51-second captioned video, "Wreck the mess. Refine the rest.", cut from the job photos. Re-render with:
+`site/media/vsl.mp4` (16:9) and `vsl-tall.mp4` (9:16, for portrait screens) are a one-minute captioned video, "Wreck the mess. Refine the rest.", cut from the job photos. It has no sound: the captions carry the message. On the home page it fills the screen and plays muted as soon as it scrolls into view, then pauses when it scrolls away. Visitors can pause it, replay it or go full screen. Re-render with:
 
 ```bash
 node wreck-refine/tools/captions.cjs /tmp/cap
@@ -45,10 +45,10 @@ The script and captions are in `tools/vsl.json`. To use a recorded VSL of the ow
 
 ## GoHighLevel
 
-`ghl/` has one paste-in block per page. Each block loads the site's CSS, JS, photos and videos from jsDelivr, a free file host that serves files straight from GitHub. jsDelivr won't serve a branch with more than 50 MB of files, so the files are split across small branches of at most 45 MB each: `wreck-cdn`, `wreck-cdn-2` and `wreck-cdn-3`. Each URL is pinned to the commit of the branch that holds the file. `ghl/cdn.json` lists which file is on which branch.
+`ghl/` has one paste-in block per page. `ghl/GHL-SETUP.md` is the step-by-step guide for GHL: pages, the form's custom fields and custom values, and the workflow. Each block loads the site's CSS, JS, photos and videos from jsDelivr, a free file host that serves files straight from GitHub. jsDelivr won't serve a branch with more than 50 MB of files, so the files are split across small branches of at most 45 MB each: `wreck-cdn`, `wreck-cdn-2` and `wreck-cdn-3`. Each URL is pinned to the commit of the branch that holds the file. `ghl/cdn.json` lists which file is on which branch.
 
 1. In GHL, create a website with one blank page per row in `ghl/pages.json`, using the path shown (`/`, `/services`, `/tree-work`, …). Give each page the title and description from that file under its SEO settings.
-2. On each page, add one full-width section with a single **Custom JS/HTML** element and paste that page's file (`ghl/home.html` for `/`). The code lifts the site to the top of the page and hides GHL's empty wrapper; chat widgets and tracking scripts are left alone.
+2. On each page, add one full-width section (padding 0) with a single **Custom JS/HTML** element and paste that page's file (`ghl/home.html` for `/`). The code lifts the site to the top of the page and hides GHL's empty wrapper; chat widgets and tracking scripts are left alone.
 3. Estimate form: **Automation → Workflows → new workflow → Inbound Webhook trigger**. Copy its URL into `LEAD_ENDPOINT` at the top of `ghl/estimate.html`. Send one test request, then map the fields in a **Create/Update Contact** action: `name`, `phone`, `email`, `address`, `property`, `services`, `timing`, `contact`, `details`, `source`, `page`. Add an owner notification (SMS or email) and a reply to the lead.
 4. Preview, then publish.
 

@@ -28,6 +28,7 @@ scenes=[
  P('commercial','Weedy strip → mulch and boulders',(.5,.6),(.5,.5)),
  S('bucket-sunset','Tree work at sundown',(.5,.42),(.5,.5)),
  S('walk-finished','New front walkway',(.5,.62),(.6,.5)),
+ S('plow-truck','Winter: plowing after the storm',(.5,.5),(.57,.5),dur=3.6),
 ]
 XF=.6
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)

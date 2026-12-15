@@ -21,6 +21,7 @@ export const categories = [
     photo: 'bed-after',
     photoAlt: 'Front bed rebuilt in black mulch with boulders, clean curve along the walk',
     pos: '50% 60%',
+    posM: '45% 50%',
     project: 'bed',
     services: [
       ['spring-fall-cleanups', 'Spring and fall cleanups', 'Leaves, sticks and winter debris cleared from beds and lawn, perennials cut back and everything hauled off the property.'],
@@ -41,6 +42,7 @@ export const categories = [
     photo: 'bucket-sunset',
     photoAlt: 'Bucket truck working on a tree removal at sundown',
     pos: '50% 40%',
+    posM: '50% 45%',
     project: 'stump',
     services: [
       ['tree-trimming', 'Tree trimming and pruning', 'Limbs cut back off the house, roof, driveway and wires, and trees shaped so they grow in healthy.'],
@@ -59,6 +61,7 @@ export const categories = [
     photo: 'lawn-striped',
     photoAlt: 'Renovated front lawn, thick and striped, in front of a split-level house',
     pos: '50% 60%',
+    posM: '68% 50%',
     project: 'lawn',
     services: [
       ['sod', 'Sod', 'Ground cleared, graded and rolled, then sod laid tight for a finished lawn on day one.'],
@@ -79,6 +82,7 @@ export const categories = [
     photo: 'walk-finished',
     photoAlt: 'Finished front walkway curving between a lawn and planted beds',
     pos: '50% 60%',
+    posM: '45% 50%',
     project: 'wallbed',
     services: [
       ['paver-patios-walkways', 'Paver patios and walkways', 'Excavated, base built and compacted, pavers laid to line and locked in with edging.'],
@@ -96,6 +100,7 @@ export const categories = [
     photo: 'concrete-drive',
     photoAlt: 'New concrete driveway with a decorative border at a new-build house',
     pos: '50% 62%',
+    posM: '50% 50%',
     project: null,
     services: [
       ['concrete-driveways', 'Concrete driveways', 'Formed, poured and finished on a compacted stone base.'],
@@ -113,6 +118,7 @@ export const categories = [
     photo: 'im-dirty',
     photoAlt: 'Power washer writing I am dirty into a grimy concrete walk',
     pos: '50% 52%',
+    posM: '50% 50%',
     project: 'deck',
     services: [
       ['power-washing', 'Power washing', 'Siding, decks, walks, patios and fences washed back to clean.'],
@@ -127,9 +133,10 @@ export const categories = [
     intro:
       'Rochester winters, handled. Get on the route for the season or call us per storm, for homes and commercial lots.',
         winter: true,
-    photo: 'plow',
-    photoAlt: 'Black pickup truck with a red plow blade in fresh snow',
+    photo: 'plow-truck',
+    photoAlt: 'Black pickup with a red Western plow pushing fresh snow off a driveway',
     pos: '50% 50%',
+    posM: '57% 50%',
     project: null,
     services: [
       ['seasonal-plowing', 'Seasonal plowing', 'On the route all winter. Driveways and lots cleared after every qualifying snowfall.'],
@@ -140,7 +147,7 @@ export const categories = [
 ]
 
 // Photos from the job files (Drive folder "Landscape photos-2").
-// slug: [source photo, caption, category slug]. tools/export.py turns each into media/<slug>.webp
+// slug: [source photo, caption, category slug]. PLOW_WESTERN is the plow photo the client sent. tools/export.py turns each into media/<slug>.webp
 // (+ media/<slug>-m.webp for phones). Order inside a category = order on the page.
 export const photos = {
   // Landscaping & Cleanups
@@ -211,6 +218,8 @@ export const photos = {
   'pavilion-wash': ['IMG_0577', 'Pavilion slab mid-wash', 'property-maintenance'],
   'patio-washed': ['IMG_1353', 'Concrete patio, washed', 'property-maintenance'],
   'mossy-gutter': ['IMG_1646', 'Gutters full and roof mossed over: next on the list', 'property-maintenance'],
+  // Snow Plowing
+  'plow-truck': ['PLOW_WESTERN', 'Plowing a driveway after fresh snow', 'snow-plowing'],
   // Crew
   'rig': ['IMG_0806', 'Dump trailer, pickup and skid steer on site', null],
 }
