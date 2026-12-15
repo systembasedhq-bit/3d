@@ -546,6 +546,46 @@ background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;li
   var root = document.querySelector('.smd');
   if (!root || root.dataset.ready) return;
   root.dataset.ready = '1';
+
+  /* ---------- Full-bleed inside GoHighLevel ----------
+     GHL wraps custom code in section/row/column containers with max-widths, padding,
+     white backgrounds and sometimes overflow:hidden or transforms (which break sticky and
+     fixed elements). Neutralise every wrapper between this block and <body>, then pin
+     the block to the full viewport width. */
+  (function fullBleed() {
+    var html = document.documentElement, body = document.body;
+    html.style.background = body.style.background = '#06080b';
+    html.style.overflowX = 'hidden';
+    body.style.margin = '0';
+    for (var el = root.parentElement; el && el !== body && el !== html; el = el.parentElement) {
+      var cs = getComputedStyle(el), s = el.style;
+      s.setProperty('max-width', 'none', 'important');
+      s.setProperty('width', '100%', 'important');
+      s.setProperty('padding', '0', 'important');
+      s.setProperty('margin-left', '0', 'important');
+      s.setProperty('margin-right', '0', 'important');
+      s.setProperty('margin-top', '0', 'important');
+      s.setProperty('margin-bottom', '0', 'important');
+      s.setProperty('background', 'transparent', 'important');
+      s.setProperty('border', '0', 'important');
+      s.setProperty('box-shadow', 'none', 'important');
+      if (cs.overflow !== 'visible' || cs.overflowX !== 'visible' || cs.overflowY !== 'visible') s.setProperty('overflow', 'visible', 'important');
+      if (cs.transform !== 'none') s.setProperty('transform', 'none', 'important');
+      if (cs.filter !== 'none') s.setProperty('filter', 'none', 'important');
+      if (cs.contain !== 'none' && cs.contain) s.setProperty('contain', 'none', 'important');
+    }
+    function fit() {
+      root.style.marginLeft = ''; root.style.width = ''; root.style.maxWidth = '';
+      var vw = html.clientWidth, left = root.getBoundingClientRect().left;
+      if (Math.abs(left) > 0.5 || Math.abs(root.offsetWidth - vw) > 0.5) {
+        root.style.maxWidth = 'none'; root.style.width = vw + 'px'; root.style.marginLeft = (-left) + 'px';
+      }
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+  })();
+
   var $ = function (s, c) { return (c || root).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
