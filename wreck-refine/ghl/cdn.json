@@ -3,7 +3,7 @@
  "shards": [
   {
    "branch": "wreck-cdn",
-   "commit": "509429b36a2a5c6baa8dd192d3cd8df835d95761",
+   "commit": "9788cafd77e0ad9376dd6fb0ac47276cbe3e6a36",
    "mb": 45,
    "files": [
     "site.css",
@@ -13,7 +13,8 @@
     "media/hero-film.mp4",
     "media/hero-poster-tall.webp",
     "media/hero-poster.webp",
-    "media/plow.webp",
+    "media/plow-truck-m.webp",
+    "media/plow-truck.webp",
     "media/vsl-poster-tall.webp",
     "media/vsl-poster.webp",
     "media/vsl-tall.mp4",
@@ -113,7 +114,14 @@
     "media/pool-deck-stone-m.webp",
     "media/porch-planting-m.webp",
     "media/porch-wall-m.webp",
-    "media/rig-m.webp",
+    "media/rig-m.webp"
+   ]
+  },
+  {
+   "branch": "wreck-cdn-2",
+   "commit": "767a142e46af37977b482c021a9afc7c981bf685",
+   "mb": 44.9,
+   "files": [
     "media/screeding-m.webp",
     "media/seat-wall-m.webp",
     "media/smiley-m.webp",
@@ -127,19 +135,11 @@
     "media/storm-shed-m.webp",
     "media/tan-walk-m.webp",
     "media/topsoil-strip-m.webp",
-    "media/tree-topped-m.webp",
-    "media/ba-gutter-a.webp"
-   ]
-  },
-  {
-   "branch": "wreck-cdn-2",
-   "commit": "9561bcd47031f525aebb1f8ffb3a808f2368581d",
-   "mb": 45,
-   "files": [
     "media/townhouse-mulch-m.webp",
     "media/tree-ring-commercial-m.webp",
     "media/tree-ring-edged-m.webp",
     "media/tree-takedown-m.webp",
+    "media/tree-topped-m.webp",
     "media/trunk-logs-m.webp",
     "media/walk-border-m.webp",
     "media/walk-curve-m.webp",
@@ -161,6 +161,7 @@
     "media/ba-deck-b.webp",
     "media/ba-fall-a.webp",
     "media/ba-fall-b.webp",
+    "media/ba-gutter-a.webp",
     "media/ba-gutter-b.webp",
     "media/ba-hedge-a.webp",
     "media/ba-hedge-b.webp",
@@ -247,8 +248,16 @@
     "media/stamped-patio.webp",
     "media/stamped-tan.webp",
     "media/stamped-walk-curve.webp",
-    "media/stamped-walk-door.webp",
     "media/stonehouse-walk.webp",
+    "media/tree-topped.webp"
+   ]
+  },
+  {
+   "branch": "wreck-cdn-3",
+   "commit": "4eab8e878232c874faef6ebbdfcad9294452631b",
+   "mb": 7.9,
+   "files": [
+    "media/stamped-walk-door.webp",
     "media/storefront-bed.webp",
     "media/storm-shed.webp",
     "media/tan-walk.webp",
@@ -257,19 +266,11 @@
     "media/tree-ring-commercial.webp",
     "media/tree-ring-edged.webp",
     "media/tree-takedown.webp",
-    "media/tree-topped.webp",
     "media/trunk-logs.webp",
-    "media/walk-washed.webp"
-   ]
-  },
-  {
-   "branch": "wreck-cdn-3",
-   "commit": "0e825132d33ead7002d5b8b65a719ea5b18521bf",
-   "mb": 2.2,
-   "files": [
     "media/walk-border.webp",
     "media/walk-curve.webp",
-    "media/walk-finished.webp"
+    "media/walk-finished.webp",
+    "media/walk-washed.webp"
    ]
   }
  ]
