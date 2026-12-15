@@ -1,0 +1,39 @@
+# System-Based — Facebook page update
+
+## 1. Cover photo
+Upload `system-based-facebook-cover.png` (1640 × 924).
+- Phone shows the whole image; desktop shows the middle band, and the text and screens are kept inside it.
+- Before posting it, get Spartan's OK to show their site as your work.
+
+## 2. Bio / Intro (101 characters max)
+Pick one:
+- `We build the websites, CRM and automated follow-up that turn local service calls into booked jobs.` (99)
+- `Websites, CRM, lead capture & AI follow-up for local service businesses. Set up and managed for you.` (100)
+
+## 3. About → Details
+- **Category:** Marketing Agency (primary). Add Website Designer and Business Consultant. Remove "Software Company".
+- **Hours:** set your real hours (e.g. Mon–Fri 9 AM–6 PM) instead of "Always open". Or choose "By appointment".
+- **Address:** if you work from home, hide the street address and add a service area instead (Melbourne, Brevard County, Gainesville, Florida).
+- **Website:** your System-Based domain.
+- **Action button:** "Book now" (link to your booking calendar) or "Send message".
+- **Page name:** keep "System Based" everywhere. Remove "ServiceFlow Systems" from the old cover and any posts so people see one brand.
+
+## 4. Pinned post
+> New build: Spartan Mobile Detailing, Gainesville FL 🚐
+>
+> A 33-page site built to rank and to book jobs:
+> • A cinematic film of their real work that opens the home page and leads straight into a quote form
+> • A page for every service (cars, RVs, boats, aircraft, commercial fleets) and every city they cover
+> • Quote requests go straight into their CRM, with automatic text and email follow-up
+> • Full SEO setup on every page
+>
+> If you run a local service business and your website isn't bringing you calls, message us. We'll show you what we'd build for you.
+
+Attach the cover image, or a screen recording of the film playing on the site, once spartandetailingfl.com is live.
+
+## 5. Things to fix from the old cover
+- "Real results" numbers ($148K pipeline, 42 leads, etc.): only show figures you can back up from a real client account, with their permission. Made-up numbers on a business page can be flagged as misleading advertising.
+- "Built for Divine Detailing": only name a client with their permission.
+
+## 6. Reviews
+The page shows 0 reviews. Ask Spartan and your other clients to recommend the page (Page → Reviews → "Do you recommend System Based?"). Even 3–5 recommendations change how the page looks to new visitors.
