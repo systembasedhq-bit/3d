@@ -7,8 +7,20 @@ Upload `system-based-facebook-cover.png` (1640 × 924).
 
 ## 2. Bio / Intro (101 characters max)
 Pick one:
-- `We build the websites, CRM and automated follow-up that turn local service calls into booked jobs.` (99)
-- `Websites, CRM, lead capture & AI follow-up for local service businesses. Set up and managed for you.` (100)
+- `We build and manage the digital assets your business runs on: sites, CRM, funnels & AI automation.` (98)
+- `Digital assets for local service businesses. Websites, CRM & AI follow-up that book jobs 24/7.` (94)
+- `We build digital assets that bring in business: websites, CRM, lead capture & AI follow-up.` (91)
+
+## 2b. About → Description (longer text)
+> System-Based builds and manages digital assets for local service businesses.
+>
+> A rented ad stops working the day you stop paying. A digital asset keeps working: a website that ranks on Google, a CRM that tracks every lead, quote forms and funnels that capture customers, and AI follow-up that answers and books them, day and night.
+>
+> We build each piece, connect them into one system, and manage it for you, so you own an online presence that grows in value and brings in jobs.
+>
+> Websites • SEO • CRM & pipelines • Lead capture & funnels • Automated follow-up • AI agents
+>
+> Based in Melbourne, FL. Serving service businesses across Florida.
 
 ## 3. About → Details
 - **Category:** Marketing Agency (primary). Add Website Designer and Business Consultant. Remove "Software Company".
