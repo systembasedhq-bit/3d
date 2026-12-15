@@ -1,51 +1,57 @@
-# System-Based — Facebook page update
+# System-Based — Facebook page update (brand kit: black + silver, "Systems over luck.")
 
-## 1. Cover photo
+Fonts: Michroma (headlines), Inter (text), JetBrains Mono (small labels).
+Colors: black #0A0A0B · silver #B9BDC4 · chrome #E6E8EB · white #F7F7F8.
+
+## 1. Profile picture
+Upload `system-based-profile.png` (1080 × 1080). The chrome SB mark is centered so nothing is clipped by Facebook's circle.
+
+## 2. Cover photo
 Upload `system-based-facebook-cover.png` (1640 × 924).
-- Phone shows the whole image; desktop shows the middle band, and the text and screens are kept inside it.
-- Before posting it, get Spartan's OK to show their site as your work.
+- Left: SYSTEM-BASED · "AI client response for local businesses" · **Systems over luck.** · "Every call answered. Every lead followed up. Every job booked." · A Client Response · B Growth · C Brand & Build · D Custom AI & Ops
+- Right: the 3D chrome SB mark and systembased.net
+- Desktop shows the middle band; everything important is inside it.
 
-## 2. Bio / Intro (101 characters max)
-Pick one:
-- `We build and manage the digital assets your business runs on: sites, CRM, funnels & AI automation.` (98)
-- `Digital assets for local service businesses. Websites, CRM & AI follow-up that book jobs 24/7.` (94)
-- `We build digital assets that bring in business: websites, CRM, lead capture & AI follow-up.` (91)
+## 3. Bio / Intro (101 characters max). Pick one:
+- `Systems over luck. We build the digital assets that answer, follow up and book jobs for you.` (92)
+- `Systems over luck. Every call answered. Every lead followed up. Every job booked.` (81)
+- `AI client response, growth systems and digital assets for local service businesses.` (83)
 
-## 2b. About → Description (longer text)
-> System-Based builds and manages digital assets for local service businesses.
+## 4. About → Description
+> **Systems over luck.**
 >
-> A rented ad stops working the day you stop paying. A digital asset keeps working: a website that ranks on Google, a CRM that tracks every lead, quote forms and funnels that capture customers, and AI follow-up that answers and books them, day and night.
+> System-Based builds and runs the digital assets local service businesses grow on. A rented ad stops the day you stop paying; a system keeps working: every call answered, every lead followed up, every job booked.
 >
-> We build each piece, connect them into one system, and manage it for you, so you own an online presence that grows in value and brings in jobs.
+> Four systems. One business.
+> **A · Client Response** — AI receptionist, missed-call text back, follow-up, booking, CRM
+> **B · Growth** — Meta ads, landing pages, social, reporting
+> **C · Brand & Build** — brand, websites, graphics, mockups
+> **D · Custom AI & Ops** — custom agents, dashboards, integrations, SOPs
 >
-> Websites • SEO • CRM & pipelines • Lead capture & funnels • Automated follow-up • AI agents
+> Built, run and reported by System-Based. Most clients start with A.
 >
-> Based in Melbourne, FL. Serving service businesses across Florida.
+> Book a strategy call: systembased.net
 
-## 3. About → Details
-- **Category:** Marketing Agency (primary). Add Website Designer and Business Consultant. Remove "Software Company".
-- **Hours:** set your real hours (e.g. Mon–Fri 9 AM–6 PM) instead of "Always open". Or choose "By appointment".
-- **Address:** if you work from home, hide the street address and add a service area instead (Melbourne, Brevard County, Gainesville, Florida).
-- **Website:** your System-Based domain.
-- **Action button:** "Book now" (link to your booking calendar) or "Send message".
-- **Page name:** keep "System Based" everywhere. Remove "ServiceFlow Systems" from the old cover and any posts so people see one brand.
+## 5. About → Details
+- **Website:** systembased.net
+- **Category:** Marketing Agency (primary); add Website Designer and Business Consultant. Remove "Software Company".
+- **Action button:** "Book now" → your strategy-call booking link.
+- **Hours:** your real hours or "By appointment" instead of "Always open".
+- **Address:** hide the home address if you work from home; add service areas (Melbourne, Brevard County, Florida).
+- **Name:** "System-Based" everywhere. Remove "ServiceFlow Systems" from the page and old posts.
 
-## 4. Pinned post
-> New build: Spartan Mobile Detailing, Gainesville FL 🚐
->
-> A 33-page site built to rank and to book jobs:
-> • A cinematic film of their real work that opens the home page and leads straight into a quote form
-> • A page for every service (cars, RVs, boats, aircraft, commercial fleets) and every city they cover
-> • Quote requests go straight into their CRM, with automatic text and email follow-up
-> • Full SEO setup on every page
->
-> If you run a local service business and your website isn't bringing you calls, message us. We'll show you what we'd build for you.
+## 6. First posts (use your brand images)
+1. **Pin:** the "Four systems. One business." graphic.
+   > Four systems. One business. Every service we offer sits in exactly one: A Client Response · B Growth · C Brand & Build · D Custom AI & Ops. Most clients start with A — every call answered, every lead followed up, every job booked. Systems over luck. → systembased.net
+2. **Pricing:** the "Stack the system you need." graphic.
+   > Stack the system you need. Basic (A) $1,200/mo · Growth (A + B) $1,500/mo · Full (A + B + D) $2,000/mo. Every plan starts with A. Add layers as you grow. Book a strategy call → systembased.net
+3. **Community:** the "Pressure Built" poster.
+   > The System-Based community. Free → Members → Done-for-you. Systems over luck.
+4. **Recent build:** Spartan Mobile Detailing (screen recording of the film once spartandetailingfl.com is live; get Weslie's OK first).
+   > New build: Spartan Mobile Detailing, Gainesville FL. A 33-page site that opens on a film of their real work and leads straight into a quote form, with every quote going into their CRM with automatic follow-up. Brand & Build (C) + Client Response (A).
 
-Attach the cover image, or a screen recording of the film playing on the site, once spartandetailingfl.com is live.
+## 7. Reminders
+- Only post results or numbers you can back up from a real client account, with their permission.
+- Ask current clients to recommend the page (the page shows 0 reviews today).
 
-## 5. Things to fix from the old cover
-- "Real results" numbers ($148K pipeline, 42 leads, etc.): only show figures you can back up from a real client account, with their permission. Made-up numbers on a business page can be flagged as misleading advertising.
-- "Built for Divine Detailing": only name a client with their permission.
-
-## 6. Reviews
-The page shows 0 reviews. Ask Spartan and your other clients to recommend the page (Page → Reviews → "Do you recommend System Based?"). Even 3–5 recommendations change how the page looks to new visitors.
+`old/` holds the earlier Spartan-showcase cover in case you want it as a post image.

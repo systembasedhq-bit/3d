@@ -1,41 +1,29 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:1640px;height:924px;overflow:hidden;background:#05070a;font-family:Inter,sans-serif;color:#eef2f6;position:relative}
-.bg{position:absolute;inset:0;background:
- radial-gradient(700px 500px at 1180px 470px,rgba(66,133,244,.22),transparent 70%),
- radial-gradient(600px 400px at 200px 860px,rgba(66,133,244,.10),transparent 70%),
- linear-gradient(180deg,#07090d,#030405)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(900px 600px at 1100px 460px,#000 30%,transparent 80%)}
-.left{position:absolute;left:96px;top:176px;width:700px}
-.mark{font-weight:600;font-size:17px;letter-spacing:.62em;color:#9aa6b4;display:flex;align-items:center;gap:16px}
-.mark i{width:9px;height:9px;border-radius:50%;background:#5b8cff;box-shadow:0 0 14px #5b8cff}
-h1{font-family:'Inter Tight',Inter,sans-serif;font-weight:900;font-size:76px;line-height:.98;letter-spacing:-.025em;margin:30px 0 26px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8fb0ff,#4f7dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-p.sub{font-size:24px;line-height:1.45;color:#b8c2cd;max-width:600px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;width:max-content;max-width:760px}
-.chips span{font-size:15px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#dbe2ea}
-.right{position:absolute;left:840px;top:150px;width:760px;height:624px}
-.laptop{position:absolute;left:0;top:40px;width:700px}
-.screen{border-radius:16px 16px 4px 4px;border:10px solid #15191f;border-bottom-width:12px;background:#000;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
-.screen img{display:block;width:100%;height:auto}
-.base{height:16px;margin:0 -34px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#2a3039,#14181e);box-shadow:0 18px 30px -10px rgba(0,0,0,.8)}
-.phone{position:absolute;right:6px;top:118px;width:200px;border-radius:30px;border:7px solid #15191f;overflow:hidden;background:#000;box-shadow:0 40px 80px -20px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1)}
-.phone img{display:block;width:100%}
-.cap{position:absolute;left:0;top:556px;font-size:15px;color:#8f9aa7;display:flex;gap:10px;align-items:center}
-.cap b{color:#dbe2ea;font-weight:600}
-.cap i{width:7px;height:7px;border-radius:50%;background:#34d399}
-</style></head><body><div class="bg"></div><div class="grid"></div>
+*{margin:0;box-sizing:border-box}
+body{width:1640px;height:924px;background:#000;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#B9BDC4}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 5px);}
+.glow{position:absolute;right:90px;top:150px;width:700px;height:560px;background:radial-gradient(closest-side,rgba(200,205,215,.10),transparent 70%)}
+.left{position:absolute;left:110px;top:262px;width:860px}
+.eyebrow{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.32em;color:#8A8F97;display:flex;align-items:center;gap:14px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#F7F7F8;box-shadow:0 0 12px #fff}
+h1{font:400 88px/1.1 Michroma,sans-serif;letter-spacing:.005em;margin-top:30px;background:linear-gradient(180deg,#FFF 0%,#D9DCE0 38%,#8A8F97 52%,#C9CCD1 66%,#F2F3F5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:23px;line-height:1.5;color:#B9BDC4;margin-top:26px;white-space:nowrap}
+.word{position:absolute;left:110px;top:176px;font:400 17px Michroma;letter-spacing:.5em;color:#E6E8EB}
+.sys{position:absolute;left:110px;top:704px;font:500 13px 'JetBrains Mono',monospace;letter-spacing:.24em;color:#5E636B;display:flex;gap:18px}
+.sys b{color:#9A9FA8;font-weight:500;margin-right:10px}
+.logo{position:absolute;right:120px;top:196px;width:560px;height:560px;mix-blend-mode:lighten;background:url(logo3d.png) center/contain no-repeat;-webkit-mask:linear-gradient(180deg,#000 72%,transparent 98%);mask:linear-gradient(180deg,#000 72%,transparent 98%)}
+.url{position:absolute;right:190px;top:706px;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.3em;color:#8A8F97}
+</style></head><body>
+<div class="lines"></div><div class="glow"></div>
+<div class="word">SYSTEM-BASED</div>
 <div class="left">
- <div class="mark"><i></i>SYSTEM-BASED</div>
- <h1>We build<br>digital assets that<br><em>run local service<br>businesses.</em></h1>
- <p class="sub">Websites, SEO, CRM, funnels and AI follow-up that keep bringing in jobs, built and managed for you.</p>
- <div class="chips"><span>Websites</span><span>CRM &amp; pipelines</span><span>Lead capture</span><span>Automated follow-up</span><span>AI agents</span></div>
+ <div class="eyebrow"><i></i>AI CLIENT RESPONSE FOR LOCAL BUSINESSES</div>
+ <h1>Systems<br>over luck.</h1>
+ <p class="sub">Every call answered. Every lead followed up. Every job booked.</p>
 </div>
-<div class="right">
- <div class="laptop"><div class="screen"><img src="site-desktop.png"></div><div class="base"></div></div>
- <div class="phone"><img src="site-phone.png"></div>
- <div class="cap"><i></i>Recent build: <b>Spartan Mobile Detailing</b> · Gainesville, FL</div>
-</div>
+<div class="sys"><span><b>A</b>CLIENT RESPONSE</span>·<span><b>B</b>GROWTH</span>·<span><b>C</b>BRAND &amp; BUILD</span>·<span><b>D</b>CUSTOM AI &amp; OPS</span></div>
+<div class="logo"></div>
+<div class="url">SYSTEMBASED.NET</div>
 </body></html>
