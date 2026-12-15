@@ -331,8 +331,8 @@ for (const c of cities) {
   ];
   add({
     slug: cityUrl(c).slice(1), name: `${c.name}, FL`, active: 'areas',
-    title: `Mobile Detailing ${c.name} FL | Car, RV & Boat Detailing | Spartan`,
-    description: `Mobile car, truck, RV, boat & aircraft detailing in ${c.name}, FL (${c.county}). Interior detailing, paint correction & ceramic coating at your location. 4.7★ Google. Free quote: ${B.phone}.`,
+    title: `Mobile Detailing ${c.name}, FL | Spartan Detailing`,
+    description: `Mobile car, truck, RV & boat detailing in ${c.name}, FL. We come to you. Licensed & insured, ${B.rating}★ on Google. Free quote: ${B.phone}.`,
     image: 'spartan-mobile-detailing-service-vans',
     schema: () => [bizSchema(), { '@context': 'https://schema.org', '@type': 'Service', name: `Mobile Detailing in ${c.name}, FL`, serviceType: 'Mobile vehicle detailing', provider: { '@id': bizId }, areaServed: { '@type': 'City', name: `${c.name}, FL` }, url: CFG.siteUrl + cityUrl(c) }, faqSchema(faqs), crumbSchema(bc)],
     main: () => `
@@ -426,6 +426,42 @@ add({
 <div data-reveal="right">${quoteForm({ inline: true, source: 'Free quote page' })}</div></div></section>${reviewsMarquee(reviews.slice(0, 10))}`,
 });
 
+// Search-result lengths: titles ≤ 60 characters, descriptions ≤ 160 (Google truncates beyond that).
+const SEO_OVERRIDE = {
+ "": [
+  "Mobile Detailing Gainesville FL | Spartan Mobile Detailing",
+  "Licensed & insured mobile detailing in Gainesville, FL for cars, trucks, RVs, boats & commercial fleets. We come to you. 4.7★ on Google. Free quote."
+ ],
+ "services": [
+  "Detailing Services Gainesville FL | Spartan Detailing",
+  "Every Spartan service: car, truck, RV, boat & aircraft detailing, paint correction, ceramic coating and commercial fleet washing in Gainesville, FL."
+ ],
+ "service-areas": [
+  "Service Areas | Mobile Detailing North Central Florida",
+  "Mobile detailing in Gainesville, Alachua, Newberry, High Springs, Ocala, Lake City, Starke, Williston and more across North Central Florida."
+ ],
+ "gallery": [
+  "Our Work | Detailing Photos Gainesville FL | Spartan",
+  "Photos and video of real Spartan Mobile Detailing jobs around Gainesville, FL: cars, trucks, classics, motorcycles, RVs, camper vans and boats."
+ ],
+ "reviews": [
+  "Reviews | 4.7★ on Google | Spartan Mobile Detailing",
+  null
+ ],
+ "about": [
+  "About Spartan Mobile Detailing | Gainesville, FL",
+  "Spartan Mobile Detailing is an owner-operated, licensed and insured mobile detailer in Gainesville, FL for cars, RVs, boats, aircraft and fleets."
+ ],
+ "free-quote": [
+  "Free Detailing Quote | Spartan Mobile Detailing",
+  "Get a free mobile detailing quote in about 60 seconds for cars, trucks, RVs, boats, aircraft and fleets in Gainesville, FL. Or call (352) 870-9282."
+ ]
+};
+for (const p of pages) {
+  const o = SEO_OVERRIDE[p.slug]; if (o) { p.title = o[0]; if (o[1]) p.description = o[1]; }
+  if (p.title.length > 60 || p.description.length > 160) console.warn(`SEO length: /${p.slug} title ${p.title.length}, description ${p.description.length}`);
+}
+
 // ---------- media check: every photo/clip used once; gallery gets everything else ----------
 {
   USE = new Map();
@@ -492,6 +528,61 @@ pages.forEach((p, i) => {
   rows.push(`| ${i + 1} | ${p.name} | \`/${p.slug}\` | \`${file}\` | ${p.title} | ${p.description} |`);
 });
 fs.writeFileSync(path.join(GHL, 'SEO-SETTINGS.md'), `# GHL page list & SEO settings\n\nCreate one page per row in GHL (Sites → Websites), set the **path** exactly as shown (links between pages depend on it), paste the code file into a full-width Custom Code element, then copy the title and description into the page's **SEO Meta Data** settings.\n\nEach page's social share image is set in its own HTML (og:image).\n\n| # | Page | Path | Code file | SEO title | Meta description |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`);
+
+// SEO copy sheet: every GHL SEO field per page, in the order of GHL's "SEO & AI search optimization" panel.
+function keywordsFor(p) {
+  const base = ['Spartan Mobile Detailing', 'mobile detailing Gainesville FL'];
+  if (p.slug === '') return [...base, 'car detailing Gainesville', 'RV detailing Gainesville', 'boat detailing Gainesville', 'commercial fleet washing Gainesville', 'ceramic coating Gainesville', 'mobile detailing near me'];
+  if (svc[p.slug]) { const n = svc[p.slug].name.split(' & ')[0].replace(/^Mobile /, ''); return [`${n} Gainesville FL`, `mobile ${n.toLowerCase()} Gainesville`, `${n.toLowerCase()} near me`, `${n.toLowerCase()} Ocala`, `${n.toLowerCase()} Alachua County`, ...base]; }
+  const c = cities.find((x) => cityUrl(x).slice(1) === p.slug);
+  if (c) return [`mobile detailing ${c.name} FL`, `car detailing ${c.name} FL`, `RV detailing ${c.name}`, `boat detailing ${c.name}`, `auto detailing ${c.county}`, 'Spartan Mobile Detailing'];
+  const hub = { services: ['detailing services Gainesville FL', 'auto detailing services', 'RV and boat detailing'], 'service-areas': ['mobile detailing North Central Florida', 'mobile detailing Alachua County', 'mobile detailing Ocala'], gallery: ['detailing before and after Gainesville', 'car detailing photos', 'RV detailing photos'], reviews: ['Spartan Mobile Detailing reviews', 'best mobile detailing Gainesville', 'detailing reviews Gainesville FL'], about: ['about Spartan Mobile Detailing', 'owner operated detailer Gainesville', 'licensed insured mobile detailing'], 'free-quote': ['detailing quote Gainesville', 'free detailing estimate', 'mobile detailing price Gainesville'] };
+  return [...(hub[p.slug] || []), ...base];
+}
+{
+  const ce = (x) => esc(x);
+  const field = (label, val, note = '') => `<div class="f"><div class="l">${label}${note ? `<small>${note}</small>` : ''}</div><div class="v"><code>${ce(val)}</code><button type="button">Copy</button></div></div>`;
+  const cards = pages.map((p, i) => {
+    const url = CFG.siteUrl + (p.slug ? `/${p.slug}` : '/');
+    const file = `${String(i + 1).padStart(2, '0')}-${p.slug || 'home'}.html`;
+    return `<section class="card" id="p${i + 1}" data-name="${ce((p.name + ' ' + p.slug).toLowerCase())}"><header><span class="n">${i + 1}</span><div><h2>${ce(p.name)}</h2><p>Path <b>${p.slug ? ce(p.slug) : '(set as the site home page)'}</b> · code file <b>${file}</b></p></div><label class="done"><input type="checkbox"> SEO saved &amp; published</label></header>
+${field('Page path', p.slug || 'home', p.slug ? 'Page settings → path / slug' : 'any path; then set this page as the home page')}
+${field('Content → Title', p.title, `${p.title.length} characters`)}
+${field('Content → Description', p.description, `${p.description.length} characters`)}
+${field('Keywords', keywordsFor(p).join(', '))}
+${field('Author', B.name)}
+${field('Images → Social image URL', `${CFG.cdn}/img/${p.image}.webp`)}
+${field('Links & tags → Canonical URL', url)}
+${field('Language', 'English (en)')}
+<div class="f"><div class="l">Schema markup</div><div class="v note">Leave empty. The schema is already inside this page's code; adding it again here would duplicate it.</div></div></section>`;
+  }).join('\n');
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Spartan — GHL SEO copy sheet</title><style>
+body{margin:0;background:#0b0f14;color:#e9eef3;font:15px/1.5 -apple-system,Segoe UI,Inter,sans-serif}
+.top{position:sticky;top:0;z-index:2;background:#06080b;border-bottom:1px solid #223;padding:14px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;margin-right:auto}.top input{background:#10161d;border:1px solid #2a3542;color:#fff;border-radius:8px;padding:8px 12px;width:260px}
+.top .prog{color:#1fa9e9;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:24px}.intro{color:#98a4b1;margin:0 0 20px}
+.card{background:#10161d;border:1px solid #1d2731;border-radius:14px;padding:18px 20px;margin:0 0 18px}.card.ok{border-color:#1fa9e9;opacity:.6}
+header{display:flex;gap:14px;align-items:center;margin-bottom:10px}header h2{margin:0;font-size:19px}header p{margin:2px 0 0;color:#98a4b1;font-size:13px}
+.n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1fa9e9;color:#001018;font-weight:700;flex:0 0 auto}
+.done{margin-left:auto;font-size:13px;color:#98a4b1;white-space:nowrap;cursor:pointer}
+.f{display:grid;grid-template-columns:230px 1fr;gap:12px;padding:9px 0;border-top:1px solid #1a222b}.l{font-weight:600;font-size:13px}.l small{display:block;font-weight:400;color:#6b7785}
+.v{display:flex;gap:10px;align-items:flex-start}.v code{flex:1;font:13px/1.45 ui-monospace,Menlo,monospace;background:#0a0e13;border:1px solid #1d2731;border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-word}
+.v button{background:#1fa9e9;color:#001018;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}.v button.c{background:#2ecc71}.note{color:#98a4b1;font-size:13px}
+@media(max-width:700px){.f{grid-template-columns:1fr}}
+</style></head><body><div class="top"><h1>Spartan Mobile Detailing — GHL SEO copy sheet</h1><span class="prog"></span><input type="search" placeholder="Find a page…"></div>
+<main><p class="intro">For each page in GHL: open the page → <b>SEO &amp; AI search optimization</b> → paste each field below with its Copy button → save → <b>Publish</b>. Tick the box when done; ticks are remembered in this browser.</p>
+${cards}</main><script>
+document.addEventListener('click',function(e){var b=e.target.closest('.v button');if(!b)return;var t=b.previousElementSibling.textContent;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();})
+.finally(function(){b.textContent='Copied';b.classList.add('c');setTimeout(function(){b.textContent='Copy';b.classList.remove('c');},1200);});});
+var boxes=[].slice.call(document.querySelectorAll('.done input')),K='smd_seo_done',saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function prog(){var n=boxes.filter(function(x){return x.checked}).length;document.querySelector('.prog').textContent=n+' / '+boxes.length+' pages done';}
+boxes.forEach(function(x){var c=x.closest('.card');x.checked=!!saved[c.id];c.classList.toggle('ok',x.checked);x.addEventListener('change',function(){saved[c.id]=x.checked;c.classList.toggle('ok',x.checked);try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}prog();});});prog();
+document.querySelector('.top input').addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(function(c){c.style.display=!q||c.dataset.name.indexOf(q)>=0?'':'none';});});
+</script></body></html>`;
+  fs.writeFileSync(path.join(GHL, 'SEO-COPY-SHEET.html'), html);
+}
 
 // Single-file preview of the whole site (download + open in any browser; every page and link works).
 {
