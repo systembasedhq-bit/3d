@@ -13,8 +13,18 @@ const PHONE_SMS = '+15857275050'
 
   // header height feeds the mega menu and sticky jump bar
   const top = $('.top')
-  const setTop = () => top && document.documentElement.style.setProperty('--top-h', Math.max(0, top.getBoundingClientRect().bottom) + 'px')
-  const topRO = new ResizeObserver(setTop)
+  const root = document.documentElement.style
+  const setTop = () => top && root.setProperty('--top-h', Math.max(0, top.getBoundingClientRect().bottom) + 'px')
+  // fixed sizes for full-screen sections, so they do not grow while the notice strip scrolls away:
+  // --top0 = header bottom with the page at the top (hero, page heads), --hdr-h = sticky header alone
+  const setSizes = () => {
+    if (!top) return
+    root.setProperty('--hdr-h', top.offsetHeight + 'px')
+    root.setProperty('--top0', top.getBoundingClientRect().bottom + scrollY + 'px')
+    setTop()
+  }
+  setSizes()
+  const topRO = new ResizeObserver(setSizes)
   if (top) topRO.observe(top)
   addEventListener('scroll', setTop, { passive: true })
 
