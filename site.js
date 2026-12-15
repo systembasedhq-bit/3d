@@ -13,8 +13,18 @@ const PHONE_SMS = '+15857275050'
 
   // header height feeds the mega menu and sticky jump bar
   const top = $('.top')
-  const setTop = () => top && document.documentElement.style.setProperty('--top-h', Math.max(0, top.getBoundingClientRect().bottom) + 'px')
-  const topRO = new ResizeObserver(setTop)
+  const root = document.documentElement.style
+  const setTop = () => top && root.setProperty('--top-h', Math.max(0, top.getBoundingClientRect().bottom) + 'px')
+  // fixed sizes for full-screen sections, so they do not grow while the notice strip scrolls away:
+  // --top0 = header bottom with the page at the top (hero, page heads), --hdr-h = sticky header alone
+  const setSizes = () => {
+    if (!top) return
+    root.setProperty('--hdr-h', top.offsetHeight + 'px')
+    root.setProperty('--top0', top.getBoundingClientRect().bottom + scrollY + 'px')
+    setTop()
+  }
+  setSizes()
+  const topRO = new ResizeObserver(setSizes)
   if (top) topRO.observe(top)
   addEventListener('scroll', setTop, { passive: true })
 
@@ -79,24 +89,52 @@ const PHONE_SMS = '+15857275050'
 
 
   // VSL: poster + play button; the vertical cut on phones, widescreen elsewhere
+  // VSL: full-screen, silent with burned-in captions, so it plays muted whenever it is on screen
+  // and pauses when it leaves. Portrait screens get the 9:16 cut.
   const vs = $('.vsl')
   if (vs) {
-    const pl = $('.player', vs), vid = $('video', pl)
-    const tall = matchMedia('(max-width: 600px)').matches
-    pl.style.backgroundImage = `url(${vs.dataset[tall ? 'posterTall' : 'posterLand']})`
-    vid.poster = vs.dataset[tall ? 'posterTall' : 'posterLand']
-    const start = () => {
-      if (!vid.src) vid.src = vs.dataset[tall ? 'tall' : 'land']
-      vid.controls = true; pl.classList.add('on')
-      vid.play().catch(() => {})
+    const vid = $('video', vs), tallQ = matchMedia('(max-aspect-ratio: 4/5)')
+    let userPaused = false
+    vid.muted = true; vid.playsInline = true
+    const pick = () => {
+      const t = tallQ.matches, src = vs.dataset[t ? 'tall' : 'land']
+      const poster = vs.dataset[t ? 'posterTall' : 'posterLand']
+      vid.poster = poster; vs.style.backgroundImage = `url(${poster})`
+      if (vid.dataset.src !== src) {
+        const at = vid.currentTime || 0, was = !vid.paused
+        vid.dataset.src = src; vid.src = src
+        if (at) vid.currentTime = at
+        if (was) vid.play().catch(() => {})
+      }
     }
-    $('.play', pl).addEventListener('click', start)
-    $('.fs', pl).addEventListener('click', () => {
-      start()
-      const fs = pl.requestFullscreen || pl.webkitRequestFullscreen
-      try { if (vid.webkitEnterFullscreen && !fs) vid.webkitEnterFullscreen(); else fs && fs.call(pl).catch?.(() => {}) } catch {}
+    pick(); tallQ.addEventListener?.('change', pick)
+    const play = () => vid.play().catch(() => {})
+    vid.addEventListener('play', () => vs.classList.add('playing'))
+    vid.addEventListener('pause', () => vs.classList.remove('playing'))
+    vid.addEventListener('timeupdate', () => vid.duration && vs.style.setProperty('--t', (vid.currentTime / vid.duration) * 100 + '%'))
+    const pp = $('.vpp', vs)
+    pp.addEventListener('click', () => {
+      if (vid.paused) { userPaused = false; play() } else { userPaused = true; vid.pause() }
     })
-    vid.addEventListener('ended', () => { vid.controls = false; pl.classList.remove('on') })
+    vid.addEventListener('play', () => pp.setAttribute('aria-label', 'Pause video'))
+    vid.addEventListener('pause', () => pp.setAttribute('aria-label', 'Play video'))
+    vid.addEventListener('click', () => pp.click())
+    $('.vre', vs).addEventListener('click', () => { userPaused = false; vid.currentTime = 0; play() })
+    $('.vfs', vs).addEventListener('click', () => {
+      userPaused = false; play()
+      const el = vs.requestFullscreen ? vs : vs.webkitRequestFullscreen ? vs : null
+      try {
+        if (document.fullscreenElement) document.exitFullscreen()
+        else if (el) (el.requestFullscreen || el.webkitRequestFullscreen).call(el)
+        else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen()
+      } catch {}
+    })
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !userPaused && !reduce) play()
+        else if (!e.isIntersecting) vid.pause()
+      }, { threshold: 0.4 }).observe(vs)
+    }
   }
 
   // before / after: the range input drives the seam (keyboard and touch included)
@@ -106,6 +144,17 @@ const PHONE_SMS = '+15857275050'
     r.addEventListener('input', set)
     set()
   })
+
+  // cinematics: anything that starts below the fold waits off-stage (.pre) and plays when it scrolls in.
+  // Things already on screen at load are left alone, so nothing flickers.
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target) }
+    }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' })
+    const stage = (el) => { if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add('pre'); io.observe(el) } }
+    $$('.panel').forEach(stage)
+    $$('.band .head2, .bas > .figure, .pairs > .figure, .gal figure, .svcs article, .catcard, .others a, .how > div, .winter .in > div, .faq > div').forEach((el) => { el.classList.add('rv'); stage(el) })
+  }
 
   // full-screen photo viewer: every a.lb on the page, in page order; arrows, swipe, Esc
   const lbs = $$('a.lb')
@@ -202,7 +251,8 @@ const PHONE_SMS = '+15857275050'
       if (LEAD_ENDPOINT) {
         btn.disabled = true; btn.textContent = 'Sending…'
         try {
-          const body = new URLSearchParams({ ...data, services: services.join(', '), source: 'website estimate form', page: location.href })
+          const [first_name, ...rest] = data.name.split(/\s+/)
+          const body = new URLSearchParams({ ...data, first_name, last_name: rest.join(' '), services: services.join(', '), source: 'Website estimate form', page: location.href })
           const res = await fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body })
           sent = res.type === 'opaque' || res.ok
         } catch {}
