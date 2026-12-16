@@ -3,8 +3,8 @@
  "shards": [
   {
    "branch": "wreck-cdn",
-   "commit": "735c0b36c763fb996bd13466cf1b2d92389a64c6",
-   "mb": 44.9,
+   "commit": "97e836e2eb14c63107aaabf50726b4f44f3820c0",
+   "mb": 45,
    "files": [
     "site.css",
     "site.js",
@@ -175,18 +175,19 @@
     "media/ba-pavers-b.webp",
     "media/ba-ring-a.webp",
     "media/ba-ring-b.webp",
-    "media/ba-rock-a.webp"
+    "media/ba-rock-a.webp",
+    "media/ba-stonehouse-a.webp",
+    "media/forms-set.webp"
    ]
   },
   {
    "branch": "wreck-cdn-2",
-   "commit": "8bc136055031c99cb00c64097572926d01dea3e8",
-   "mb": 38.9,
+   "commit": "3698e221d294ebbb6b6447b86d8b6c75014bbab5",
+   "mb": 38.7,
    "files": [
     "media/ba-rock-b.webp",
     "media/ba-stone-a.webp",
     "media/ba-stone-b.webp",
-    "media/ba-stonehouse-a.webp",
     "media/ba-stonehouse-b.webp",
     "media/ba-stump-a.webp",
     "media/ba-stump-b.webp",
@@ -214,7 +215,6 @@
     "media/drive-slab.webp",
     "media/drive-stamped-border.webp",
     "media/drive-washed.webp",
-    "media/forms-set.webp",
     "media/french-drain.webp",
     "media/graded-side.webp",
     "media/graded-yard.webp",

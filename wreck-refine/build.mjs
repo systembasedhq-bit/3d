@@ -215,6 +215,7 @@ doc({
 <section class="hero" data-src-land="media/hero-film.mp4" data-src-tall="media/hero-film-tall.mp4" data-poster-land="media/hero-poster.webp" data-poster-tall="media/hero-poster-tall.webp">
   <video muted loop playsinline autoplay preload="auto" aria-label="Real Wreck & Refine jobs: before and after"></video>
   <div class="grain"></div>
+  <div class="badge" aria-hidden="true"><img src="media/emblem.webp" alt="" width="44" height="44"><img src="media/wordmark.webp" alt="" width="190" height="35"></div>
   <div class="in">
     <div class="copy">
       <h1><small class="loc">${esc(seo['index.html'].loc)}</small><span>Wreck the mess.</span><span class="g">Refine the rest.</span></h1>

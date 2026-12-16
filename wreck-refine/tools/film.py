@@ -1,5 +1,6 @@
 # Renders the home hero film: real jobs, before -> after wipes with Wrecked/Refined tags riding the seam,
-# then finished work, crew and winter, with the Wreck & Refine bug top right.
+# then finished work, crew and winter. The logo is on the page (a badge over the film), not in the video,
+# so no screen shape can crop it.
 # Usage: WR_FULL=.. WR_ALIGNED=.. python3 film.py land|tall
 import sys, os, math, json, subprocess, shutil
 from PIL import Image, ImageFilter, ImageDraw, ImageChops, ImageFont
@@ -40,19 +41,6 @@ def font(size,wght=800,wdth=88):
     f=ImageFont.truetype(os.path.join(HERE,'fonts','Archivo.ttf'),size)
     f.set_variation_by_axes([wght,wdth]); return f
 U=W/1920 if L else W/1080  # scale unit
-# corner bug: emblem + wordmark, top right (the page keeps its text and estimate card low).
-def make_bug():
-    em=Image.open(M+'emblem.webp').convert('RGBA'); es=int(84*U); em=em.resize((es,es),Image.LANCZOS)
-    wm=Image.open(M+'wordmark.webp').convert('RGBA'); ww=int(250*U); wm=wm.resize((ww,int(wm.height*ww/wm.width)),Image.LANCZOS)
-    pad=int(14*U); gap=int(14*U)
-    bw=pad+es+gap+ww+pad*2; bh=es+pad*2
-    bug=Image.new('RGBA',(bw,bh),(0,0,0,0)); d=ImageDraw.Draw(bug)
-    d.rounded_rectangle((0,0,bw-1,bh-1),radius=bh//2,fill=(12,13,11,150))
-    bug.paste(em,(pad,pad),em); bug.paste(wm,(pad+es+gap,(bh-wm.height)//2),wm)
-    m=int(44*U)
-    pos=(W-bw-m,m) if L else (W-bw-m,int(40*U))
-    return bug,pos
-BUG,BUGPOS=make_bug()
 TAGF=font(int(26*U),850,92)
 def tag(text,fg,bg):
     tw=int(TAGF.getlength(text)); px,py=int(16*U),int(9*U)
@@ -68,7 +56,6 @@ def brand(img,x):
         y=int(H*(.1 if L else .095)); g=int(10*U)
         if x-g-TAG_R.width>0: img.alpha_composite(TAG_R,(x-g-TAG_R.width,y))
         if x+g+TAG_W.width<W: img.alpha_composite(TAG_W,(x+g,y))
-    img.alpha_composite(BUG,BUGPOS)
     return img.convert('RGB')
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
 def frame_of(img,t,dur,zoom=(1.0,1.07)):
