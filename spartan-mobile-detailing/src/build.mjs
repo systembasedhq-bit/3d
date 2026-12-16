@@ -11,7 +11,7 @@ import { icons as I } from './icons.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CFG = {
   siteUrl: process.env.SITE_URL || `https://${B.domain}`,
-  cdn: process.env.ASSET_CDN || 'https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@7a66d287ceeb95907fc7e965c8d0cd3edbc0177e/spartan-mobile-detailing/assets',
+  cdn: process.env.ASSET_CDN || 'https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@15258ac6f2bffb9a557db6c5dbe1c055385afd5a/spartan-mobile-detailing/assets',
   webhook: process.env.GHL_WEBHOOK_URL || '',
 };
 const MAN = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/img/manifest.json'), 'utf8'));
