@@ -879,7 +879,8 @@ background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;li
   }
 
   /* ---------- Quote slider form ---------- */
-  var WEBHOOK = window.SMD_WEBHOOK_URL || root.dataset.webhook || '';
+  // Read at send time, so a webhook URL set by GHL's header/footer tracking code works whenever it loads.
+  function hookUrl() { return (window.SMD_WEBHOOK_URL || root.dataset.webhook || '').trim(); }
   var CONDITION = ['Well kept — light clean', 'Normal daily use', 'Needs some love', 'Heavily soiled', 'Full restoration'];
 
   function savedContact() { try { return JSON.parse(store.get('smd_contact') || 'null') || {}; } catch (e) { return {}; } }
@@ -990,12 +991,15 @@ background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;li
       };
     }
     function send(p) {
-      if (!WEBHOOK) { console.warn('[Spartan] No webhook URL set — set window.SMD_WEBHOOK_URL. Payload:', p); return Promise.resolve(); }
-      return fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      var url = hookUrl();
+      if (!url) { console.warn('[Spartan] No webhook URL set — lead NOT sent. Payload:', p); return Promise.resolve(); }
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p), keepalive: true })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); console.info('[Spartan] Lead sent (' + p.stage + ')'); })
         .catch(function () {
-          // CORS fallback: a simple request the browser always allows
-          return fetch(WEBHOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(p) });
+          // CORS fallback: a simple form-encoded request the browser always allows
+          return fetch(url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(p), keepalive: true })
+            .then(function () { console.info('[Spartan] Lead sent via fallback (' + p.stage + ')'); })
+            .catch(function (e) { console.warn('[Spartan] Lead send failed', e); });
         });
     }
     function submit() {
