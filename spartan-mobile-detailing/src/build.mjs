@@ -99,7 +99,7 @@ function footer() {
 </div>
 <div class="legal"><span>© <span data-year>2026</span> ${esc(B.name)} · ${B.city}, ${B.region}</span><span>Licensed &amp; Insured · Mobile service — we come to you</span></div>
 </div></footer>
-<div class="mbar">${btnCall('btn btn-ghost')}${btnQuote('Free Quote')}</div>`;
+<div class="mbar"><a href="${B.phoneHref}" class="btn btn-call" aria-label="Call ${B.phone}">${I.phone}<b>Call Now</b></a>${btnQuote('Free Quote')}</div>`;
 }
 
 let FORM_N = 0;
