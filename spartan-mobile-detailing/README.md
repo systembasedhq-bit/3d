@@ -11,7 +11,7 @@ A 33-page local SEO website for **Spartan Mobile Detailing (Rv's and Boats)**, 5
 
 ## Pages
 
-- **Home**: a 20-second cinematic film (VSL) of real Spartan jobs with captions → it resolves into the animated logo with the owner's name, phone and email → beside it, a contact-first quote form. Then the vehicle picker, sticky service showcase, commercial & equipment section, RV 50/50 spotlight, "detail shop on wheels" van/branding section, process, Google reviews, service-area map and FAQ.
+- **Home**: a 20-second cinematic film (VSL) of real Spartan jobs with captions → it resolves into the animated logo with the owner's name, phone and email → beside it, a contact-first quote form. Then the vehicle picker (video cards), sticky service showcase, RV 50/50 spotlight, "detail shop on wheels" van/branding section, process, Google reviews, service-area map and FAQ.
 - **Other pages**: the cinematic logo intro plays once per visit (skipped if the visitor already watched the film).
 - **11 service pages**: mobile car & truck, interior & odor removal, paint correction, ceramic coating, RV, boat, aircraft, commercial fleet & equipment washing, headlight restoration, engine bay, pressure washing.
 - **15 city pages**: Gainesville, Alachua, Newberry, Jonesville, High Springs, Archer, Micanopy, Hawthorne, Waldo, Melrose, Keystone Heights, Starke, Lake City, Ocala, Williston. Each one has its own local text.
