@@ -76,6 +76,7 @@ export const img = {
   gmcSide3q: { src: 'gmc-sierra-at4x-three-quarter', alt: "Black GMC Sierra AT4X three-quarter view after a full exterior detail", tags: ["trucks"] },
   engineBay1: { src: 'engine-bay-cleaning-slingshot', alt: "Polaris Slingshot engine bay cleaned and detailed \u2014 orange valve cover and purple accents", tags: ["engine"] },
   engineBay2: { src: 'engine-bay-detail-dressed', alt: "Detailed engine bay with dressed hoses and plastics after engine cleaning", tags: ["engine"] },
+  aircraftPolish: { src: 'aircraft-nose-machine-polish', alt: "Machine polishing the nose of a business jet in a hangar", tags: ["aircraft"] },
   boatSeafoam: { src: 'center-console-boat-seafoam-detail', alt: "Seafoam-green center console boat on its trailer after a wash and wax", tags: ["boats"] },
   boatShearwater: { src: 'shearwater-bay-boat-detail', alt: "Shearwater bay boat on its trailer after a full boat detail", tags: ["boats"] },
   boatTahoe: { src: 'tahoe-boat-hull-gloss', alt: "Red and white Tahoe boat hull polished to a gloss", tags: ["boats"] },
@@ -109,6 +110,7 @@ export const video = {
   cardCars: { src: 'card-cars.mp4', poster: 'card-cars-poster.webp', label: 'Black Corvette Z06 after a mobile detail' },
   cardRvs: { src: 'card-rvs.mp4', poster: 'card-rvs-poster.webp', label: 'Verona Super C motorhome after a wash and wax' },
   cardCommercial: { src: 'card-commercial.mp4', poster: 'card-commercial-poster.webp', label: 'Heavy equipment fleet on site' },
+  cardBoats: { src: 'card-boats.mp4', poster: 'card-boats-poster.webp', label: 'Sea-Doo personal watercraft on its trailer after a detail' },
   cardTrucks: { src: 'card-trucks.mp4', poster: 'card-trucks-poster.webp', label: 'Lifted classic Dodge pickup after a detail' },
 };
 
@@ -143,8 +145,8 @@ export const vehicles = [
   { key: 'car', label: 'Cars & SUVs', icon: 'car', image: 'g550Front', video: 'cardCars', service: 'mobile-car-detailing' },
   { key: 'truck', label: 'Trucks', icon: 'truck', image: 'tahoeVan', video: 'cardTrucks', service: 'mobile-car-detailing' },
   { key: 'rv', label: 'RVs & Campers', icon: 'rv', image: 'rvTiffin', video: 'cardRvs', service: 'rv-detailing' },
-  { key: 'boat', label: 'Boats', icon: 'boat', image: 'boatBass', service: 'boat-detailing' },
-  { key: 'aircraft', label: 'Aircraft', icon: 'plane', image: null, service: 'aircraft-detailing' },
+  { key: 'boat', label: 'Boats', icon: 'boat', image: 'boatBass', video: 'cardBoats', service: 'boat-detailing' },
+  { key: 'aircraft', label: 'Aircraft', icon: 'plane', image: 'aircraftPolish', service: 'aircraft-detailing' },
   { key: 'fleet', label: 'Commercial & Equipment', icon: 'fleet', image: null, video: 'cardCommercial', service: 'commercial-fleet-washing' },
 ];
 
