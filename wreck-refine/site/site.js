@@ -50,91 +50,118 @@ const PHONE_SMS = '+15857275050'
   }))
   $$('.drawer a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')))
 
-  // hero film: pick the cut for the screen shape, keep the caption in step with the seam
+  // hero film: one cut for portrait screens, one for everything else. Plays muted, pausable.
   const hero = $('.hero')
+  const film = hero && $('video', hero)
   if (hero) {
-    const v = $('video', hero)
     const tall = matchMedia('(max-aspect-ratio: 4/5)').matches
-    const cut = JSON.parse(hero.dataset[tall ? 'tall' : 'land'])
-    v.poster = hero.dataset[tall ? 'posterTall' : 'posterLand']
-    v.src = hero.dataset[tall ? 'srcTall' : 'srcLand']
-    const state = $('.state', hero), label = $('.state b', hero), title = $('.reel .t', hero)
-    const ticks = $('.ticks', hero)
-    ticks.innerHTML = cut.map(() => '<span><b></b></span>').join('')
-    const bars = $$('b', ticks)
-    const WIPE_MID = 1.9 // seconds into a scene when the seam is half way
-    let last = -1
-    const tick = () => {
-      const t = v.currentTime || 0
-      let i = cut.length - 1
-      for (let k = 0; k < cut.length; k++) if (t >= cut[k].t && t < cut[k].t + cut[k].dur) { i = k; break }
-      const s = cut[i], lt = t - s.t
-      const refined = !s.wipe || lt > WIPE_MID
-      if (i !== last) { title.textContent = s.title; last = i }
-      state.classList.toggle('on', refined)
-      label.textContent = refined ? 'Refined' : 'Wrecked'
-      bars.forEach((b, k) => { b.style.width = k < i ? '100%' : k > i ? '0' : Math.min(100, (lt / s.dur) * 100) + '%' })
-      if (!v.paused) requestAnimationFrame(tick)
-    }
-    v.addEventListener('play', () => requestAnimationFrame(tick))
-    v.addEventListener('seeked', tick)
+    film.poster = hero.dataset[tall ? 'posterTall' : 'posterLand']
+    film.src = hero.dataset[tall ? 'srcTall' : 'srcLand']
     const pp = $('.pp', hero)
-    const icon = () => { pp.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; pp.setAttribute('aria-label', v.paused ? 'Play film' : 'Pause film') }
-    pp.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); icon() })
-    v.addEventListener('pause', icon)
-    v.addEventListener('play', icon)
-    if (reduce) { v.removeAttribute('autoplay'); v.pause() } else v.play().catch(() => {})
-    icon(); tick()
+    const icon = () => { pp.innerHTML = film.paused ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; pp.setAttribute('aria-label', film.paused ? 'Play film' : 'Pause film') }
+    pp.addEventListener('click', () => { film.paused ? film.play().catch(() => {}) : film.pause(); icon() })
+    film.addEventListener('pause', icon)
+    film.addEventListener('play', icon)
+    if (reduce) { film.removeAttribute('autoplay'); film.pause() } else film.play().catch(() => {})
+    icon()
   }
 
-
-  // VSL: poster + play button; the vertical cut on phones, widescreen elsewhere
-  // VSL: full-screen, silent with burned-in captions, so it plays muted whenever it is on screen
-  // and pauses when it leaves. Portrait screens get the 9:16 cut.
-  const vs = $('.vsl')
-  if (vs) {
-    const vid = $('video', vs), tallQ = matchMedia('(max-aspect-ratio: 4/5)')
-    let userPaused = false
-    vid.muted = true; vid.playsInline = true
-    const pick = () => {
-      const t = tallQ.matches, src = vs.dataset[t ? 'tall' : 'land']
-      const poster = vs.dataset[t ? 'posterTall' : 'posterLand']
-      vid.poster = poster; vs.style.backgroundImage = `url(${poster})`
-      if (vid.dataset.src !== src) {
-        const at = vid.currentTime || 0, was = !vid.paused
-        vid.dataset.src = src; vid.src = src
-        if (at) vid.currentTime = at
-        if (was) vid.play().catch(() => {})
+  // short estimate forms (home hero card + popup): same CRM payload fields as the full form
+  const LEAD_KEY = 'wr-lead-sent'
+  const leadSent = () => { try { return !!localStorage.getItem(LEAD_KEY) } catch { return false } }
+  $$('form.qf').forEach((qf) => {
+    const done = qf.nextElementSibling
+    qf.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (!qf.reportValidity()) return
+      const f = qf.elements
+      const service = f.service.selectedOptions[0].textContent, sid = f.service.value
+      const data = { name: f.name.value.trim(), phone: f.phone.value.trim(), address: f.address.value.trim() }
+      const text = [`Estimate request: ${data.name}`, `Phone: ${data.phone}`, `Service: ${service}`, data.address && `Where: ${data.address}`].filter(Boolean).join('\n')
+      const btn = $('button[type=submit]', qf)
+      let sent = false
+      if (LEAD_ENDPOINT) {
+        btn.disabled = true; btn.firstChild.textContent = 'Sending… '
+        try {
+          const [first_name, ...rest] = data.name.split(/\s+/)
+          const body = new URLSearchParams({ ...data, first_name, last_name: rest.join(' '), email: '', property: '', timing: '', contact: '', details: '', services: service, source: qf.dataset.source || 'Website quick form', page: location.href })
+          const res = await fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body })
+          sent = res.type === 'opaque' || res.ok
+        } catch {}
+        btn.disabled = false; btn.firstChild.textContent = 'Get my estimate '
       }
-    }
-    pick(); tallQ.addEventListener?.('change', pick)
-    const play = () => vid.play().catch(() => {})
-    vid.addEventListener('play', () => vs.classList.add('playing'))
-    vid.addEventListener('pause', () => vs.classList.remove('playing'))
-    vid.addEventListener('timeupdate', () => vid.duration && vs.style.setProperty('--t', (vid.currentTime / vid.duration) * 100 + '%'))
-    const pp = $('.vpp', vs)
-    pp.addEventListener('click', () => {
-      if (vid.paused) { userPaused = false; play() } else { userPaused = true; vid.pause() }
+      $('.qf-done-t', done).textContent = sent ? 'Request sent.' : 'One tap to send it.'
+      $('.qf-done-m', done).textContent = sent
+        ? `Thanks, ${data.name.split(/\s+/)[0]}. The owner has it and will call you at ${data.phone}.`
+        : 'Text it straight to the owner at (585) 727-5050. Your request is already written for you.'
+      const sms = $('.qf-sms', done)
+      sms.href = `sms:${PHONE_SMS}?&body=${encodeURIComponent(text)}`
+      sms.hidden = sent
+      $('.qf-more', done).href = (location.pathname.endsWith('.html') ? 'estimate.html' : '/estimate') + (sid && sid !== 'other' ? `?s=${sid}` : '')
+      qf.hidden = true; done.hidden = false
+      try { localStorage.setItem(LEAD_KEY, '1') } catch {}
     })
-    vid.addEventListener('play', () => pp.setAttribute('aria-label', 'Pause video'))
-    vid.addEventListener('pause', () => pp.setAttribute('aria-label', 'Play video'))
-    vid.addEventListener('click', () => pp.click())
-    $('.vre', vs).addEventListener('click', () => { userPaused = false; vid.currentTime = 0; play() })
-    $('.vfs', vs).addEventListener('click', () => {
-      userPaused = false; play()
-      const el = vs.requestFullscreen ? vs : vs.webkitRequestFullscreen ? vs : null
-      try {
-        if (document.fullscreenElement) document.exitFullscreen()
-        else if (el) (el.requestFullscreen || el.webkitRequestFullscreen).call(el)
-        else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen()
-      } catch {}
-    })
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !userPaused && !reduce) play()
-        else if (!e.isIntersecting) vid.pause()
-      }, { threshold: 0.4 }).observe(vs)
+  })
+
+  // popup: once the visitor has watched ~12s of the film (or after 25s on the page if it cannot play),
+  // offer an estimate. Once per visit, never after a request is sent, never while the hero form is in use.
+  const pop = $('.qpop')
+  if (pop && typeof pop.showModal === 'function') {
+    const SEEN = 'wr-qpop-seen'
+    const seen = () => { try { return !!sessionStorage.getItem(SEEN) } catch { return false } }
+    const heroForm = $('.hero form.qf')
+    const busy = () => (heroForm && (heroForm.contains(document.activeElement) || [...heroForm.elements].some((el) => el.value && el.tagName !== 'BUTTON'))) || document.body.classList.contains('menu-open') || !!$('.lbx.on')
+    let watched = 0, lastT = null, timer = null
+    const open = () => {
+      if (pop.open || seen() || leadSent() || document.hidden) return
+      if (busy()) { clearTimeout(timer); timer = setTimeout(open, 8000); return }
+      try { sessionStorage.setItem(SEEN, '1') } catch {}
+      pop.showModal(); pop.classList.add('in'); pop.focus()
     }
+    const close = () => { pop.classList.remove('in'); pop.close() }
+    $('.qpop-x', pop).addEventListener('click', close)
+    pop.addEventListener('click', (e) => { if (e.target === pop) close() })
+    if (!seen() && !leadSent()) {
+      if (film) film.addEventListener('timeupdate', () => {
+        const t = film.currentTime
+        if (lastT !== null && t > lastT && t - lastT < 1.5) watched += t - lastT
+        lastT = t
+        if (watched >= 12) open()
+      })
+      timer = setTimeout(() => { if (!film || film.paused) open() }, 25000)
+    }
+  }
+
+  // "What we do" slide rail: stays on screen while the panels do, follows the panel in view,
+  // and jumps to a panel on click. Panels stack (sticky), so their scroll positions are measured from the flow.
+  const rail = $('.rail')
+  if (rail) {
+    const panels = $$('.panel'), head = $('.panels-head'), btns = $$('button', rail)
+    const hdr = () => (top ? top.offsetHeight : 72)
+    let tops = [], end = 0, cur = -1
+    const measure = () => {
+      let y = head.getBoundingClientRect().bottom + scrollY
+      tops = panels.map((p) => { const t = y; y += p.offsetHeight; return t })
+      end = y
+    }
+    const update = () => {
+      const probe = scrollY + hdr() + innerHeight * 0.4
+      rail.classList.toggle('show', probe >= tops[0] && scrollY + hdr() < end - innerHeight * 0.35)
+      let i = 0
+      tops.forEach((t, k) => { if (probe >= t) i = k })
+      if (i === cur) return
+      cur = i
+      btns.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')))
+      if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: btns[i].offsetLeft - (rail.clientWidth - btns[i].offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+    }
+    btns.forEach((b, k) => b.addEventListener('click', () => {
+      measure()
+      scrollTo({ top: tops[k] - hdr() + 2, behavior: reduce ? 'auto' : 'smooth' })
+    }))
+    measure(); update()
+    addEventListener('scroll', update, { passive: true })
+    addEventListener('resize', () => { measure(); cur = -1; update() })
+    addEventListener('load', () => { measure(); update() })
   }
 
   // before / after: the range input drives the seam (keyboard and touch included)

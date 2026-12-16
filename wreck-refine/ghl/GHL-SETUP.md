@@ -87,6 +87,7 @@ GHL makes each key from the name you type. If yours comes out different, use the
 3. Open `estimate.html`. Near the top, paste the URL between the quotes:
    `window.WR_CONFIG = { LEAD_ENDPOINT: 'https://services.leadconnectorhq.com/hooks/…' };`
    Then paste the file into the `/estimate` page and publish it.
+   Do the same in `home.html`: the home page's estimate card and its pop-up send to the same webhook. Their requests arrive with `source` set to *Home page form* or *Home video popup*, and with only name, phone, service and address filled in.
 4. Fill in the form on the live `/estimate` page once (use your own details).
 5. Back in the trigger, click **Fetch Sample Requests** and pick the request you just sent. Save the trigger.
 6. **Add action → Create/Update Contact** and map the fields:

@@ -29,9 +29,9 @@ for (const file of readdirSync(SITE).filter((f) => f.endsWith('.html')).sort()) 
     .replace(/href="([a-z0-9-]+)\.html([?#][^"]*)?"/g, (_, p, rest = '') => `href="/${p}${rest}"`)
     .replace(/(["\s,])media\/([\w.-]+)/g, (_, pre, f) => pre + url('media/' + f))
     .trim()
-  const config = file === 'estimate.html'
+  const config = file === 'estimate.html' || file === 'index.html'
     ? `<script>
-  /* Paste the GHL Inbound Webhook URL from the "Website estimate request" workflow between the quotes. */
+  /* Paste the GHL Inbound Webhook URL from the "Website estimate request" workflow between the quotes (the same URL on the home page and the estimate page). */
   window.WR_CONFIG = { LEAD_ENDPOINT: '' };
 </script>
 `

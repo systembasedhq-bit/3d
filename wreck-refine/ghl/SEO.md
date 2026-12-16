@@ -33,7 +33,7 @@ landscaping Rochester NY, landscaper Rochester NY, landscaping company Monroe Co
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-index.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-index.jpg
 ```
 Image alt text: `Wreck & Refine Landscape logo, slogan and phone number (585) 727-5050 over a finished front bed in Rochester, NY`
 
@@ -59,7 +59,7 @@ https://wreckandrefinelandscaping.com/
       "name": "Wreck & Refine Landscape LLC",
       "url": "https://wreckandrefinelandscaping.com/",
       "telephone": "+1-585-727-5050",
-      "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+      "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -86,7 +86,7 @@ https://wreckandrefinelandscaping.com/
       ],
       "slogan": "Wreck the mess. Refine the rest.",
       "description": "Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver patios, retaining walls, driveways, power washing and snow plowing.",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-index.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-index.jpg",
       "knowsAbout": [
         "Spring and fall cleanups",
         "Mulch",
@@ -476,7 +476,7 @@ landscaping services Rochester NY, hardscaping Rochester NY, lawn and landscape 
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-services.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-services.jpg
 ```
 Image alt text: `Front bed rebuilt in black mulch with boulders`
 
@@ -500,7 +500,7 @@ https://wreckandrefinelandscaping.com/services
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -562,7 +562,7 @@ yard cleanup Rochester NY, spring cleanup Rochester NY, fall cleanup Rochester N
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-landscaping-cleanups.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-landscaping-cleanups.jpg
 ```
 Image alt text: `Front bed rebuilt in black mulch with boulders, clean curve along the walk`
 
@@ -589,14 +589,14 @@ https://wreckandrefinelandscaping.com/landscaping-cleanups
       ],
       "description": "The yard you keep putting off. We clear it out, cut clean edges, lay fresh mulch and leave the beds looking finished, with every bag of debris hauled away.",
       "url": "https://wreckandrefinelandscaping.com/landscaping-cleanups",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-landscaping-cleanups.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-landscaping-cleanups.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -740,7 +740,7 @@ tree removal Rochester NY, tree trimming Rochester NY, tree service Rochester NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-tree-work.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-tree-work.jpg
 ```
 Image alt text: `Bucket truck working on a tree removal at sundown`
 
@@ -765,14 +765,14 @@ https://wreckandrefinelandscaping.com/tree-work
       ],
       "description": "Limbs over the roof, trees that need to come down, a yard full of storm debris. We cut it back, take it down and haul every piece of it away.",
       "url": "https://wreckandrefinelandscaping.com/tree-work",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-tree-work.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-tree-work.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -900,7 +900,7 @@ sod installation Rochester NY, hydroseeding Rochester NY, lawn installation Roch
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-lawns-grading-drainage.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-lawns-grading-drainage.jpg
 ```
 Image alt text: `Renovated front lawn, thick and striped, in front of a split-level house`
 
@@ -927,14 +927,14 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
       ],
       "description": "Bare patches, soggy corners and water heading for the foundation. We fix the ground first, then put a lawn on it that lasts.",
       "url": "https://wreckandrefinelandscaping.com/lawns-grading-drainage",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-lawns-grading-drainage.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-lawns-grading-drainage.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1078,7 +1078,7 @@ paver patio Rochester NY, retaining wall contractor Rochester NY, paver walkway 
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-patios-pavers-retaining-walls.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-patios-pavers-retaining-walls.jpg
 ```
 Image alt text: `Finished front walkway curving between a lawn and planted beds`
 
@@ -1102,14 +1102,14 @@ https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls
       ],
       "description": "Hardscape done in the right order: dig out, build and compact the base, then lay it straight. A patio or wall is only as good as what is under it.",
       "url": "https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-patios-pavers-retaining-walls.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-patios-pavers-retaining-walls.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1229,7 +1229,7 @@ concrete driveway Rochester NY, concrete contractor Rochester NY, gravel drivewa
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-concrete-stone-driveways.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-concrete-stone-driveways.jpg
 ```
 Image alt text: `New concrete driveway with a decorative border at a new-build house`
 
@@ -1253,14 +1253,14 @@ https://wreckandrefinelandscaping.com/concrete-stone-driveways
       ],
       "description": "Driveways, walks and pads built on a base that is compacted properly, so they stay flat and drain the way they should.",
       "url": "https://wreckandrefinelandscaping.com/concrete-stone-driveways",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-concrete-stone-driveways.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-concrete-stone-driveways.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1380,7 +1380,7 @@ power washing Rochester NY, pressure washing Rochester NY, gutter cleaning Roche
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-property-maintenance.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-property-maintenance.jpg
 ```
 Image alt text: `Power washer writing I am dirty into a grimy concrete walk`
 
@@ -1403,14 +1403,14 @@ https://wreckandrefinelandscaping.com/property-maintenance
       ],
       "description": "The jobs that keep a property looking cared for between the big projects, handled by the same crew that does the landscaping.",
       "url": "https://wreckandrefinelandscaping.com/property-maintenance",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-property-maintenance.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-property-maintenance.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1522,7 +1522,7 @@ snow plowing Rochester NY, snow removal Rochester NY, commercial snow plowing Ro
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/og-snow-plowing.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/og-snow-plowing.jpg
 ```
 Image alt text: `Black pickup with a red Western plow pushing fresh snow off a driveway`
 
@@ -1545,14 +1545,14 @@ https://wreckandrefinelandscaping.com/snow-plowing
       ],
       "description": "Rochester winters, handled. Get on the route for the season or call us per storm, for homes and commercial lots.",
       "url": "https://wreckandrefinelandscaping.com/snow-plowing",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/og-snow-plowing.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/og-snow-plowing.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1664,7 +1664,7 @@ landscaping before and after Rochester NY, landscaping projects Rochester NY, pa
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-projects.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-projects.jpg
 ```
 Image alt text: `Finished paver walkway at a Rochester, NY home`
 
@@ -1688,7 +1688,7 @@ https://wreckandrefinelandscaping.com/projects
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1750,7 +1750,7 @@ landscaping estimate Rochester NY, landscaping quote Rochester NY, hardscape est
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-estimate.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-estimate.jpg
 ```
 Image alt text: `New concrete driveway poured by Wreck & Refine`
 
@@ -1774,7 +1774,7 @@ https://wreckandrefinelandscaping.com/estimate
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1836,7 +1836,7 @@ Wreck & Refine Landscape, Wreck and Refine Landscaping, landscaper near me Roche
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-contact.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@8bc136055031c99cb00c64097572926d01dea3e8/media/og-contact.jpg
 ```
 Image alt text: `Wreck & Refine bucket truck at sundown`
 
@@ -1860,7 +1860,7 @@ https://wreckandrefinelandscaping.com/contact
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@735c0b36c763fb996bd13466cf1b2d92389a64c6/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",

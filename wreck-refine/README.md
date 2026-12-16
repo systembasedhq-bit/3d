@@ -6,7 +6,7 @@ Static, multi-page site for Wreck & Refine Landscape LLC (Rochester, NY). No fra
 
 | Page | File |
 | --- | --- |
-| Home (hero film, VSL, full-screen service panels, before/after, winter band, answers) | `site/index.html` |
+| Home (hero film with estimate card, estimate pop-up, full-screen service panels, before/after, winter band, answers) | `site/index.html` |
 | All Services (the **Services** nav link) | `site/services.html` |
 | Landscaping & Cleanups | `site/landscaping-cleanups.html` |
 | Tree Work | `site/tree-work.html` |
@@ -29,19 +29,16 @@ All copy, services and projects live in `data.mjs`. After you change it, rebuild
 node wreck-refine/build.mjs
 ```
 
-## The VSL
+## The home film
 
-`site/media/vsl.mp4` (16:9) and `vsl-tall.mp4` (9:16, for portrait screens) are a one-minute captioned video, "Wreck the mess. Refine the rest.", cut from the job photos. It has no sound: the captions carry the message. On the home page it fills the screen and plays muted as soon as it scrolls into view, then pauses when it scrolls away. Visitors can pause it, replay it or go full screen. Re-render with:
+`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, for portrait screens) are the one video on the site: real jobs, before and after wipes with *Wrecked* and *Refined* tags riding the green seam, then finished work, power washing, the rig and winter plowing. The Wreck & Refine logo sits in the top right corner. It plays muted behind the home headline, next to a short estimate form. After about 12 seconds of watching, a pop-up offers an estimate for any service (once per visit, and never after a request has been sent). Re-render with:
 
 ```bash
-node wreck-refine/tools/captions.cjs /tmp/cap
-WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/vsl.py land /tmp/cap
-WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/vsl.py tall /tmp/cap
+WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/film.py land
+WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/film.py tall
 ```
 
-`WR_FULL` and `WR_ALIGNED` are the photo folders described under Photos, so the video is cut from full-resolution originals.
-
-The script and captions are in `tools/vsl.json`. To use a recorded VSL of the owner, save it as `vsl.mp4` and `vsl-tall.mp4`.
+`WR_FULL` and `WR_ALIGNED` are the photo folders described under Photos, so the film is cut from full-resolution originals. The tags use `tools/fonts/Archivo.ttf` (SIL Open Font License), the site's display font.
 
 ## GoHighLevel
 
@@ -76,11 +73,9 @@ Then paste the changed blocks into GHL again. Page SEO (titles, descriptions, ke
 
 Set `LEAD_ENDPOINT` in `site/site.js`, or `window.WR_CONFIG` before it loads. The form sends one form-encoded POST: no CORS preflight, and it works with GHL inbound webhooks. With no endpoint set, the form builds the request and gives the visitor a one-tap button to text it to (585) 727-5050.
 
-## Hero film
+## Using real footage
 
-`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, used on phones) are cut from the client's real before/after photos. A green seam sweeps each wrecked yard into the finished one, and the caption card on the page flips from Wrecked to Refined in sync with it. To re-render it, run `python3 wreck-refine/tools/film.py land` and `… tall` with `WR_FULL` and `WR_ALIGNED` set as for the VSL (needs Pillow and ffmpeg).
-
-To use real drone or phone footage instead, drop it in under the same file names. If the timing changes, update the `FILM` cut list in `build.mjs` so the caption card matches the footage.
+To use real drone or phone footage instead of the photo film (for example the owner on camera), save it as `site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16). Nothing on the page depends on the film's timing.
 
 ## Photos
 

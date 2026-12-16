@@ -22,17 +22,26 @@ const photosIn = (slug) => Object.entries(photos).filter(([, p]) => p[2] === slu
 const projectsIn = (slug) => Object.entries(projects).filter(([, p]) => p.cat === slug)
 const page = (c) => `${c.slug}.html`
 
-// Hero film cuts (from the film renderer). t/dur in seconds; wipe = seam sweeps wrecked -> refined.
-const FILM_SCENES = [
-    { t: 0, dur: 4.4, title: 'Dead lawn → striped turf', wipe: true },
-    { t: 4.4, dur: 4.4, title: 'Overgrown bed → clean curve', wipe: true },
-    { t: 8.8, dur: 4.4, title: 'Buried driveway → cleared', wipe: true },
-    { t: 13.2, dur: 4.4, title: 'Weedy strip → mulch and boulders', wipe: true },
-    { t: 17.6, dur: 3.2, title: 'Tree work at sundown', wipe: false },
-    { t: 20.8, dur: 3.2, title: 'New front walkway', wipe: false },
-    { t: 24, dur: 3.6, title: 'Winter: plowing after the storm', wipe: false },
-  ]
-const FILM = { land: FILM_SCENES, tall: FILM_SCENES }
+// Short names for the "What we do" slide rail
+const RAIL = { 'landscaping-cleanups': 'Cleanups & mulch', 'tree-work': 'Tree work', 'lawns-grading-drainage': 'Lawns & drainage', 'patios-pavers-retaining-walls': 'Patios & walls', 'concrete-stone-driveways': 'Driveways', 'property-maintenance': 'Power washing', 'snow-plowing': 'Snow plowing' }
+
+// Short estimate form: the home hero card and the "watching" popup. Sends the same fields as the full form.
+const quickForm = (source) => `
+<form class="qf" data-source="${source}" novalidate>
+  <div class="qf-row">
+    <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+    <label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+  </div>
+  <label><span>What do you need?</span><select name="service" required><option value="">Pick a service</option>${categories.map((c) => `<optgroup label="${esc(c.name)}">${c.services.map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Other"><option value="other">Something else, or a few things</option></optgroup></select></label>
+  <label><span>Address or town</span><input type="text" name="address" autocomplete="street-address" placeholder="Where is the job?"></label>
+  <button class="btn go" type="submit">Get my estimate <span class="arrow">→</span></button>
+  <p class="qf-note">The owner gets back to you. Rather talk? <a href="tel:${biz.tel}">${biz.phone}</a></p>
+</form>
+<div class="qf-done" hidden>
+  <b class="qf-done-t">Request sent.</b>
+  <p class="qf-done-m"></p>
+  <div class="qf-done-acts"><a class="btn go qf-sms" href="#">${I.sms}Text it to the owner</a><a class="btn ghost qf-more" href="estimate.html">Add details <span class="arrow">→</span></a></div>
+</div>`
 
 const I = {
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -201,42 +210,28 @@ doc({
   active: 'home',
   title: 'Wreck & Refine Landscape | Wreck the mess. Refine the rest. | Rochester, NY',
   desc: 'Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, lawns, drainage, paver patios, retaining walls, driveways, property maintenance and snow plowing across Monroe County.',
-  search: 'Home page of a Rochester landscaping company. A full-screen film shows real yards being transformed as a green seam sweeps across them, followed by a services index, drag-to-compare before and after photos, a winter plowing band, answers and an estimate call to action.',
+  search: 'Home page of a Rochester landscaping company. A full-screen film of real jobs, a green seam sweeping wrecked yards into refined ones, with a short estimate form beside the headline, a pop-up estimate offer while the film plays, full-screen service panels, drag-to-compare before and after photos, a winter plowing band, answers and a call to action.',
   body: `
-<section class="hero" data-land='${JSON.stringify(FILM.land)}' data-tall='${JSON.stringify(FILM.tall)}' data-src-land="media/hero-film.mp4" data-src-tall="media/hero-film-tall.mp4" data-poster-land="media/hero-poster.webp" data-poster-tall="media/hero-poster-tall.webp">
-  <video muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+<section class="hero" data-src-land="media/hero-film.mp4" data-src-tall="media/hero-film-tall.mp4" data-poster-land="media/hero-poster.webp" data-poster-tall="media/hero-poster-tall.webp">
+  <video muted loop playsinline autoplay preload="auto" aria-label="Real Wreck & Refine jobs: before and after"></video>
   <div class="grain"></div>
   <div class="in">
-    <div>
+    <div class="copy">
       <h1><small class="loc">${esc(seo['index.html'].loc)}</small><span>Wreck the mess.</span><span class="g">Refine the rest.</span></h1>
-      <p class="sub">Cleanups, mulch, stone, patios, lawns, drainage, driveways and winter plowing for homes and businesses across ${biz.area}.</p>
-      <div class="ctas"><a class="btn go" href="estimate.html">Request an estimate <span class="arrow">→</span></a><a class="btn ghost" href="projects.html">See the work</a></div>
+      <p class="sub">Cleanups, mulch, tree work, patios, lawns, drainage, driveways, power washing and winter plowing for homes and businesses across ${biz.area}.</p>
+      <div class="ctas"><a class="btn ghost" href="tel:${biz.tel}">${I.phone}${biz.phone}</a><a class="btn ghost" href="projects.html">See the work</a></div>
+      <p class="real"><button class="pp" type="button" aria-label="Pause film"></button><span>Every clip is a real Wreck &amp; Refine job.</span></p>
     </div>
-    <div class="reel" aria-live="off">
-      <div class="row"><span class="state"><i></i><b>Wrecked</b></span><button class="pp" type="button" aria-label="Pause film"></button></div>
-      <div class="t">Dead lawn → striped turf</div>
-      <div class="ticks"></div>
+    <div class="qcard" id="quote">
+      <div class="qhead"><img src="media/emblem.webp" alt="" width="52" height="52"><div><b>Get an estimate</b><span>Any service. The owner walks every job.</span></div></div>
+      ${quickForm('Home page form')}
     </div>
   </div>
 </section>
-
-<section class="vsl" id="watch" aria-label="The one-minute video" data-land="media/vsl.mp4" data-tall="media/vsl-tall.mp4" data-poster-land="media/vsl-poster.webp" data-poster-tall="media/vsl-poster-tall.webp">
-  <video muted playsinline loop preload="none" aria-label="Wreck & Refine: Wreck the mess. Refine the rest. One-minute captioned video"></video>
-  <div class="vtop"><span class="tag"><i></i>The 1-minute video</span><span class="hint">Captioned · plays as you scroll</span></div>
-  <div class="vbar">
-    <button class="vpp" type="button" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button>
-    <div class="vprog" aria-hidden="true"><b></b></div>
-    <button class="vre" type="button" aria-label="Watch from the start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-    <button class="vfs" type="button" aria-label="Watch full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-  </div>
-</section>
-<section class="band vsl-cta"><div class="wrap in">
-  <div><h2>Wreck the mess. <span class="g">Refine the rest.</span></h2><p class="lede">Real yards from real jobs. Tell us about yours and the owner will walk it with you.</p></div>
-  <div class="ctas"><a class="btn go" href="estimate.html">Request an estimate <span class="arrow">→</span></a><a class="btn ghost" href="tel:${biz.tel}">${I.phone}${biz.phone}</a></div>
-</div></section>
 
 <section class="panels" aria-label="Services">
   <div class="panels-head band"><div class="wrap head2"><div><h2>What we do.</h2><p class="lede">${categories.length} kinds of work, one crew, the owner on every job.</p></div><a class="lnk" href="services.html">All services <span class="arrow">→</span></a></div></div>
+  <nav class="rail" aria-label="Jump to a service">${categories.map((c, k) => `<button type="button" aria-label="Show ${esc(c.name)}"><span class="th"><img src="media/${c.photo}-m.webp" alt="" width="60" height="60" loading="lazy" decoding="async" style="object-position:${c.posM || c.pos || '50% 50%'}"></span><b><i>${String(k + 1).padStart(2, '0')}</i>${esc(RAIL[c.slug] || c.name)}</b></button>`).join('')}</nav>
   ${categories.map((c) => `
   <article class="panel${c.winter ? ' cold' : ''}">
     <div class="bg">${catPic(c)}</div>
@@ -269,7 +264,17 @@ doc({
 </div></section>
 ${winterBand()}
 ${faqBlock()}
-${closer()}`,
+${closer()}
+<dialog class="qpop" aria-labelledby="qpop-t" tabindex="-1">
+  <div class="qpop-pic">${img('bed-after', 'Front bed rebuilt in black mulch with boulders by Wreck & Refine', { sizes: '(max-width: 760px) 100vw, 420px', pos: '55% 60%' })}<div class="qpop-brand"><img src="media/emblem.webp" alt="" width="64" height="64"><p>Wreck the mess.<br><span>Refine the rest.</span></p></div></div>
+  <div class="qpop-body">
+    <button class="qpop-x" type="button" aria-label="Close">${I.x}</button>
+    <p class="kick">Wreck &amp; Refine · ${biz.city}</p>
+    <h2 id="qpop-t">Want this at your place?</h2>
+    <p class="qpop-sub">Tell us what needs doing. Cleanups, trees, lawns, patios, driveways, power washing or plowing: the owner comes out and gives you a straight price.</p>
+    ${quickForm('Home video popup')}
+  </div>
+</dialog>`,
 })
 
 /* ---------- All services ---------- */
