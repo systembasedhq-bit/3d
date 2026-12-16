@@ -31,14 +31,14 @@ node wreck-refine/build.mjs
 
 ## The home film
 
-`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, for portrait screens) are the one video on the site: real jobs, before and after wipes with *Wrecked* and *Refined* tags riding the green seam, then finished work, power washing, the rig and winter plowing. The Wreck & Refine logo sits in the top right corner. It plays muted behind the home headline, next to a short estimate form. After about 12 seconds of watching, a pop-up offers an estimate for any service (once per visit, and never after a request has been sent). Re-render with:
+`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, for portrait screens) are the one video on the site. It opens on the lawn before and after wipe (*Wrecked* and *Refined* tags ride the green seam), then runs the owner's own job clips: grading for a new lawn, tree work from the bucket truck, a stump pull, power washing, paver base prep, a concrete driveway pour, a stamped concrete walk, and winter plowing. Each shot carries a green service tag. Portrait phone clips sit side by side in the wide cut and landscape clips stack in the tall cut, so no clip is enlarged past its source. iPhone HDR footage is converted to normal color on the way in. The Wreck & Refine logo is a badge on the page in the top right corner, not part of the video. The film plays muted behind the home headline, next to a short estimate form. After about 12 seconds of watching, a pop-up offers an estimate for any service (once per visit, and never after a request has been sent). Re-render with:
 
 ```bash
-WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/film.py land
-WR_FULL=/path/full WR_ALIGNED=/path/aligned python3 wreck-refine/tools/film.py tall
+WR_FULL=/path/full WR_ALIGNED=/path/aligned WR_CLIPS=/path/clips python3 wreck-refine/tools/film.py land
+WR_FULL=/path/full WR_ALIGNED=/path/aligned WR_CLIPS=/path/clips python3 wreck-refine/tools/film.py tall
 ```
 
-`WR_FULL` and `WR_ALIGNED` are the photo folders described under Photos, so the film is cut from full-resolution originals. The tags use `tools/fonts/Archivo.ttf` (SIL Open Font License), the site's display font.
+`WR_FULL` and `WR_ALIGNED` are the photo folders described under Photos, so the stills are cut from full-resolution originals. `WR_CLIPS` is the folder holding the original job videos; the file names, the part of each clip used and its speed are in the `SRC` table at the top of `tools/film.py`. The tags use `tools/fonts/Archivo.ttf` (SIL Open Font License), the site's display font.
 
 ## GoHighLevel
 

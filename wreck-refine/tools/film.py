@@ -1,7 +1,9 @@
-# Renders the home hero film: real jobs, before -> after wipes with Wrecked/Refined tags riding the seam,
-# then finished work, crew and winter. The logo is on the page (a badge over the film), not in the video,
+# Renders the home hero film: the lawn before -> after wipe, then the owner's own job clips (tree work,
+# stump pull, power washing, base prep, concrete pour, stamped walk) and a winter plow shot.
+# Landscape (land) and portrait (tall) cuts are laid out separately so no clip is blown up past its source:
+# phone-shot portrait clips sit side by side in the land cut, landscape clips stack in the tall cut. The logo is on the page (a badge over the film), not in the video,
 # so no screen shape can crop it.
-# Usage: WR_FULL=.. WR_ALIGNED=.. python3 film.py land|tall
+# Usage: WR_FULL=.. WR_ALIGNED=.. WR_CLIPS=<folder of source clips> python3 film.py land|tall
 import sys, os, math, json, subprocess, shutil
 from PIL import Image, ImageFilter, ImageDraw, ImageChops, ImageFont
 from src import load, M
@@ -22,19 +24,60 @@ L=orient=='land'
 def P(key,title,fl=(.5,.5),ft=(.5,.5),dur=4.4):
     f=fl if L else ft
     return dict(title=title,before=fit(load(f'ba-{key}-b'),f),after=fit(load(f'ba-{key}-a'),f),dur=dur)
-def S(slug,title,fl=(.5,.5),ft=(.5,.5),dur=3.2):
-    return dict(title=title,after=fit(load(slug),fl if L else ft),dur=dur)
-scenes=[
- P('lawn','Dead lawn → striped turf',(.5,.55),(.66,.5)),
- P('bed','Overgrown bed → clean curve',(.5,.6),(.42,.5)),
- P('leaves','Buried driveway → cleared',(.5,.55),(.47,.5)),
- P('commercial','Weedy strip → mulch and boulders',(.5,.6),(.5,.5)),
- S('bucket-sunset','Tree work at sundown',(.5,.42),(.5,.5)),
- S('walk-finished','New front walkway',(.5,.62),(.6,.5)),
- S('drive-half-washed','Power washing, halfway there',(.5,.62),(.45,.5)),
- S('rig','The rig, on site',(.5,.5),(.56,.5),dur=3.0),
- S('plow-truck','Winter: plowing after the storm',(.5,.5),(.57,.5),dur=3.6),
-]
+def S(slug,title,fl=(.5,.5),ft=(.5,.5),dur=3.2,label=None):
+    return dict(title=title,after=fit(load(slug),fl if L else ft),dur=dur,label=label)
+CLIPS=os.environ.get('WR_CLIPS','')
+SCR='/tmp/claude-0/s/920435110110/scratchpad/clips_'+orient
+# HLG (iPhone HDR) -> SDR, so the footage isn't washed out
+HDR='zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=saturation=1.12:contrast=1.04,'
+SRC={ # name: (file, start s, length s, speed, extra filter, hdr)
+ 'bucket':('54e37c25-IMG_2455.MOV',0.2,8.0,1.6,'',True),
+ 'stump':('7cff854a-89342080-B555-4AA6-873E-C6AF8BE6C583.mov',0.8,6.2,1.45,'',False),
+ 'wash':('c1489f6b-IMG_0546.MOV',4.0,6.0,1.25,'',True),
+ 'pour':('b2ccb856-IMG_1615.MOV',0.4,5.6,1.25,'transpose=2,',True),
+ 'walk':('a14be4f6-IMG_0065.MOV',0.3,4.6,1.0,'',True),
+}
+_cache={}
+def clip(name,w,h,fx=.5,fy=.5):
+    key=(name,w,h,fx,fy)
+    if key in _cache: return _cache[key]
+    f,ss,ln,sp,xtra,hdr=SRC[name]
+    d=f'{SCR}/{name}-{w}x{h}-{fx}-{fy}'
+    if not os.path.isdir(d):
+        os.makedirs(d)
+        vf=(HDR if hdr else '')+xtra+f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},crop=w='min(iw,ih*{w}/{h})':h='min(ih,iw*{h}/{w})':x='(iw-ow)*{fx}':y='(ih-oh)*{fy}',scale={w}:{h}:flags=lanczos"
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(ss),'-t',str(ln),'-i',os.path.join(CLIPS,f),'-vf',vf,'-q:v','2',f'{d}/%04d.jpg'],check=True)
+    fr=sorted(os.listdir(d)); _cache[key]=(d,fr); return d,fr
+def clip_frame(name,w,h,t,fx=.5,fy=.5):
+    d,fr=clip(name,w,h,fx,fy); i=max(0,min(len(fr)-1,int(t*FPS)))
+    return Image.open(f'{d}/{fr[i]}').convert('RGB')
+def V(panels,label,dur):
+    # panels: [(clip name, (x,y,w,h) box, focus x, focus y, label)]  label: caption tag for a full-frame clip
+    return dict(panels=panels,label=label,dur=dur)
+G=6  # gap between panels
+if L:
+    pw=(W-2*G)//3
+    scenes=[
+     P('lawn','Dead lawn → striped turf',(.5,.55),(.66,.5)),
+     S('grading-tractor','Graded for new lawn',(.5,.6),(.62,.5),dur=2.6,label='GRADING & NEW LAWN'),
+     V([('bucket',(0,0,W,H),.5,.5,None)],'TREE WORK',5.0),
+     V([('stump',(0,0,pw,H),.5,.5,'STUMP REMOVAL'),('wash',(pw+G,0,pw,H),.5,.4,'POWER WASHING'),('walk',(2*(pw+G),0,W-2*(pw+G),H),.5,.5,'STAMPED CONCRETE')],None,4.3),
+     S('screeding','Base prep',(.5,.5),(.5,.5),dur=2.8,label='PAVER BASE PREP'),
+     V([('pour',(0,0,W,H),.5,.5,None)],'CONCRETE DRIVEWAY',4.4),
+     S('plow-truck','Winter: plowing after the storm',(.5,.5),(.57,.5),dur=3.0,label='SNOW PLOWING'),
+    ]
+else:
+    ph=(H-G)//2
+    scenes=[
+     P('lawn','Dead lawn → striped turf',(.5,.55),(.66,.5)),
+     S('grading-tractor','Graded for new lawn',(.5,.6),(.62,.5),dur=2.6,label='GRADING & NEW LAWN'),
+     V([('stump',(0,0,W,H),.5,.5,None)],'STUMP REMOVAL',4.2),
+     V([('bucket',(0,0,W,ph),.42,.5,'TREE WORK'),('pour',(0,ph+G,W,H-ph-G),.5,.5,'CONCRETE DRIVEWAY')],None,4.4),
+     V([('wash',(0,0,W,H),.5,.5,None)],'POWER WASHING',4.6),
+     S('screeding','Base prep',(.5,.5),(.5,.5),dur=2.8,label='PAVER BASE PREP'),
+     V([('walk',(0,0,W,H),.5,.5,None)],'STAMPED CONCRETE',4.6),
+     S('plow-truck','Winter: plowing after the storm',(.5,.5),(.57,.5),dur=3.0,label='SNOW PLOWING'),
+    ]
 XF=.6
 HERE=os.path.dirname(os.path.abspath(__file__))
 def font(size,wght=800,wdth=88):
@@ -50,6 +93,10 @@ def tag(text,fg,bg):
     d.text((px,py-int(2*U)),text,font=TAGF,fill=fg); return im
 TAG_R=tag('REFINED',(12,13,11,255),(95,208,63,255))
 TAG_W=tag('WRECKED',(242,242,238,255),(12,13,11,200))
+_tags={}
+def label_tag(text):
+    if text not in _tags: _tags[text]=tag(text,(12,13,11,255),(95,208,63,255))
+    return _tags[text]
 def brand(img,x):
     img=img.convert('RGBA')
     if x is not None:  # tags ride the seam: refined (left, revealed) / wrecked (right)
@@ -57,6 +104,8 @@ def brand(img,x):
         if x-g-TAG_R.width>0: img.alpha_composite(TAG_R,(x-g-TAG_R.width,y))
         if x+g+TAG_W.width<W: img.alpha_composite(TAG_W,(x+g,y))
     return img.convert('RGB')
+def place_label(img,text):
+    tg=label_tag(text); img.alpha_composite(tg,(int(36*U) if L else int(28*U),int(H*(.1 if L else .095))))
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
 def frame_of(img,t,dur,zoom=(1.0,1.07)):
     z=zoom[0]+(zoom[1]-zoom[0])*(t/dur)
@@ -64,6 +113,20 @@ def frame_of(img,t,dur,zoom=(1.0,1.07)):
     return img.crop((x,y,x+cw,y+ch)).resize((W,H),Image.BICUBIC)
 def scene_frame(s,t):
     d=s['dur']
+    if 'panels' in s:
+        out=Image.new('RGB',(W,H),(12,13,11)).convert('RGBA')
+        for name,(x,y,w,h),fx,fy,lab in s['panels']:
+            out.paste(clip_frame(name,w,h,t,fx,fy),(x,y))
+            if lab:
+                ly=int(H*(.1 if L else .095)) if y==0 else y+int(40*U)
+                out.alpha_composite(label_tag(lab),(x+int(18*U),ly))
+        if s.get('label'): place_label(out,s['label'])
+        return out.convert('RGB'), None
+    if 'before' not in s:
+        img=frame_of(s['after'],t,d)
+        if s.get('label'):
+            img=img.convert('RGBA'); place_label(img,s['label']); img=img.convert('RGB')
+        return img, None
     if 'before' not in s:
         return frame_of(s['after'],t,d), None
     a=frame_of(s['after'],t,d); b=frame_of(s['before'],t,d)
@@ -104,4 +167,4 @@ out=M+('hero-film.mp4' if orient=='land' else 'hero-film-tall.mp4')
 subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(FPS),'-i',f'{tmp}/%04d.jpg','-c:v','libx264','-preset','veryslow','-crf','32','-tune','film','-pix_fmt','yuv420p','-movflags','+faststart','-an',out],check=True)
 Image.open(f'{tmp}/0000.jpg').save(M+('hero-poster.webp' if orient=='land' else 'hero-poster-tall.webp'),quality=78)
 print(orient,total,os.path.getsize(out))
-print(json.dumps([dict(t=starts[k],dur=s['dur'],title=s['title'],wipe='before' in s) for k,s in enumerate(scenes)]))
+print(json.dumps([dict(t=starts[k],dur=s['dur'],title=s.get('title') or s.get('label'),wipe='before' in s) for k,s in enumerate(scenes)]))

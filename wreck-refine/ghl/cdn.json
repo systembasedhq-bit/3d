@@ -3,7 +3,7 @@
  "shards": [
   {
    "branch": "wreck-cdn",
-   "commit": "97e836e2eb14c63107aaabf50726b4f44f3820c0",
+   "commit": "59f9f94ac74abc03f5dca9590b602a8549526b4f",
    "mb": 45,
    "files": [
     "site.css",
@@ -176,18 +176,18 @@
     "media/ba-ring-a.webp",
     "media/ba-ring-b.webp",
     "media/ba-rock-a.webp",
+    "media/ba-rock-b.webp",
+    "media/ba-stone-a.webp",
+    "media/ba-stone-b.webp",
     "media/ba-stonehouse-a.webp",
     "media/forms-set.webp"
    ]
   },
   {
    "branch": "wreck-cdn-2",
-   "commit": "3698e221d294ebbb6b6447b86d8b6c75014bbab5",
-   "mb": 38.7,
+   "commit": "701bcde0091ceca02681a06772c9733f95781201",
+   "mb": 37.9,
    "files": [
-    "media/ba-rock-b.webp",
-    "media/ba-stone-a.webp",
-    "media/ba-stone-b.webp",
     "media/ba-stonehouse-b.webp",
     "media/ba-stump-a.webp",
     "media/ba-stump-b.webp",
