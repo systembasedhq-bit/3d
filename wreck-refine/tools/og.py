@@ -9,6 +9,8 @@ pages = json.loads(subprocess.check_output(['node', '-e', "import('./seo.mjs').t
 pos = json.loads(subprocess.check_output(['node', '-e', "import('./data.mjs').then(m=>{const o={};for(const c of m.categories)o[c.photo]=c.pos;console.log(JSON.stringify(o))})"], cwd=HERE))
 W, H = 1200, 630
 for page, photo in pages.items():
+    if page == 'index':  # the home image is a designed card: tools/og-home.cjs
+        continue
     im = Image.open(MEDIA / f'{photo}.webp').convert('RGB')
     px, py = [float(v.strip('%')) / 100 for v in pos.get(photo, '50% 50%').split()]
     s = max(W / im.width, H / im.height)

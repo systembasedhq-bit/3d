@@ -12,7 +12,7 @@ export const seo = {
     title: 'Landscaping in Rochester, NY | Wreck & Refine Landscape',
     desc: 'Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver patios, retaining walls, driveways, power washing and snow plowing.',
     kw: ['landscaping Rochester NY', 'landscaper Rochester NY', 'landscaping company Monroe County', 'yard cleanup Rochester NY', 'mulch installation Rochester NY', 'tree removal Rochester NY', 'paver patio Rochester NY', 'retaining walls Rochester NY', 'snow plowing Rochester NY', 'power washing Rochester NY'],
-    og: 'lawn-striped', ogAlt: 'Freshly striped lawn on a Rochester, NY property',
+    og: 'bed-after', ogAlt: 'Wreck & Refine Landscape logo, slogan and phone number (585) 727-5050 over a finished front bed in Rochester, NY',
     loc: 'Landscaping · Rochester, NY',
   },
   'services.html': {

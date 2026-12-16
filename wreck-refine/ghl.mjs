@@ -125,6 +125,6 @@ ${JSON.stringify(schema(f, url), null, 2)}
 
 `
 }
-writeFileSync(join(OUT, 'SEO.md'), md)
+writeFileSync(join(OUT, 'SEO.md'), md.replace(/\*\*Images → Social image URL\*\* \(1200×630\)/g, '**Images → Social image** (1200×630: paste this URL, or upload the image file)'))
 console.log('wrote ghl/SEO.md', Math.round(md.length / 1024) + ' KB')
 console.log(rows.map((r) => `${r.path.padEnd(32)} ghl/${r.file} (${r.kb} KB)`).join('\n'))

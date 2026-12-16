@@ -31,11 +31,11 @@ Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver p
 ```
 landscaping Rochester NY, landscaper Rochester NY, landscaping company Monroe County, yard cleanup Rochester NY, mulch installation Rochester NY, tree removal Rochester NY, paver patio Rochester NY, retaining walls Rochester NY, snow plowing Rochester NY, power washing Rochester NY
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-index.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-index.jpg
 ```
-Image alt text: `Freshly striped lawn on a Rochester, NY property`
+Image alt text: `Wreck & Refine Landscape logo, slogan and phone number (585) 727-5050 over a finished front bed in Rochester, NY`
 
 **Links & tags → Canonical URL**
 ```
@@ -86,7 +86,7 @@ https://wreckandrefinelandscaping.com/
       ],
       "slogan": "Wreck the mess. Refine the rest.",
       "description": "Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver patios, retaining walls, driveways, power washing and snow plowing.",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-index.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-index.jpg",
       "knowsAbout": [
         "Spring and fall cleanups",
         "Mulch",
@@ -474,9 +474,9 @@ Every Wreck & Refine service in one place: cleanups and mulch, tree work, lawns 
 ```
 landscaping services Rochester NY, hardscaping Rochester NY, lawn and landscape services Monroe County, property maintenance Rochester NY, landscape contractor Rochester NY
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-services.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-services.jpg
 ```
 Image alt text: `Front bed rebuilt in black mulch with boulders`
 
@@ -560,9 +560,9 @@ Spring and fall cleanups, mulch, bed edging, weeding, planting, shrub trimming a
 ```
 yard cleanup Rochester NY, spring cleanup Rochester NY, fall cleanup Rochester NY, mulch installation Rochester NY, bed edging Rochester NY, shrub trimming Rochester NY, brush clearing Rochester NY, landscaping Monroe County
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-landscaping-cleanups.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-landscaping-cleanups.jpg
 ```
 Image alt text: `Front bed rebuilt in black mulch with boulders, clean curve along the walk`
 
@@ -589,7 +589,7 @@ https://wreckandrefinelandscaping.com/landscaping-cleanups
       ],
       "description": "The yard you keep putting off. We clear it out, cut clean edges, lay fresh mulch and leave the beds looking finished, with every bag of debris hauled away.",
       "url": "https://wreckandrefinelandscaping.com/landscaping-cleanups",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-landscaping-cleanups.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-landscaping-cleanups.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
@@ -738,9 +738,9 @@ Tree trimming and pruning, tree removal, storm damage cleanup, stump grinding an
 ```
 tree removal Rochester NY, tree trimming Rochester NY, tree service Rochester NY, stump grinding Rochester NY, storm damage cleanup Rochester NY, limb removal Monroe County
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-tree-work.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-tree-work.jpg
 ```
 Image alt text: `Bucket truck working on a tree removal at sundown`
 
@@ -765,7 +765,7 @@ https://wreckandrefinelandscaping.com/tree-work
       ],
       "description": "Limbs over the roof, trees that need to come down, a yard full of storm debris. We cut it back, take it down and haul every piece of it away.",
       "url": "https://wreckandrefinelandscaping.com/tree-work",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-tree-work.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-tree-work.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
@@ -898,9 +898,9 @@ New lawns from sod, hydroseeding or seed and straw, plus topsoil, grading, frenc
 ```
 sod installation Rochester NY, hydroseeding Rochester NY, lawn installation Rochester NY, yard grading Rochester NY, french drain installation Rochester NY, yard drainage Rochester NY, catch basin installation Monroe County, topsoil Rochester NY
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-lawns-grading-drainage.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-lawns-grading-drainage.jpg
 ```
 Image alt text: `Renovated front lawn, thick and striped, in front of a split-level house`
 
@@ -927,7 +927,7 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
       ],
       "description": "Bare patches, soggy corners and water heading for the foundation. We fix the ground first, then put a lawn on it that lasts.",
       "url": "https://wreckandrefinelandscaping.com/lawns-grading-drainage",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-lawns-grading-drainage.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-lawns-grading-drainage.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
@@ -1076,9 +1076,9 @@ Paver patios and walkways, flagstone steps, retaining walls and polymeric sand i
 ```
 paver patio Rochester NY, retaining wall contractor Rochester NY, paver walkway Rochester NY, flagstone steps Rochester NY, hardscaping Rochester NY, polymeric sand Monroe County
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-patios-pavers-retaining-walls.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-patios-pavers-retaining-walls.jpg
 ```
 Image alt text: `Finished front walkway curving between a lawn and planted beds`
 
@@ -1102,7 +1102,7 @@ https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls
       ],
       "description": "Hardscape done in the right order: dig out, build and compact the base, then lay it straight. A patio or wall is only as good as what is under it.",
       "url": "https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-patios-pavers-retaining-walls.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-patios-pavers-retaining-walls.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
@@ -1227,9 +1227,9 @@ Concrete driveways, sidewalks and slabs, gravel driveways and stone pads in Roch
 ```
 concrete driveway Rochester NY, concrete contractor Rochester NY, gravel driveway Rochester NY, concrete sidewalk Rochester NY, concrete slab Monroe County, stone driveway Rochester NY
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-concrete-stone-driveways.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-concrete-stone-driveways.jpg
 ```
 Image alt text: `New concrete driveway with a decorative border at a new-build house`
 
@@ -1253,7 +1253,7 @@ https://wreckandrefinelandscaping.com/concrete-stone-driveways
       ],
       "description": "Driveways, walks and pads built on a base that is compacted properly, so they stay flat and drain the way they should.",
       "url": "https://wreckandrefinelandscaping.com/concrete-stone-driveways",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-concrete-stone-driveways.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-concrete-stone-driveways.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
@@ -1378,9 +1378,9 @@ Power washing for siding, decks, walks, patios and fences, plus gutter cleanouts
 ```
 power washing Rochester NY, pressure washing Rochester NY, gutter cleaning Rochester NY, deck washing Rochester NY, paver cleaning Rochester NY, mailbox installation Monroe County
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-property-maintenance.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-property-maintenance.jpg
 ```
 Image alt text: `Power washer writing I am dirty into a grimy concrete walk`
 
@@ -1403,7 +1403,7 @@ https://wreckandrefinelandscaping.com/property-maintenance
       ],
       "description": "The jobs that keep a property looking cared for between the big projects, handled by the same crew that does the landscaping.",
       "url": "https://wreckandrefinelandscaping.com/property-maintenance",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-property-maintenance.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-property-maintenance.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
@@ -1520,7 +1520,7 @@ Residential and commercial snow plowing in Rochester and Monroe County, seasonal
 ```
 snow plowing Rochester NY, snow removal Rochester NY, commercial snow plowing Rochester NY, residential snow plowing Monroe County, driveway plowing Rochester NY, seasonal snow plowing contract Rochester
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
 https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@d69abf30e828ad2387628bd3dd318cbdef51b11e/media/og-snow-plowing.jpg
 ```
@@ -1662,9 +1662,9 @@ Real before and after photos from Wreck & Refine jobs around Rochester, NY: clea
 ```
 landscaping before and after Rochester NY, landscaping projects Rochester NY, paver walkway photos, yard cleanup before and after, Wreck & Refine projects
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-projects.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-projects.jpg
 ```
 Image alt text: `Finished paver walkway at a Rochester, NY home`
 
@@ -1748,9 +1748,9 @@ Request an estimate for landscaping, tree work, patios, driveways, power washing
 ```
 landscaping estimate Rochester NY, landscaping quote Rochester NY, hardscape estimate Monroe County, snow plowing quote Rochester NY
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-estimate.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-estimate.jpg
 ```
 Image alt text: `New concrete driveway poured by Wreck & Refine`
 
@@ -1834,9 +1834,9 @@ Call or text (585) 727-5050 to reach the owner of Wreck & Refine Landscape, serv
 ```
 Wreck & Refine Landscape, Wreck and Refine Landscaping, landscaper near me Rochester NY, contact landscaper Rochester NY
 ```
-**Images → Social image URL** (1200×630)
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@f61e76cbfbfef3170eb59a7187b4ece240c99db7/media/og-contact.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@1c83ba609e7d808a94ff39a7710ae0f006bd31bd/media/og-contact.jpg
 ```
 Image alt text: `Wreck & Refine bucket truck at sundown`
 

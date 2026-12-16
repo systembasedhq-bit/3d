@@ -118,8 +118,8 @@
   },
   {
    "branch": "wreck-cdn-2",
-   "commit": "f61e76cbfbfef3170eb59a7187b4ece240c99db7",
-   "mb": 44.9,
+   "commit": "1c83ba609e7d808a94ff39a7710ae0f006bd31bd",
+   "mb": 45,
    "files": [
     "media/porch-planting-m.webp",
     "media/rig-m.webp",
@@ -255,13 +255,13 @@
     "media/rig.webp",
     "media/screeding.webp",
     "media/seat-wall.webp",
-    "media/tree-topped.webp"
+    "media/stonehouse-walk.webp"
    ]
   },
   {
    "branch": "wreck-cdn-3",
-   "commit": "367b19e3959cff35c5401e1632b2fef8836eef87",
-   "mb": 11.2,
+   "commit": "23a8ebcf70572ff12b7758e0e023036bf6916d24",
+   "mb": 11,
    "files": [
     "media/smiley.webp",
     "media/spruce-down.webp",
@@ -269,7 +269,6 @@
     "media/stamped-tan.webp",
     "media/stamped-walk-curve.webp",
     "media/stamped-walk-door.webp",
-    "media/stonehouse-walk.webp",
     "media/storefront-bed.webp",
     "media/storm-shed.webp",
     "media/tan-walk.webp",
@@ -278,6 +277,7 @@
     "media/tree-ring-commercial.webp",
     "media/tree-ring-edged.webp",
     "media/tree-takedown.webp",
+    "media/tree-topped.webp",
     "media/trunk-logs.webp",
     "media/walk-border.webp",
     "media/walk-curve.webp",
