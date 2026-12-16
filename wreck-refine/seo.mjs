@@ -1,0 +1,153 @@
+// SEO for every page: what goes in GHL's "SEO & AI search optimization" panel.
+// build.mjs writes these into each page's <head>; ghl.mjs copies them into ghl/SEO.md for pasting into GHL.
+// Only facts the business states itself: no reviews, prices, hours or street address.
+import { biz, categories, faq } from './data.mjs'
+
+export const SITE = 'https://wreckandrefinelandscaping.com'
+export const LOC = 'Rochester, NY'
+
+// file -> SEO. og = photo slug used for the 1200x630 share image (tools/og.py makes media/og-<file>.jpg)
+export const seo = {
+  'index.html': {
+    title: 'Landscaping in Rochester, NY | Wreck & Refine Landscape',
+    desc: 'Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver patios, retaining walls, driveways, power washing and snow plowing.',
+    kw: ['landscaping Rochester NY', 'landscaper Rochester NY', 'landscaping company Monroe County', 'yard cleanup Rochester NY', 'mulch installation Rochester NY', 'tree removal Rochester NY', 'paver patio Rochester NY', 'retaining walls Rochester NY', 'snow plowing Rochester NY', 'power washing Rochester NY'],
+    og: 'lawn-striped', ogAlt: 'Freshly striped lawn on a Rochester, NY property',
+    loc: 'Landscaping · Rochester, NY',
+  },
+  'services.html': {
+    title: 'Landscaping Services in Rochester, NY | Wreck & Refine',
+    desc: 'Every Wreck & Refine service in one place: cleanups and mulch, tree work, lawns and drainage, patios and walls, driveways, power washing and snow plowing.',
+    kw: ['landscaping services Rochester NY', 'hardscaping Rochester NY', 'lawn and landscape services Monroe County', 'property maintenance Rochester NY', 'landscape contractor Rochester NY'],
+    og: 'bed-after', ogAlt: 'Front bed rebuilt in black mulch with boulders',
+  },
+  'landscaping-cleanups.html': {
+    title: 'Yard Cleanups & Mulch in Rochester, NY | Wreck & Refine',
+    desc: 'Spring and fall cleanups, mulch, bed edging, weeding, planting, shrub trimming and brush clearing in Rochester, NY. Debris hauled away. Call (585) 727-5050.',
+    kw: ['yard cleanup Rochester NY', 'spring cleanup Rochester NY', 'fall cleanup Rochester NY', 'mulch installation Rochester NY', 'bed edging Rochester NY', 'shrub trimming Rochester NY', 'brush clearing Rochester NY', 'landscaping Monroe County'],
+  },
+  'tree-work.html': {
+    title: 'Tree Removal & Trimming in Rochester, NY | Wreck & Refine',
+    desc: 'Tree trimming and pruning, tree removal, storm damage cleanup, stump grinding and limb haul-off in Rochester and Monroe County. Call (585) 727-5050.',
+    kw: ['tree removal Rochester NY', 'tree trimming Rochester NY', 'tree service Rochester NY', 'stump grinding Rochester NY', 'storm damage cleanup Rochester NY', 'limb removal Monroe County'],
+  },
+  'lawns-grading-drainage.html': {
+    title: 'Sod, Grading & Drainage in Rochester, NY | Wreck & Refine',
+    desc: 'New lawns from sod, hydroseeding or seed and straw, plus topsoil, grading, french drains and catch basins in Rochester, NY. Call (585) 727-5050.',
+    kw: ['sod installation Rochester NY', 'hydroseeding Rochester NY', 'lawn installation Rochester NY', 'yard grading Rochester NY', 'french drain installation Rochester NY', 'yard drainage Rochester NY', 'catch basin installation Monroe County', 'topsoil Rochester NY'],
+  },
+  'patios-pavers-retaining-walls.html': {
+    title: 'Paver Patios & Retaining Walls in Rochester, NY',
+    desc: 'Paver patios and walkways, flagstone steps, retaining walls and polymeric sand in Rochester and Monroe County, built and cleaned up by the owner.',
+    kw: ['paver patio Rochester NY', 'retaining wall contractor Rochester NY', 'paver walkway Rochester NY', 'flagstone steps Rochester NY', 'hardscaping Rochester NY', 'polymeric sand Monroe County'],
+  },
+  'concrete-stone-driveways.html': {
+    title: 'Concrete Driveways in Rochester, NY | Wreck & Refine',
+    desc: 'Concrete driveways, sidewalks and slabs, gravel driveways and stone pads in Rochester and Monroe County. Owner on every job. Call (585) 727-5050.',
+    kw: ['concrete driveway Rochester NY', 'concrete contractor Rochester NY', 'gravel driveway Rochester NY', 'concrete sidewalk Rochester NY', 'concrete slab Monroe County', 'stone driveway Rochester NY'],
+  },
+  'property-maintenance.html': {
+    title: 'Power Washing & Gutter Cleaning in Rochester, NY',
+    desc: 'Power washing for siding, decks, walks, patios and fences, plus gutter cleanouts and mailbox installs in Rochester, NY. Call (585) 727-5050.',
+    kw: ['power washing Rochester NY', 'pressure washing Rochester NY', 'gutter cleaning Rochester NY', 'deck washing Rochester NY', 'paver cleaning Rochester NY', 'mailbox installation Monroe County'],
+  },
+  'snow-plowing.html': {
+    title: 'Snow Plowing in Rochester, NY | Wreck & Refine',
+    desc: 'Residential and commercial snow plowing in Rochester and Monroe County, seasonal or per storm, with shoveling add-ons. Call (585) 727-5050.',
+    kw: ['snow plowing Rochester NY', 'snow removal Rochester NY', 'commercial snow plowing Rochester NY', 'residential snow plowing Monroe County', 'driveway plowing Rochester NY', 'seasonal snow plowing contract Rochester'],
+  },
+  'projects.html': {
+    title: 'Landscaping Before & After Photos | Rochester, NY',
+    desc: 'Real before and after photos from Wreck & Refine jobs around Rochester, NY: cleanups, mulch beds, tree work, lawns, walkways, driveways and power washing.',
+    kw: ['landscaping before and after Rochester NY', 'landscaping projects Rochester NY', 'paver walkway photos', 'yard cleanup before and after', 'Wreck & Refine projects'],
+    og: 'walk-finished', ogAlt: 'Finished paver walkway at a Rochester, NY home',
+  },
+  'estimate.html': {
+    title: 'Get a Landscaping Estimate in Rochester, NY | Wreck & Refine',
+    desc: 'Request an estimate for landscaping, tree work, patios, driveways, power washing or snow plowing in Rochester and Monroe County. The owner walks every job.',
+    kw: ['landscaping estimate Rochester NY', 'landscaping quote Rochester NY', 'hardscape estimate Monroe County', 'snow plowing quote Rochester NY'],
+    og: 'concrete-drive', ogAlt: 'New concrete driveway poured by Wreck & Refine',
+  },
+  'contact.html': {
+    title: 'Contact Wreck & Refine Landscape | Rochester, NY Landscaper',
+    desc: 'Call or text (585) 727-5050 to reach the owner of Wreck & Refine Landscape, serving homes and businesses across Rochester and Monroe County.',
+    kw: ['Wreck & Refine Landscape', 'Wreck and Refine Landscaping', 'landscaper near me Rochester NY', 'contact landscaper Rochester NY'],
+    og: 'bucket-sunset', ogAlt: 'Wreck & Refine bucket truck at sundown',
+  },
+}
+for (const c of categories) Object.assign(seo[c.slug + '.html'], { og: c.photo, ogAlt: c.photoAlt, loc: `${LOC} · Monroe County` })
+
+export const pathOf = (file) => (file === 'index.html' ? '/' : '/' + file.replace(/\.html$/, ''))
+export const urlOf = (file) => SITE + pathOf(file)
+const ID = SITE + '/#business'
+const areaServed = [
+  { '@type': 'City', name: 'Rochester', containedInPlace: { '@type': 'State', name: 'New York' } },
+  { '@type': 'AdministrativeArea', name: 'Monroe County, NY' },
+]
+const bizRef = (logo) => ({
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': ID,
+  name: biz.legal,
+  url: SITE + '/',
+  telephone: '+1-585-727-5050',
+  logo,
+  address: { '@type': 'PostalAddress', addressLocality: 'Rochester', addressRegion: 'NY', addressCountry: 'US' },
+  areaServed,
+})
+const crumbs = (...items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', 'index.html'], ...items].map(([name, f], i) => ({ '@type': 'ListItem', position: i + 1, name, item: urlOf(f) })),
+})
+
+// JSON-LD for a page. img(f) returns an absolute URL for a media file (preview: relative, GHL: jsDelivr).
+export function schema(file, img) {
+  const s = seo[file], logo = img('media/emblem.webp'), image = img(`media/og-${file.replace('.html', '')}.jpg`)
+  const graph = []
+  if (file === 'index.html') {
+    graph.push({ '@type': 'WebSite', '@id': SITE + '/#website', name: 'Wreck & Refine Landscape', alternateName: 'Wreck and Refine Landscaping', url: SITE + '/' })
+    graph.push({
+      ...bizRef(logo),
+      alternateName: ['Wreck & Refine', 'Wreck and Refine Landscaping'],
+      slogan: 'Wreck the mess. Refine the rest.',
+      description: s.desc,
+      image,
+      knowsAbout: categories.flatMap((c) => c.services.map((x) => x[1])),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Landscaping, hardscape and snow plowing services',
+        itemListElement: categories.map((c) => ({
+          '@type': 'OfferCatalog',
+          name: c.name,
+          url: urlOf(c.slug + '.html'),
+          itemListElement: c.services.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x[1] } })),
+        })),
+      },
+    })
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    })
+  } else {
+    const c = categories.find((x) => x.slug + '.html' === file)
+    if (c) {
+      graph.push({
+        '@type': 'Service',
+        name: c.name,
+        serviceType: c.services.map((x) => x[1]),
+        description: c.intro,
+        url: urlOf(file),
+        image,
+        provider: bizRef(logo),
+        areaServed,
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: c.name, itemListElement: c.services.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x[1], description: x[2] } })) },
+      })
+      graph.push(crumbs(['Services', 'services.html'], [c.name, file]))
+    } else {
+      const name = { 'services.html': 'Services', 'projects.html': 'Projects & Gallery', 'estimate.html': 'Request an estimate', 'contact.html': 'Contact' }[file]
+      const type = { 'projects.html': 'CollectionPage', 'contact.html': 'ContactPage' }[file] || 'WebPage'
+      graph.push({ '@type': type, name: s.title, description: s.desc, url: urlOf(file), about: bizRef(logo) })
+      graph.push(crumbs([name, file]))
+    }
+  }
+  return { '@context': 'https://schema.org', '@graph': graph }
+}

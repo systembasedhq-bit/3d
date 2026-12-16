@@ -4,6 +4,7 @@ import { writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { biz, categories, projects, photos, faq } from './data.mjs'
+import { seo, schema, urlOf } from './seo.mjs'
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), 'site')
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -106,6 +107,10 @@ const footer = () => `
 <script src="site.js"></script>`
 
 function doc({ file, title, desc, active, body, search }) {
+  const s = seo[file]
+  if (!s) throw new Error('no SEO for ' + file)
+  title = s.title; desc = s.desc
+  const og = `media/og-${file.replace('.html', '')}.jpg`
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,9 +120,18 @@ function doc({ file, title, desc, active, body, search }) {
 <meta name="claude:search" content="${esc(search || 'A dark, bold website for a Rochester landscaping company with a services menu, project before-and-after sliders and an estimate request form. Heavy condensed capitals, black ground, bright green seam accents.')}">
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#0c0d0b">
+<meta name="keywords" content="${esc(s.kw.join(', '))}">
+<link rel="canonical" href="${urlOf(file)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wreck &amp; Refine Landscape">
+<meta property="og:url" content="${urlOf(file)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="media/hero-poster.webp">
+<meta property="og:image" content="${og}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(s.ogAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(schema(file, (f) => f)).replace(/</g, '\\u003c')}</script>
 <link rel="icon" href="media/emblem.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
@@ -194,7 +208,7 @@ doc({
   <div class="grain"></div>
   <div class="in">
     <div>
-      <h1><span>Wreck the mess.</span><span class="g">Refine the rest.</span></h1>
+      <h1><small class="loc">${esc(seo['index.html'].loc)}</small><span>Wreck the mess.</span><span class="g">Refine the rest.</span></h1>
       <p class="sub">Cleanups, mulch, stone, patios, lawns, drainage, driveways and winter plowing for homes and businesses across ${biz.area}.</p>
       <div class="ctas"><a class="btn go" href="estimate.html">Request an estimate <span class="arrow">→</span></a><a class="btn ghost" href="projects.html">See the work</a></div>
     </div>
@@ -307,7 +321,7 @@ for (const c of categories) {
 <section class="phead full${c.winter ? ' cold' : ''}"><div class="bg">${catPic(c, { eager: true })}</div><div class="in">
   <div>
     <div class="crumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>${esc(c.name)}</span></div>
-    <h1>${esc(c.name)}.</h1>
+    <h1>${esc(c.name)}.<small class="loc">${esc(seo[c.slug + '.html'].loc)}</small></h1>
     <p class="lede">${esc(c.intro)}</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="estimate.html?s=${c.services[0][0]}">${c.winter ? 'Request winter service' : 'Request an estimate'} <span class="arrow">→</span></a><a class="btn ghost" href="tel:${biz.tel}">${I.phone}${biz.phone}</a></div>
   </div>

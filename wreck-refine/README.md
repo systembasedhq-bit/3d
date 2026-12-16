@@ -70,7 +70,7 @@ git push origin wreck-cdn wreck-cdn-2 wreck-cdn-3
 node wreck-refine/ghl.mjs
 ```
 
-Then paste the changed blocks into GHL again.
+Then paste the changed blocks into GHL again. Page SEO (titles, descriptions, keywords, share images, schema) lives in `seo.mjs`; `ghl.mjs` writes it to `ghl/SEO.md`, and `python3 wreck-refine/tools/og.py` remakes the 1200×630 share images before the re-pack.
 
 ## Estimate form outside GHL
 

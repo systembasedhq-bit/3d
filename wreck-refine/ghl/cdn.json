@@ -3,7 +3,7 @@
  "shards": [
   {
    "branch": "wreck-cdn",
-   "commit": "9788cafd77e0ad9376dd6fb0ac47276cbe3e6a36",
+   "commit": "d69abf30e828ad2387628bd3dd318cbdef51b11e",
    "mb": 45,
    "files": [
     "site.css",
@@ -13,6 +13,7 @@
     "media/hero-film.mp4",
     "media/hero-poster-tall.webp",
     "media/hero-poster.webp",
+    "media/og-snow-plowing.jpg",
     "media/plow-truck-m.webp",
     "media/plow-truck.webp",
     "media/vsl-poster-tall.webp",
@@ -112,16 +113,16 @@
     "media/paver-walk-stone-m.webp",
     "media/pavilion-wash-m.webp",
     "media/pool-deck-stone-m.webp",
-    "media/porch-planting-m.webp",
-    "media/porch-wall-m.webp",
-    "media/rig-m.webp"
+    "media/porch-wall-m.webp"
    ]
   },
   {
    "branch": "wreck-cdn-2",
-   "commit": "767a142e46af37977b482c021a9afc7c981bf685",
+   "commit": "f61e76cbfbfef3170eb59a7187b4ece240c99db7",
    "mb": 44.9,
    "files": [
+    "media/porch-planting-m.webp",
+    "media/rig-m.webp",
     "media/screeding-m.webp",
     "media/seat-wall-m.webp",
     "media/smiley-m.webp",
@@ -231,6 +232,17 @@
     "media/lot-cleared.webp",
     "media/mossy-gutter.webp",
     "media/office-lawn-bed.webp",
+    "media/og-concrete-stone-driveways.jpg",
+    "media/og-contact.jpg",
+    "media/og-estimate.jpg",
+    "media/og-index.jpg",
+    "media/og-landscaping-cleanups.jpg",
+    "media/og-lawns-grading-drainage.jpg",
+    "media/og-patios-pavers-retaining-walls.jpg",
+    "media/og-projects.jpg",
+    "media/og-property-maintenance.jpg",
+    "media/og-services.jpg",
+    "media/og-tree-work.jpg",
     "media/patio-washed.webp",
     "media/paver-circle.webp",
     "media/paver-edged-bed.webp",
@@ -243,21 +255,21 @@
     "media/rig.webp",
     "media/screeding.webp",
     "media/seat-wall.webp",
-    "media/smiley.webp",
-    "media/spruce-down.webp",
-    "media/stamped-patio.webp",
-    "media/stamped-tan.webp",
-    "media/stamped-walk-curve.webp",
-    "media/stonehouse-walk.webp",
     "media/tree-topped.webp"
    ]
   },
   {
    "branch": "wreck-cdn-3",
-   "commit": "4eab8e878232c874faef6ebbdfcad9294452631b",
-   "mb": 7.9,
+   "commit": "367b19e3959cff35c5401e1632b2fef8836eef87",
+   "mb": 11.2,
    "files": [
+    "media/smiley.webp",
+    "media/spruce-down.webp",
+    "media/stamped-patio.webp",
+    "media/stamped-tan.webp",
+    "media/stamped-walk-curve.webp",
     "media/stamped-walk-door.webp",
+    "media/stonehouse-walk.webp",
     "media/storefront-bed.webp",
     "media/storm-shed.webp",
     "media/tan-walk.webp",

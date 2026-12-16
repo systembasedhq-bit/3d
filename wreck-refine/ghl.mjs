@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { seo, schema, urlOf } from './seo.mjs'
+import { categories } from './data.mjs'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const SITE = join(HERE, 'site'), OUT = join(HERE, 'ghl')
 mkdirSync(OUT, { recursive: true })
@@ -66,4 +68,63 @@ ${body}
 }
 
 writeFileSync(join(OUT, 'pages.json'), JSON.stringify(rows, null, 2))
+
+// SEO.md: one block per page, in the order of GHL's "SEO & AI search optimization" panel.
+const order = ['index.html', 'services.html', ...readdirSync(SITE).filter((f) => f.endsWith('.html') && !['index.html', 'services.html', 'projects.html', 'estimate.html', 'contact.html'].includes(f) && seo[f]).sort((a, b) => Object.keys(seo).indexOf(a) - Object.keys(seo).indexOf(b)), 'projects.html', 'estimate.html', 'contact.html']
+const unamp = (t) => t.replace(/&amp;/g, '&')
+let md = `# Wreck & Refine: SEO for every page
+
+In GHL, open each page in the builder, click the **SEO & AI search optimization** icon in the top toolbar, and fill each section with the values below. Copy exactly what is in each box.
+
+Every page uses the same values for these two sections:
+- **Author:** Wreck & Refine Landscape LLC
+- **Language:** English (en-US)
+
+Titles are 60 characters or fewer and descriptions are 160 or fewer, so Google shows them without cutting them off. Every one names Rochester, NY, and the service pages also name the main services, because those are the words people search with.
+
+The **Schema markup** box takes the JSON under each page. It tells Google and AI search tools what the business is, what it does and where. If GHL asks for a full script tag instead of plain JSON, put \`<script type="application/ld+json">\` before it and \`</script>\` after it.
+
+After every page is filled in and published:
+1. In **Sites → Websites → (this website) → Settings**, turn on the **sitemap** and choose all 12 pages.
+2. In [Google Search Console](https://search.google.com/search-console), add \`wreckandrefinelandscaping.com\` (GHL's domain settings show the DNS record to verify it), then submit \`https://wreckandrefinelandscaping.com/sitemap.xml\`.
+3. In the Google Business Profile, set the website link to \`https://wreckandrefinelandscaping.com/\` and the services to match the service pages.
+
+`
+for (const f of order) {
+  const s = seo[f], name = f === 'index.html' ? 'home.html' : f
+  md += `---
+
+## ${{ 'index.html': 'Home', 'services.html': 'All Services', 'projects.html': 'Projects & Gallery', 'estimate.html': 'Request an Estimate', 'contact.html': 'Contact' }[f] || categories.find((c) => c.slug + '.html' === f).name}  ·  page path \`${urlOf(f).replace('https://wreckandrefinelandscaping.com', '')}\`  ·  paste-in \`${name}\`
+
+**Content → Title** (${s.title.length} characters)
+\`\`\`
+${s.title}
+\`\`\`
+**Content → Description** (${s.desc.length} characters)
+\`\`\`
+${s.desc}
+\`\`\`
+**Keywords**
+\`\`\`
+${s.kw.join(', ')}
+\`\`\`
+**Images → Social image URL** (1200×630)
+\`\`\`
+${url('media/og-' + f.replace('.html', '') + '.jpg')}
+\`\`\`
+Image alt text: \`${s.ogAlt}\`
+
+**Links & tags → Canonical URL**
+\`\`\`
+${urlOf(f)}
+\`\`\`
+**Schema markup**
+\`\`\`json
+${JSON.stringify(schema(f, url), null, 2)}
+\`\`\`
+
+`
+}
+writeFileSync(join(OUT, 'SEO.md'), md)
+console.log('wrote ghl/SEO.md', Math.round(md.length / 1024) + ' KB')
 console.log(rows.map((r) => `${r.path.padEnd(32)} ghl/${r.file} (${r.kb} KB)`).join('\n'))

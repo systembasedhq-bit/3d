@@ -28,7 +28,7 @@ On **each** page:
 1. Delete the default sections. Add **one** full-width section and set its padding to 0.
 2. Add a single **Custom JS/HTML** element to it.
 3. Open the matching file, select everything, paste it into the element and save.
-4. Set the page's SEO title and description from `pages.json` (type `&` where you see `&amp;`).
+4. Fill in the page's SEO (the **SEO & AI search optimization** icon in the builder's top toolbar) from `SEO.md`: title, description, keywords, author, social image, canonical URL and schema markup, ready to copy for every page.
 
 The code moves the site to the top of the page and hides GHL's empty page wrapper.
 Chat widgets and tracking codes keep working.
