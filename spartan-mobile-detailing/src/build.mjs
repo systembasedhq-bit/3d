@@ -242,9 +242,8 @@ add({
   main: () => {
     const show = [
       ['mobile-car-detailing', 'vetteZ06'], ['rv-detailing', 'rvSuperC'], ['paint-correction', 'shelbyRed'], ['interior-detailing', 'bmwLeather'],
-      ['ceramic-coating', 'shelbyGray'], ['boat-detailing', 'boatShearwater'],
+      ['ceramic-coating', 'shelbyGray'], ['boat-detailing', 'boatSeafoam'],
     ];
-    const com = svc['commercial-fleet-washing'];
     return `
 ${filmHero()}
 
@@ -255,7 +254,7 @@ ${filmHero()}
 <div class="btn-row" data-reveal>${btnQuote('Start My Quote')}<a class="btn btn-ghost" href="/about"><b>About us</b></a></div></div>
 <div class="stats" data-reveal><div class="stat"><b><span data-count="${B.rating}">0</span>★</b><span>Google rating</span></div><div class="stat"><b><span data-count="${B.reviewCount}">0</span></b><span>Google reviews</span></div><div class="stat"><b><span data-count="${vehicles.length}">0</span></b><span>Vehicle categories</span></div><div class="stat"><b><span data-count="${cities.length}">0</span></b><span>Communities served</span></div></div></div>
 ${sectionHead('What we detail', 'Pick your <span class="blue">ride</span>')}
-<div class="vcards">${vehicles.map((v, i) => `<a class="vcard" href="${svcUrl(svc[v.service])}" data-reveal style="--d:${i * 0.06}s">${v.image ? pic(v.image, { sizes: '(max-width:620px) 50vw, 17vw' }) : art(ICON_FOR[v.key])}<div><h3>${v.label}</h3><p>Explore ${I.arrow}</p></div></a>`).join('')}</div>
+<div class="vcards">${vehicles.map((v, i) => `<a class="vcard" href="${svcUrl(svc[v.service])}" data-reveal style="--d:${i * 0.06}s">${v.video ? vid(v.video) : v.image ? pic(v.image, { sizes: '(max-width:620px) 50vw, 17vw' }) : art(ICON_FOR[v.key])}<div><h3>${v.label}</h3><p>Explore ${I.arrow}</p></div></a>`).join('')}</div>
 </div></section>
 
 <section class="sec alt"><div class="wrap">${sectionHead('Services', 'Detailing, done <span class="blue">right</span>', 'Scroll through our core services — every one performed on-site with professional equipment and products.')}
@@ -264,10 +263,6 @@ ${sectionHead('What we detail', 'Pick your <span class="blue">ride</span>')}
 <div class="chips" style="margin-top:2.5rem" data-reveal>${services.filter((s) => !show.find(([k]) => k === s.slug)).map((s) => `<a class="chip" href="${svcUrl(s)}">${I.sparkle}${esc(s.name)}</a>`).join('')}<a class="chip" href="/services">${I.arrow}All services</a></div>
 </div></section>
 
-<section class="sec commercial"><div class="wrap split"><div class="media wide" data-reveal="clip">${pic('commTrucks1', { sizes: '(max-width:900px) 100vw, 50vw' })}<span class="tag">Commercial</span></div>
-<div>${sectionHead('Commercial &amp; equipment', 'Fleets, trucks &amp; <span class="blue">heavy equipment</span>', 'Work trucks, box trucks, semis, trailers and job-site equipment washed on site — at your yard, shop or job site, on a schedule that keeps your vehicles working.')}
-<ul class="checks" data-reveal><li>${I.checkCircle}Fleet programs: weekly, bi-weekly or monthly</li><li>${I.checkCircle}Semis, trailers, box trucks &amp; service vans</li><li>${I.checkCircle}Equipment degreasing &amp; cab interiors</li><li>${I.checkCircle}Licensed &amp; insured for commercial sites</li></ul>
-<div class="btn-row" style="margin-top:2rem" data-reveal>${btnQuote('Quote My Fleet', `data-vehicle="fleet" data-service="${com.slug}"`)}<a class="btn btn-ghost" href="${svcUrl(com)}"><b>Commercial washing</b></a></div></div></div></section>
 
 <section class="sec alt"><div class="wrap spot"><div class="media" data-reveal="clip">${pic('rvOxidation', { sizes: '(max-width:900px) 100vw, 45vw' })}<span class="tag">50/50 test panel</span></div>
 <div>${sectionHead('Project spotlight', 'Faded fiberglass, <span class="blue">brought back</span>', 'This Thor Windsport shows a 50/50 test spot: chalky, oxidized fiberglass beside a section we compounded and polished. Florida sun does this to every RV and boat — machine polishing and protection reverse it.')}

@@ -9,7 +9,7 @@ export const business = {
   phone: '(352) 870-9282',
   phoneHref: 'tel:+13528709282',
   smsHref: 'sms:+13528709282',
-  email: 'weslie@spartanmobiledetailing.com',
+  email: 'wesliemorales29@gmail.com',
   domain: 'spartandetailingfl.com',
   street: '501 SW 75th St',
   city: 'Gainesville',
@@ -76,6 +76,7 @@ export const img = {
   gmcSide3q: { src: 'gmc-sierra-at4x-three-quarter', alt: "Black GMC Sierra AT4X three-quarter view after a full exterior detail", tags: ["trucks"] },
   engineBay1: { src: 'engine-bay-cleaning-slingshot', alt: "Polaris Slingshot engine bay cleaned and detailed \u2014 orange valve cover and purple accents", tags: ["engine"] },
   engineBay2: { src: 'engine-bay-detail-dressed', alt: "Detailed engine bay with dressed hoses and plastics after engine cleaning", tags: ["engine"] },
+  boatSeafoam: { src: 'center-console-boat-seafoam-detail', alt: "Seafoam-green center console boat on its trailer after a wash and wax", tags: ["boats"] },
   boatShearwater: { src: 'shearwater-bay-boat-detail', alt: "Shearwater bay boat on its trailer after a full boat detail", tags: ["boats"] },
   boatTahoe: { src: 'tahoe-boat-hull-gloss', alt: "Red and white Tahoe boat hull polished to a gloss", tags: ["boats"] },
   boatBlue: { src: 'center-console-boat-blue-hull', alt: "Blue and white center console boat after a hull wash and wax", tags: ["boats"] },
@@ -105,10 +106,14 @@ export const video = {
   commercial: { src: 'commercial-fleet-loop.mp4', poster: 'commercial-fleet-poster.webp', label: 'Commercial truck wash' },
   truck: { src: 'truck-exterior-detail.mp4', poster: 'truck-poster.webp', label: 'Ford Super Duty — exterior detail' },
   rv: { src: 'rv-paint-polish.mp4', poster: 'rv-poster.webp', label: 'Coachmen Leprechaun — RV polish & wax' },
+  cardCars: { src: 'card-cars.mp4', poster: 'card-cars-poster.webp', label: 'Black Corvette Z06 after a mobile detail' },
+  cardRvs: { src: 'card-rvs.mp4', poster: 'card-rvs-poster.webp', label: 'Verona Super C motorhome after a wash and wax' },
+  cardCommercial: { src: 'card-commercial.mp4', poster: 'card-commercial-poster.webp', label: 'Heavy equipment fleet on site' },
+  cardTrucks: { src: 'card-trucks.mp4', poster: 'card-trucks-poster.webp', label: 'Lifted classic Dodge pickup after a detail' },
 };
 
 // Cinematic film (home hero): caption cues in seconds, generated with the film.
-export const vsl = {"duration": 27.4, "cues": [{"t": 0.0, "k": "Spartan Mobile Detailing", "h": "We bring the detail shop to you"}, {"t": 2.45, "k": "Commercial", "h": "Fleets, trucks & equipment"}, {"t": 4.9, "k": "RVs & motorhomes", "h": "Oxidation removal & machine polish"}, {"t": 7.35, "k": "Boats", "h": "Washed, compounded & protected"}, {"t": 9.8, "k": "Marine gelcoat", "h": "Gloss you can see yourself in"}, {"t": 12.25, "k": "Engine bays", "h": "Degreased, detailed & dressed"}, {"t": 14.7, "k": "Paint correction", "h": "Swirls out. Depth back."}, {"t": 17.15, "k": "RV exteriors", "h": "Sidewalls, decals & caps"}, {"t": 19.6, "k": "Cars & exotics", "h": "Hand-washed in your driveway"}, {"t": 22.05, "k": "Interiors & decks", "h": "Deep-cleaned, top to bottom"}, {"t": 24.5, "k": "Licensed & insured", "h": "Gainesville \u00b7 North Central Florida"}]};
+export const vsl = {"duration": 19.65, "cues": [{"t": 0.0, "k": "Spartan Mobile Detailing", "h": "We bring the detail shop to you"}, {"t": 2.15, "k": "Commercial", "h": "Fleets, trucks & equipment"}, {"t": 4.3, "k": "RVs & motorhomes", "h": "Oxidation removal & machine polish"}, {"t": 6.45, "k": "Boats", "h": "Washed, compounded & protected"}, {"t": 8.6, "k": "Engine bays", "h": "Degreased, detailed & dressed"}, {"t": 10.75, "k": "Paint correction", "h": "Swirls out. Depth back."}, {"t": 12.9, "k": "RV exteriors", "h": "Sidewalls, decals & caps"}, {"t": 15.05, "k": "Cars & exotics", "h": "Hand-washed in your driveway"}, {"t": 17.2, "k": "Licensed & insured", "h": "Gainesville \u00b7 North Central Florida"}]};
 
 // Real Google reviews, quoted verbatim (long ones end where Google's preview truncates them).
 export const reviews = [
@@ -135,12 +140,12 @@ export const reviews = [
 
 // Vehicle categories (used on home + quote slider).
 export const vehicles = [
-  { key: 'car', label: 'Cars & SUVs', icon: 'car', image: 'g550Front', service: 'mobile-car-detailing' },
-  { key: 'truck', label: 'Trucks', icon: 'truck', image: 'tahoeVan', service: 'mobile-car-detailing' },
-  { key: 'rv', label: 'RVs & Campers', icon: 'rv', image: 'rvTiffin', service: 'rv-detailing' },
+  { key: 'car', label: 'Cars & SUVs', icon: 'car', image: 'g550Front', video: 'cardCars', service: 'mobile-car-detailing' },
+  { key: 'truck', label: 'Trucks', icon: 'truck', image: 'tahoeVan', video: 'cardTrucks', service: 'mobile-car-detailing' },
+  { key: 'rv', label: 'RVs & Campers', icon: 'rv', image: 'rvTiffin', video: 'cardRvs', service: 'rv-detailing' },
   { key: 'boat', label: 'Boats', icon: 'boat', image: 'boatBass', service: 'boat-detailing' },
   { key: 'aircraft', label: 'Aircraft', icon: 'plane', image: null, service: 'aircraft-detailing' },
-  { key: 'fleet', label: 'Commercial & Equipment', icon: 'fleet', image: null, service: 'commercial-fleet-washing' },
+  { key: 'fleet', label: 'Commercial & Equipment', icon: 'fleet', image: null, video: 'cardCommercial', service: 'commercial-fleet-washing' },
 ];
 
 export const services = [
@@ -159,7 +164,7 @@ export const services = [
     ],
     included: ['Foam bath & two-bucket hand wash', 'Wheel, tire & wheel-well cleaning', 'Bug, tar & road-film removal', 'Hand dry and streak-free glass', 'Full interior vacuum — seats, carpets, mats & trunk', 'Dash, console, door panels & vents cleaned and dressed', 'Leather cleaning & conditioning', 'Tire dressing and exterior trim finish'],
     upgrades: ['Paint correction & machine polish', 'Ceramic coating or paint sealant', 'Carpet & upholstery shampoo / steam cleaning', 'Engine bay wash', 'Headlight restoration'],
-    gallery: ['escaladeSide', 'gmcSide', 'escalade', 'g550Rear', 'f250'],
+    gallery: ['gmcSide3q', 'gmcSide', 'escalade', 'g550Rear', 'f250'],
     video: 'truck',
     faqs: [
       ['Do you come to my home or work?', 'Yes — we are 100% mobile. We detail at homes, offices, apartment complexes (with permission) and job sites throughout Gainesville and Alachua County.'],
@@ -229,7 +234,7 @@ export const services = [
     ],
     included: ['Thorough wash & chemical decontamination', 'Clay bar treatment', 'Paint correction / polish to perfect the surface', 'Panel prep wipe', 'Ceramic coating or sealant application', 'Wheels, glass & trim protection options', 'Aftercare instructions'],
     upgrades: ['Multi-step paint correction', 'Wheel face coating', 'Glass coating', 'Interior fabric & leather protection'],
-    gallery: ['shelbyGrayVan', 'gmcSide3q'],
+    gallery: ['shelbyGrayVan'],
     faqs: [
       ['Ceramic coating vs. wax vs. sealant?', 'Wax gives warm gloss for weeks. A sealant protects for months. A ceramic coating is the most durable, chemical-resistant and hydrophobic of the three.'],
       ['Do I need paint correction first?', 'A coating locks in whatever is underneath — including swirls. At minimum we polish before coating so the finish you protect is one you love.'],
