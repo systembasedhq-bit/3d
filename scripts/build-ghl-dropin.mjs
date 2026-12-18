@@ -66,8 +66,8 @@ const snippet = `<!--
     FORM_ENDPOINT: '',   // relay URL (recommended, see relay/worker.js) or a GHL Inbound Webhook URL
     FORM_MODE: 'auto',   // 'relay' | 'ghl' | 'auto' (decides from the URL)
     BOOKING_URL: '',     // GHL calendar booking link, shown after an inquiry is sent
-    COMMUNITY_URL: '',   // System-Based Business Community join link. Blank = waitlist
-    CONTACT_EMAIL: '',   // shown if online sending isn't switched on yet
+    CONTACT_EMAIL: '',   // shown on the privacy and SMS pages, and if online sending isn't switched on yet
+    PORTRAIT_URL: '',    // Luke's photo for the founder section (an https image link). Blank = monogram
     SHOW_PROPOSED: false, // keep false until the owner approves prices in the catalog
     CHAT_WIDGET_ID: '6b1da8640101dca0e4764eb0', // GHL chat widget id. Loaded once by this block; do not paste the widget code too
     FORM_PHONE: false,   // keep false while the chat widget is on this page (GHL SMS compliance: one opt-in per page)

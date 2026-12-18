@@ -1,5 +1,5 @@
 <!--
-  SYSTEM-BASED WEBSITE for GoHighLevel - v2 (a154321)
+  SYSTEM-BASED WEBSITE for GoHighLevel - v2 (dev)
   Paste this whole block into ONE "Custom JS/HTML" element on a blank GHL page.
   Fill in the settings below whenever you have them; no rebuild needed.
 -->
@@ -10,8 +10,8 @@
     FORM_ENDPOINT: '',   // relay URL (recommended, see relay/worker.js) or a GHL Inbound Webhook URL
     FORM_MODE: 'auto',   // 'relay' | 'ghl' | 'auto' (decides from the URL)
     BOOKING_URL: '',     // GHL calendar booking link, shown after an inquiry is sent
-    COMMUNITY_URL: '',   // System-Based Business Community join link. Blank = waitlist
-    CONTACT_EMAIL: '',   // shown if online sending isn't switched on yet
+    CONTACT_EMAIL: '',   // shown on the privacy and SMS pages, and if online sending isn't switched on yet
+    PORTRAIT_URL: '',    // Luke's photo for the founder section (an https image link). Blank = monogram
     SHOW_PROPOSED: false, // keep false until the owner approves prices in the catalog
     CHAT_WIDGET_ID: '6b1da8640101dca0e4764eb0', // GHL chat widget id. Loaded once by this block; do not paste the widget code too
     FORM_PHONE: false,   // keep false while the chat widget is on this page (GHL SMS compliance: one opt-in per page)
@@ -25,21 +25,21 @@
     document.head.appendChild(vp);
   }
 </script>
-<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@a1543211259db234a77d363e108cfc92753fee60/assets/site-DGs95AYl.css">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/OWNER/REPO@COMMIT/ghl/drop/assets/site-C-JBfjSS.css">
 
-<div id="sb-root" data-sb-version="2-a154321" style="display:none">
+<div id="sb-root" data-sb-version="2-dev" style="display:none">
 <a class="sr-only" href="#main">Skip to content</a>
 
     <header class="nav" id="nav">
       <div class="wrap">
         <a class="lockup" href="#top" aria-label="System-Based home" data-logo></a>
         <nav class="nav-links" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#studio">Studio</a>
           <a href="#systems">Systems</a>
           <a href="#how">How it works</a>
-          <a href="#work">Work</a>
           <a href="#packages">Packages</a>
-          <a href="#projects">Projects</a>
-          <a href="#community">Community</a>
+          <a href="#luke">About</a>
         </nav>
         <div class="nav-cta">
           <button type="button" class="btn sm primary" data-book data-from="nav">
@@ -58,12 +58,12 @@
       </div>
     </header>
     <div class="menu" id="menu" aria-hidden="true">
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
       <a href="#systems">Systems</a>
       <a href="#how">How it works</a>
-      <a href="#work">Work</a>
       <a href="#packages">Packages</a>
-      <a href="#projects">Projects</a>
-      <a href="#community">Community</a>
+      <a href="#luke">About</a>
       <button type="button" class="btn primary" data-book data-from="menu">Book a call</button>
     </div>
 
@@ -77,15 +77,16 @@
         <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
         <div class="wrap">
           <div class="eyebrow" data-intro="1">
-            <span class="dot"></span>Business systems for service companies
+            <span class="dot"></span>Websites, systems &amp; software for growing businesses
           </div>
           <h1 class="display chrome" data-intro="2">Systems<br />over luck.</h1>
           <p class="lede" data-intro="3">
-            We connect how your business gets customers, responds to them and gets work done.
+            We design the website, connect the systems behind it and keep it working, so every
+            lead gets answered and every job gets booked.
           </p>
           <div class="hero-ctas" data-intro="4">
-            <a class="btn primary" href="#start" data-hero-primary
-              >Find what&#8217;s slowing you down <span aria-hidden="true">&darr;</span></a
+            <a class="btn primary" href="#featured" data-hero-primary
+              >See the work <span aria-hidden="true">&darr;</span></a
             >
             <button type="button" class="btn" data-book data-from="hero">Book a call</button>
           </div>
@@ -93,20 +94,57 @@
         <div class="hero-rail">
           <div class="wrap">
             <div class="rail-systems" id="rail"></div>
-            <a class="scroll-cue" href="#company"><i></i>SCROLL</a>
+            <a class="scroll-cue" href="#featured"><i></i>SCROLL</a>
           </div>
         </div>
       </section>
 
-            <section class="sec" id="company">
-        <div class="wrap statement">
-          <div class="eyebrow" data-reveal>What we do</div>
-          <p class="display statement-line" id="statement-line" data-reveal="2"></p>
-          <div class="statement-grid">
-            <p class="lede" id="statement-body" data-reveal="3"></p>
-            <div class="facts" id="facts" data-reveal="3"></div>
+            <section class="sec feat-sec" id="featured" aria-labelledby="feat-title">
+        <div class="wrap">
+          <div class="feat-head" data-reveal>
+            <div class="eyebrow"><span class="dot"></span>Featured work &#183; live now</div>
+            <h2 class="display h2" id="feat-title">From first look<br />to booked job.</h2>
           </div>
-          <p class="muted" id="statement-who" data-reveal="4"></p>
+          <div class="feat-pick" id="feat-pick" role="group" aria-label="Choose a project" data-reveal="2"></div>
+          <div class="feat" id="feat" data-reveal="2"></div>
+        </div>
+      </section>
+
+            <section class="sec showcase" id="work">
+        <div class="wrap">
+          <div class="sec-head center" data-reveal>
+            <div class="eyebrow">Our work</div>
+            <h2 class="display h2">Live right now.</h2>
+            <p class="lede">
+              Real businesses on sites and systems we built. Every one is live: watch it move,
+              open it right here on desktop or phone, or visit it.
+            </p>
+          </div>
+          <div class="live-grid" id="live-grid"></div>
+          <h3 class="show-sub">Open the work</h3>
+          <p class="show-note">Websites and software you can click through, running inside this page.</p>
+          <div class="demo-grid" id="demo-grid"></div>
+        </div>
+      </section>
+
+            <section class="sec studio-sec" id="studio" aria-labelledby="studio-title">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <div class="eyebrow">The studio</div>
+            <h2 class="display h2" id="studio-title">Four teams.<br />One system.</h2>
+            <p class="lede">
+              Every project moves through the same studio. Each team owns its part, and the log
+              shows the work as it ships, with dates.
+            </p>
+          </div>
+          <div class="teams" id="teams" data-reveal="2"></div>
+          <div class="studio-log" data-reveal>
+            <div class="log-head">
+              <h3>Studio log</h3>
+              <div class="log-filter" id="log-filter" role="group" aria-label="Filter the log"></div>
+            </div>
+            <ol class="log" id="log"></ol>
+          </div>
         </div>
       </section>
 
@@ -166,117 +204,6 @@
           <div class="explorer" id="explorer" data-reveal="2">
             <div class="ex-tabs" id="ex-tabs" role="tablist" aria-label="Systems"></div>
             <div class="ex-panel" id="ex-panel" role="tabpanel" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-            <section class="sec showcase" id="work">
-        <div class="wrap">
-          <div class="sec-head center" data-reveal>
-            <div class="eyebrow">Our work</div>
-            <h2 class="display h2">See it running.</h2>
-            <p class="lede">
-              Real businesses, running on systems we built. Tap a logo to watch the project come
-              together.
-            </p>
-          </div>
-          <div class="brand-wall" id="brand-wall"></div>
-
-          <div class="show-tabs-row">
-            <div class="toggle show-tabs" id="show-tabs" role="tablist" aria-label="Our work">
-              <span class="thumb"></span>
-              <button
-                type="button"
-                role="tab"
-                id="tab-built"
-                data-tab="built"
-                aria-controls="show-built"
-                aria-selected="true"
-              >
-                What we&rsquo;ve built
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="tab-building"
-                data-tab="building"
-                aria-controls="show-building"
-                aria-selected="false"
-                tabindex="-1"
-              >
-                What we&rsquo;re building
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="tab-how"
-                data-tab="how"
-                aria-controls="show-how"
-                aria-selected="false"
-                tabindex="-1"
-              >
-                How it works
-              </button>
-            </div>
-          </div>
-
-          <div class="show-panel" id="show-built" role="tabpanel" aria-labelledby="tab-built">
-            <div class="proj-grid" id="proj-built"></div>
-            <h3 class="show-sub">Live demos</h3>
-            <div class="demo-grid" id="demo-grid"></div>
-          </div>
-          <div
-            class="show-panel"
-            id="show-building"
-            role="tabpanel"
-            aria-labelledby="tab-building"
-            hidden
-          >
-            <p class="show-note">
-              Projects in progress right now. Follow the builds as they happen in the
-              <a class="link" href="#community">Community build log</a>.
-            </p>
-            <div class="proj-grid" id="proj-building"></div>
-          </div>
-          <div class="show-panel" id="show-how" role="tabpanel" aria-labelledby="tab-how" hidden>
-            <div class="how-grid">
-              <article class="how-card">
-                <span class="eyebrow">01 &#183; Follow one lead</span>
-                <h3>Watch a missed call become a booked job.</h3>
-                <p>
-                  The scroll walkthrough shows each step: the reply, the customer record, the
-                  handoff and what the owner sees.
-                </p>
-                <button type="button" class="btn primary" data-how="any">
-                  Start the walkthrough
-                </button>
-              </article>
-              <article class="how-card">
-                <span class="eyebrow">02 &#183; The systems behind our clients</span>
-                <h3>Same systems, shown step by step.</h3>
-                <p>
-                  Each walkthrough uses an illustrative business, so you can see how the system
-                  works without anyone&rsquo;s private data.
-                </p>
-                <div class="how-links">
-                  <button type="button" class="link" data-how="response">
-                    Fast response, like Divine Detailing &#8594;
-                  </button>
-                  <button type="button" class="link" data-how="ops">
-                    Jobs and operations, like Wreck &amp; Refine &#8594;
-                  </button>
-                  <button type="button" class="link" data-how="brand">
-                    Brand and website, like Veterans Funeral Care &#8594;
-                  </button>
-                </div>
-              </article>
-              <article class="how-card">
-                <span class="eyebrow">03 &#183; Watch us build</span>
-                <h3>See what&rsquo;s on the bench this week.</h3>
-                <p>Builds, launches and lessons from real projects, posted as they happen.</p>
-                <a class="btn" href="#community">Open the build log</a>
-              </article>
-            </div>
           </div>
         </div>
       </section>
@@ -358,24 +285,42 @@
         </div>
       </section>
 
-            <section class="sec" id="community">
-        <div class="wrap community2">
-          <div class="c-copy" data-reveal>
-            <div class="eyebrow">System-Based Business Community</div>
-            <h2 class="display h2">See what we&rsquo;re building.</h2>
+            <section class="sec luke-sec" id="luke" aria-labelledby="luke-title">
+        <div class="wrap luke">
+          <figure class="luke-photo" id="portrait" data-reveal>
+            <span class="luke-mono" aria-hidden="true">LM</span>
+          </figure>
+          <div class="luke-copy" data-reveal="2">
+            <div class="eyebrow">Luke Meeson &#183; Founder</div>
+            <h2 class="display h2" id="luke-title">Who calls them back?</h2>
             <p class="lede">
-              Follow the work behind System-Based, learn what works and connect with owners and
-              operators improving how their businesses run.
+              On a painting crew, I could be halfway through a door when the phone rang. I knew
+              why a call went unanswered. What I wanted to know was who would remember to call
+              back.
             </p>
-            <div class="c-example" id="community-example"></div>
-            <div class="hero-ctas" id="community-cta"></div>
-            <p class="muted c-status" id="community-status"></p>
+            <p>
+              That&rsquo;s where I start with you. We take one real inquiry and follow it until
+              someone books, passes or needs another conversation. Then we build the system, so
+              it never depends on someone remembering.
+            </p>
+            <ul class="values">
+              <li><strong>Faith first.</strong> It shapes how I treat people and their money.</li>
+              <li><strong>Straight answers.</strong> The cost in writing, and what you can skip.</li>
+              <li><strong>Ownership.</strong> I answer for what we build, after launch too.</li>
+              <li>
+                <strong>You keep the keys.</strong> I show you how to run everything we hand over.
+              </li>
+            </ul>
+            <p class="cred">
+              <span>Education</span>Business Operations certificate &#183; Eastern Florida State College
+            </p>
+            <div class="hero-ctas">
+              <button type="button" class="btn primary" data-book data-from="luke">
+                Talk with me
+              </button>
+              <a class="btn" href="#studio">How the studio works</a>
+            </div>
           </div>
-          <div class="c-gateway" id="community-gateway" aria-hidden="true"></div>
-        </div>
-        <div class="wrap">
-          <div class="c-areas" id="community-areas" data-reveal></div>
-          <ol class="c-path" id="community-path" aria-label="Community path" data-reveal></ol>
         </div>
       </section>
 
@@ -463,13 +408,16 @@
       <div class="wrap">
         <a class="lockup" href="#top" aria-label="System-Based home" data-logo="tagline"></a>
         <nav aria-label="Footer">
-          <a href="#systems">Systems</a>
-          <a href="#how">How it works</a>
           <a href="#work">Work</a>
+          <a href="#studio">Studio</a>
+          <a href="#systems">Systems</a>
           <a href="#packages">Packages</a>
-          <a href="#projects">Projects</a>
-          <a href="#community">Community</a>
+          <a href="#luke">About</a>
           <a href="#faq">FAQ</a>
+        </nav>
+        <nav class="legal-links" aria-label="Legal">
+          <a href="#privacy" data-legal="privacy">Privacy policy</a>
+          <a href="#sms-terms" data-legal="sms">SMS terms</a>
         </nav>
         <small>&copy; <span id="year"></span> System-Based. Systems over luck.</small>
       </div>
@@ -477,35 +425,30 @@
 
         <button type="button" class="scope-bar" id="scope-bar" hidden></button>
 
-        <div class="gateway-fx" id="gateway-fx" hidden aria-hidden="true"></div>
-    <div
-      class="invite"
-      id="invite"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="invite-title"
-      hidden
-    >
-      <div class="invite-backdrop"></div>
-      <div class="invite-panel">
-        <button type="button" class="invite-x" data-invite-x aria-label="Close">&#10005;</button>
-        <div class="invite-body"></div>
-      </div>
-    </div>
-
         <div class="demo" id="demo" role="dialog" aria-modal="true" aria-labelledby="demo-title" hidden>
       <div class="demo-top">
         <div class="demo-head">
-          <span class="eyebrow">Live demo</span>
+          <span class="eyebrow" id="demo-kind">Live demo</span>
           <strong id="demo-title"></strong>
           <small id="demo-note"></small>
+        </div>
+        <div class="demo-tools">
+          <div class="demo-device" id="demo-device" role="group" aria-label="Screen size">
+            <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+          </div>
+          <a class="btn sm" id="demo-open" target="_blank" rel="noopener" hidden>Open site &#8599;</a>
         </div>
         <button type="button" class="film-x" id="demo-close" aria-label="Close the demo">
           &#10005;
         </button>
       </div>
-      <div class="demo-frame">
+      <div class="demo-frame" id="demo-frame">
         <p class="demo-loading" id="demo-loading">Loading&hellip;</p>
+        <p class="demo-slow" id="demo-slow" hidden>
+          Taking a while?
+          <a id="demo-slow-link" target="_blank" rel="noopener">Open it in a new tab &#8599;</a>
+        </p>
         <iframe
           id="demo-iframe"
           title="Live demo"
@@ -607,4 +550,4 @@
     }
   })();
 </script>
-<script type="module" crossorigin src="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@a1543211259db234a77d363e108cfc92753fee60/assets/site-C3Iqvxl2.js"></script>
+<script type="module" crossorigin src="https://cdn.jsdelivr.net/gh/OWNER/REPO@COMMIT/ghl/drop/assets/site-YTgFWeH_.js"></script>

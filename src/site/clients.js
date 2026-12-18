@@ -17,6 +17,10 @@
  *   scenario   which "How it works" walkthrough matches this project
  *   app        optional software chapter in the film: { label, host, views }
  *   demo       optional live demo opened on the site: { title, src (an .html?url import), note }
+ *   url        the live site, shown inside the page ("Live view") and linked
+ *   walk       real screen recordings of the live site: { d, m, dPoster, mPoster } (desktop / phone)
+ *   teams      the studio teams on the project (see src/site/studio.js)
+ *   featured   shown first, in the featured reel at the top of the page
  */
 import divineLogo from './media/clients/divine-logo.webp'
 import wreckWordmark from './media/clients/wreck-wordmark.webp'
@@ -69,7 +73,70 @@ import guestnestD3 from './media/clients/guestnest-d3.webp'
 import guestnestM0 from './media/clients/guestnest-m0.webp'
 import guestnestM1 from './media/clients/guestnest-m1.webp'
 
+import spartanLogo from './media/clients/spartan-logo.webp'
+import literallyLogo from './media/clients/literally-logo.webp'
+import veteransSite from './media/demos/veterans-website.html?url'
+import licoLab from './media/demos/lico-launch-lab.html?url'
+
+import spartanWalkD from './media/walk/spartan-d.mp4'
+import spartanWalkM from './media/walk/spartan-m.mp4'
+import spartanPosterD from './media/walk/spartan-d.webp'
+import spartanPosterM from './media/walk/spartan-m.webp'
+import divineWalkD from './media/walk/divine-d.mp4'
+import divineWalkM from './media/walk/divine-m.mp4'
+import divinePosterD from './media/walk/divine-d.webp'
+import divinePosterM from './media/walk/divine-m.webp'
+import wreckWalkD from './media/walk/wreck-d.mp4'
+import wreckWalkM from './media/walk/wreck-m.mp4'
+import wreckPosterD from './media/walk/wreck-d.webp'
+import wreckPosterM from './media/walk/wreck-m.webp'
+import literallyWalkD from './media/walk/literally-d.mp4'
+import literallyWalkM from './media/walk/literally-m.mp4'
+import literallyPosterD from './media/walk/literally-d.webp'
+import literallyPosterM from './media/walk/literally-m.webp'
+import faithWalkD from './media/walk/faith-d.mp4'
+import faithWalkM from './media/walk/faith-m.mp4'
+import faithPosterD from './media/walk/faith-d.webp'
+import faithPosterM from './media/walk/faith-m.webp'
+import cayenaWalkD from './media/walk/cayena-d.mp4'
+import cayenaWalkM from './media/walk/cayena-m.mp4'
+import cayenaPosterD from './media/walk/cayena-d.webp'
+import cayenaPosterM from './media/walk/cayena-m.webp'
+import guestnestWalkD from './media/walk/guestnest-d.mp4'
+import guestnestWalkM from './media/walk/guestnest-m.mp4'
+import guestnestPosterD from './media/walk/guestnest-d.webp'
+import guestnestPosterM from './media/walk/guestnest-m.webp'
+
+const walk = (d, m, dPoster, mPoster) => ({ d, m, dPoster, mPoster })
+
 export const CLIENTS = [
+  {
+    id: 'spartan',
+    published: true,
+    featured: true,
+    stage: 'built',
+    status: 'Live',
+    name: 'Spartan Mobile Detailing',
+    place: 'Gainesville, FL',
+    industry: 'Mobile detailing: cars, RVs, boats & aircraft',
+    summary:
+      'A 33-page website built around a cinematic film of real Spartan jobs, with a quote form that saves the lead the moment they give their details.',
+    built: [
+      'Home film of real Spartan jobs that resolves into the logo and a quote form',
+      '33 pages: 11 services, 15 city pages and the hubs around them',
+      'Quote forms that save the lead at step one, then finish the quote',
+      'Vehicle picker: cars, RVs, boats, aircraft and fleet each get their own path',
+      'Local SEO on every page: titles, schema, map and Google reviews',
+    ],
+    systems: ['BB', 'CR'],
+    theme: { bg: '#05080d', ink: '#eef4fa', accent: '#1ea7ff', light: false },
+    logo: { src: spartanLogo },
+    url: 'https://spartandetailingfl.com/',
+    walk: walk(spartanWalkD, spartanWalkM, spartanPosterD, spartanPosterM),
+    teams: ['design', 'integration'],
+    links: [{ label: 'Visit the live site', url: 'https://spartandetailingfl.com/' }],
+    scenario: 'response',
+  },
   {
     id: 'divine',
     published: true,
@@ -118,6 +185,10 @@ export const CLIENTS = [
         { label: 'Leads', points: [7, 6, 5, 3, 5] },
       ],
     },
+    url: 'https://divinedetailingestimate.com/',
+    walk: walk(divineWalkD, divineWalkM, divinePosterD, divinePosterM),
+    teams: ['design', 'integration', 'growth'],
+    featured: true,
     links: [{ label: 'Visit the live site', url: 'https://divinedetailingestimate.com/' }],
     scenario: 'response',
   },
@@ -152,10 +223,37 @@ export const CLIENTS = [
       { img: wreckM0, cap: 'Built for the phone first' },
       { img: wreckM1, cap: 'Before and after, swipe by swipe' },
     ],
+    url: 'https://wreckandrefinelandscaping.com/',
+    walk: walk(wreckWalkD, wreckWalkM, wreckPosterD, wreckPosterM),
+    teams: ['design', 'integration'],
     links: [
       { label: 'Visit the live site', url: 'https://wreckandrefinelandscaping.com/estimate' },
     ],
     scenario: 'ops',
+  },
+  {
+    id: 'literally',
+    published: true,
+    stage: 'built',
+    status: 'Live',
+    name: 'Literally Painting',
+    place: 'Melbourne & Palm Bay, FL',
+    industry: 'Interior & exterior painting',
+    summary:
+      'A painting website that puts the estimate form on the first screen and lets real before-and-after interiors do the selling.',
+    built: [
+      'Website with the estimate form on the first screen',
+      'Drag-to-compare before-and-after projects',
+      'Estimate requests straight into GoHighLevel',
+    ],
+    systems: ['BB', 'CR'],
+    theme: { bg: '#04050b', ink: '#eef0ff', accent: '#6b5cff', light: false },
+    logo: { src: literallyLogo },
+    url: 'https://literallypainting.com/',
+    walk: walk(literallyWalkD, literallyWalkM, literallyPosterD, literallyPosterM),
+    teams: ['design', 'integration'],
+    links: [{ label: 'Visit the live site', url: 'https://literallypainting.com/' }],
+    scenario: 'response',
   },
   {
     id: 'veterans',
@@ -186,6 +284,12 @@ export const CLIENTS = [
       { img: veteransM0, cap: 'Calm and readable on any phone' },
       { img: veteransM1, cap: 'Military honors, explained plainly' },
     ],
+    demo: {
+      title: 'Veterans Funeral Care website',
+      src: veteransSite,
+      note: 'The full website, running here as a working copy.',
+    },
+    teams: ['design', 'integration'],
     links: [],
     scenario: 'brand',
   },
@@ -235,6 +339,7 @@ export const CLIENTS = [
       src: rocDesigner,
       note: 'A working copy. Nothing you enter is sent to ROC or saved.',
     },
+    teams: ['design', 'integration'],
     links: [],
     scenario: 'brand',
   },
@@ -268,14 +373,17 @@ export const CLIENTS = [
       { img: guestnestM0, cap: 'Built for owners checking in from anywhere' },
       { img: guestnestM1, cap: 'Photos and updates with every visit' },
     ],
-    links: [],
+    url: 'https://machoneautomotive.us/',
+    walk: walk(guestnestWalkD, guestnestWalkM, guestnestPosterD, guestnestPosterM),
+    teams: ['vision', 'design'],
+    links: [{ label: 'Visit the live site', url: 'https://machoneautomotive.us/' }],
     scenario: 'brand',
   },
   {
     id: 'cayena',
     published: true,
-    stage: 'building',
-    status: 'Coming soon',
+    stage: 'built',
+    status: 'Live · opening soon',
     name: 'Cayena Food Garden',
     place: 'Eau Gallie Arts District, Melbourne, FL',
     industry: 'Restaurant',
@@ -300,22 +408,61 @@ export const CLIENTS = [
       { img: cayenaM0, cap: 'The same experience on a phone' },
       { img: cayenaM1, cap: 'Get your seat: the guest list in a few taps' },
     ],
+    url: 'https://www.cayenafoodgarden.com/home',
+    walk: walk(cayenaWalkD, cayenaWalkM, cayenaPosterD, cayenaPosterM),
+    teams: ['vision', 'design', 'integration'],
     links: [{ label: 'Visit the live site', url: 'https://www.cayenafoodgarden.com/home' }],
     scenario: 'brand',
   },
   {
     id: 'faith',
     published: true,
-    stage: 'building',
-    status: 'Launching December',
+    stage: 'built',
+    status: 'Live · Drop 01',
     name: 'Faith Found',
     place: '',
-    industry: 'Product launch',
-    summary: 'Product development, brand and website, with intake and operations ready for launch.',
-    built: ['Product development', 'Website and brand', 'Intake and business operations'],
+    industry: 'Faith apparel brand',
+    summary:
+      'A faith apparel brand taken from product to launch: the pieces, the brand, the store and the countdown to the first drop.',
+    built: [
+      'Product development on the real pieces',
+      'Brand: Mind · Body · Spirit',
+      'Store and drop countdown',
+      'Early-access list and the operations behind the drop',
+    ],
     systems: ['BB', 'CR', 'AO'],
     theme: { bg: '#0e0c10', ink: '#f3eee6', accent: '#c9a56a', light: false },
-    wordmark: { top: 'Faith Found', sub: 'Launching December' },
+    wordmark: { top: 'Faith Found', sub: 'Mind · Body · Spirit' },
+    url: 'https://faithfound.us/',
+    walk: walk(faithWalkD, faithWalkM, faithPosterD, faithPosterM),
+    teams: ['vision', 'design', 'integration'],
+    links: [{ label: 'Visit the live site', url: 'https://faithfound.us/' }],
+  },
+  {
+    id: 'lico',
+    published: true,
+    stage: 'building',
+    status: 'Launch Lab · Drop 001',
+    name: 'Lock In or Clock Out',
+    place: '',
+    industry: 'Training apparel brand',
+    summary:
+      'A training-wear brand in its launch lab: the customer route, the shirt, a test store, the numbers that decide each step and a dated plan to open Drop 001.',
+    built: [
+      'Brand rule and three brand directions',
+      '60 shirt concepts on mockups',
+      'Test store to click through before any inventory',
+      'Launch numbers and a dated plan for Drop 001',
+    ],
+    systems: ['BB', 'AO'],
+    theme: { bg: '#0b0b0a', ink: '#f1ede4', accent: '#e8672a', light: false },
+    wordmark: { top: 'Lock In or Clock Out', sub: 'Launch Lab' },
+    demo: {
+      title: 'LICO Launch Lab',
+      src: licoLab,
+      note: 'The working plan for Drop 001. Names, prices and dates are working assumptions.',
+    },
+    teams: ['vision', 'design'],
     links: [],
   },
   {

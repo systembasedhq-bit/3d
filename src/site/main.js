@@ -1,6 +1,6 @@
 /*
  * System-Based website: boots every section and routes shared clicks.
- * The new walkthrough, diagnostic, community and inquiry live in ./experience/.
+ * The walkthrough, diagnostic, showcase, studio and inquiry live in ./experience/.
  * Services, packages and prices come only from src/catalog/catalog.js.
  */
 import '@fontsource/michroma/400.css'
@@ -24,7 +24,7 @@ import {
   servicesOf,
   recommend,
 } from '../catalog/catalog.js'
-import { STATEMENT, SYSTEM_LINES, PACKAGE_FIT, FAQ } from './content.js'
+import { SYSTEM_LINES, PACKAGE_FIT, FAQ } from './content.js'
 import { WORK } from './work.js'
 import { createShowcase } from './experience/showcase.js'
 import { webglAvailable, createHero } from './scenes.js'
@@ -33,11 +33,10 @@ import { getScope, setScope, onScope, toggleService } from './experience/scope-s
 import { track } from './experience/analytics.js'
 import { createDiagnostic } from './experience/diagnostic.js'
 import { createStory } from './experience/story.js'
-import { createCommunity } from './experience/community.js'
+import { createStudio } from './experience/studio.js'
+import { LEGAL } from './legal.js'
 import { createInquiry } from './experience/inquiry.js'
 import avatarImg from './media/avatar.jpg'
-import heroImg from './media/hero.jpg'
-import storyImg from './media/build-story.jpg'
 
 const pkgById = (id) => PACKAGES.find((p) => p.id === id)
 const GL = webglAvailable()
@@ -110,7 +109,7 @@ const spy = new IntersectionObserver(
     }),
   { rootMargin: '-45% 0px -50% 0px' },
 )
-;['systems', 'how', 'work', 'packages', 'projects', 'community'].forEach((id) =>
+;['work', 'studio', 'systems', 'how', 'packages', 'luke'].forEach((id) =>
   spy.observe(document.getElementById(id)),
 )
 
@@ -173,24 +172,25 @@ $('#rail').innerHTML = SYSTEMS.map(
 /* ================================================================== */
 /* What we do                                                          */
 /* ================================================================== */
-$('#statement-line').textContent = STATEMENT.line
-$('#statement-body').textContent = STATEMENT.body
-$('#statement-who').textContent = STATEMENT.who
-$('#facts').innerHTML = STATEMENT.facts
-  .map(
-    (f) =>
-      `<div class="fact"><strong class="chrome">${esc(f.k)}</strong><span>${esc(f.v)}</span></div>`,
-  )
-  .join('')
+createStudio()
+
+/* ---------- Founder portrait: set PORTRAIT_URL in window.SB_CONFIG once the photo is ready */
+if (CONFIG.PORTRAIT_URL) {
+  const pic = new Image()
+  pic.alt = 'Luke Meeson, founder of System-Based'
+  pic.decoding = 'async'
+  pic.onload = () => {
+    const box = $('#portrait')
+    box.replaceChildren(pic)
+    box.classList.add('has-photo')
+  }
+  pic.src = CONFIG.PORTRAIT_URL
+}
 
 /* ================================================================== */
-/* Diagnostic → walkthrough → community invite                         */
+/* Diagnostic → walkthrough                                            */
 /* ================================================================== */
 const inquiry = createInquiry()
-const community = createCommunity({
-  media: { identity: heroImg, story: storyImg },
-  isInquiryBusy: inquiry.busy,
-})
 const showRecommendation = (sc) => {
   if (sc.recommend.packageId) focusPackage(sc.recommend.packageId)
   else scrollToId('projects')
@@ -200,7 +200,6 @@ createDiagnostic({
     showRecommendation({ recommend: { packageId: getScope().recommendedPackageId } }),
 })
 createStory({
-  onBeat: (beat, sc, sequential) => sequential && community.maybeInvite(beat),
   onChoose: showRecommendation,
 })
 
@@ -649,7 +648,7 @@ function openWork(i, ev) {
           <p class="lede">${esc(w.about)}</p>
           <div class="sh-ctas" style="margin-top:10px">
             ${links.map((l, j) => `<a class="btn ${j ? '' : 'primary'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
-            ${w.status === 'soon' ? '<button type="button" class="btn primary" data-community-invite="work">Follow the build</button>' : ''}
+            ${w.status === 'soon' ? '<button type="button" class="btn primary" data-book data-from="work">Ask about this build</button>' : ''}
           </div>
         </div>
         <div>${blocks}</div>
@@ -672,6 +671,12 @@ body.addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   const t = e.target
   if (t.closest('[data-hero-primary]')) track('sb_hero_primary_click')
+  const legal = t.closest('[data-legal]')
+  if (legal && LEGAL[legal.dataset.legal]) {
+    e.preventDefault()
+    setMenu(false)
+    return openSheet(LEGAL[legal.dataset.legal](), e)
+  }
   const book = t.closest('[data-book]')
   if (book && !book.disabled) {
     e.preventDefault()
@@ -714,3 +719,11 @@ document.addEventListener('click', (e) => {
     if (on) track('sb_service_added', { service: add.dataset.add })
   }
 })
+
+/* ---------- Direct links to the legal pages (carrier reviewers use these) ---------- */
+function openLegalFromHash() {
+  const id = { '#privacy': 'privacy', '#sms-terms': 'sms', '#sms': 'sms' }[location.hash]
+  if (id) openSheet(LEGAL[id]())
+}
+addEventListener('hashchange', openLegalFromHash)
+openLegalFromHash()

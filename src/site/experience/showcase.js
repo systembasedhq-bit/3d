@@ -1,7 +1,9 @@
 /*
  * Work & Systems Showcase
- *   - a cinematic logo wall: every client logo "loads" on its own brand stage
- *   - three views: Built (finished), Building (in progress), How it works
+ *   - featured reel: real recordings of the featured live sites, desktop and phone
+ *   - live right now: every live site, moving, with "Open it live" (the real site, framed
+ *     in this page on desktop or phone size)
+ *   - open the work: websites and software running inside the page (sandboxed)
  *   - a full-screen project film per client:
  *       1. logo reveal on the client's colours
  *       2. the website, from four camera viewpoints
@@ -11,11 +13,12 @@
  * Everything shown comes from src/site/clients.js. Results only appear when real
  * numbers with a source and period are recorded there.
  */
-import { $, $$, esc, safeUrl, REDUCED, FINE_POINTER, scrollToId } from './util.js'
+import { $, $$, esc, safeUrl, REDUCED, scrollToId } from './util.js'
 import { published as CLIENTS, client as clientById } from '../clients.js'
 import { SYSTEMS } from '../../catalog/catalog.js'
 import { setScope } from './scope-store.js'
 import { track } from './analytics.js'
+import { TEAMS } from '../studio.js'
 
 const sysName = (code) => SYSTEMS.find((s) => s.code === code)?.name || code
 const themeVars = (c) => `--c-bg:${c.theme.bg};--c-ink:${c.theme.ink};--c-accent:${c.theme.accent}`
@@ -86,139 +89,144 @@ function resultsHTML(r) {
 
 /* ================================================================== */
 export function createShowcase() {
-  const built = CLIENTS.filter((c) => c.stage === 'built')
-  const building = CLIENTS.filter((c) => c.stage === 'building')
-
-  /* ---------- logo wall ---------- */
-  const wall = $('#brand-wall')
-  wall.innerHTML = CLIENTS.map(
-    (
-      c,
-      i,
-    ) => `<button type="button" class="bw-tile${c.theme.light ? ' light' : ''}" style="${themeVars(c)};--i:${i}" ${
-      hasFilm(c) ? `data-film="${c.id}"` : `data-show="${c.stage}" data-focus="${c.id}"`
-    } aria-label="${esc(c.name)}: ${hasFilm(c) ? 'watch the project' : esc(c.status)}">
-      <span class="bw-stage">${logoArt(c)}<span class="bw-sheen" aria-hidden="true"></span></span>
-      <span class="bw-cap"><strong>${esc(c.name)}</strong><span>${esc(c.status)}${c.place ? ' · ' + esc(c.place.split(',').slice(-2).join(',').trim()) : ''}</span></span>
-      <span class="bw-load" aria-hidden="true"></span>
-    </button>`,
-  ).join('')
-  const lightUp = () => wall.classList.add('lit')
-  if (REDUCED || !('IntersectionObserver' in window)) lightUp()
-  else {
+  /* ---------- moving previews: play only while on screen ---------- */
+  const playWhenVisible = (root) => {
+    const vids = $$('video[data-autoplay]', root)
+    if (REDUCED) return vids.forEach((v) => v.removeAttribute('autoplay'))
+    if (!('IntersectionObserver' in window)) return vids.forEach((v) => v.play().catch(() => {}))
     const io = new IntersectionObserver(
-      (es) => {
-        if (es.some((e) => e.isIntersecting)) {
-          lightUp()
-          io.disconnect()
-        }
-      },
-      { threshold: 0.25 },
+      (es) =>
+        es.forEach((e) => {
+          const v = e.target
+          if (e.isIntersecting) {
+            if (!v.src && v.dataset.src) v.src = v.dataset.src
+            v.play().catch(() => {})
+          } else v.pause()
+        }),
+      { rootMargin: '120px 0px', threshold: 0.15 },
     )
-    io.observe(wall)
+    vids.forEach((v) => io.observe(v))
   }
-  if (FINE_POINTER && !REDUCED) {
-    const reset = (t) => {
-      t.style.removeProperty('--rx')
-      t.style.removeProperty('--ry')
-    }
-    wall.addEventListener('pointermove', (e) => {
-      const t = e.target.closest('.bw-tile')
-      $$('.bw-tile', wall).forEach((x) => x !== t && reset(x))
-      if (!t) return
-      const r = t.getBoundingClientRect()
-      t.style.setProperty('--rx', ((e.clientY - r.top) / r.height - 0.5) * -10 + 'deg')
-      t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 12 + 'deg')
-    })
-    wall.addEventListener('pointerleave', () => $$('.bw-tile', wall).forEach(reset))
-  }
+  const walkVideo = (c, m, cls = '') =>
+    `<video class="${cls}" data-autoplay data-src="${m === 'm' ? c.walk.m : c.walk.d}" poster="${m === 'm' ? c.walk.mPoster : c.walk.dPoster}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`
 
-  /* ---------- project cards ---------- */
-  const card = (
-    c,
-  ) => `<article class="proj${c.theme.light ? ' light' : ''}" id="proj-${c.id}" style="${themeVars(c)}">
-    <div class="proj-stage">
-      ${
-        hasFilm(c)
-          ? `<button type="button" class="proj-shot" data-film="${c.id}" aria-label="Watch the ${esc(c.name)} project">
-              <span class="proj-browser"><span class="proj-chrome"><i></i><i></i><i></i><em>${esc(host(c.links?.[0]?.url || '') || c.name)}</em></span><img src="${c.views[0].img}" alt="" loading="lazy" decoding="async" /></span>
-              <span class="proj-phone"><img src="${c.phone[0].img}" alt="" loading="lazy" decoding="async" /></span>
-              <span class="proj-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>`
-          : `<div class="proj-word">${logoArt(c, { big: true })}</div>`
-      }
-      ${hasFilm(c) ? `<span class="proj-logo">${logoArt(c)}</span>` : ''}
-    </div>
-    <div class="proj-info">
-      <div class="proj-meta"><span class="pill ${c.stage === 'built' ? 'live' : 'soon'}">${esc(c.status)}</span><span>${esc(c.industry)}${c.place ? ' · ' + esc(c.place) : ''}</span></div>
-      <h3>${esc(c.name)}</h3>
-      <p>${esc(c.summary)}</p>
-      <ul class="proj-built">${c.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-      <div class="sys-chips">${c.systems.map((s) => `<span>${esc(sysName(s))}</span>`).join('<i>+</i>')}</div>
-      ${
-        c.results
-          ? `<div class="proj-res"><strong>${c.results.kpis.find((k) => /lead/i.test(k.label))?.value ?? ''}</strong> ${esc(
-              c.results.kpis.find((k) => /lead/i.test(k.label))?.label || '',
-            )} from ${esc(c.results.title)} · ${esc(c.results.period)}</div>`
-          : ''
-      }
-      <div class="proj-actions">
-        ${hasFilm(c) ? `<button type="button" class="btn primary" data-film="${c.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the build</button>` : ''}
-        ${(c.links || [])
-          .filter((l) => safeUrl(l.url))
-          .map(
-            (l) =>
-              `<a class="link" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`,
-          )
-          .join('')}
+  /* ---------- featured reel: the first projects, desktop and phone ---------- */
+  const featured = CLIENTS.filter((c) => c.featured && c.walk)
+  const feat = $('#feat')
+  const pick = $('#feat-pick')
+  let fi = 0
+  let fm = matchMedia('(max-width: 760px)').matches ? 'm' : 'd'
+  if (feat && featured.length) {
+    pick.innerHTML = featured
+      .map(
+        (c, i) =>
+          `<button type="button" class="fp-btn${c.theme.light ? ' light' : ''}" data-feat="${i}" aria-pressed="${i === 0}" style="${themeVars(c)}">
+            <span class="fp-logo">${logoArt(c)}</span><span class="fp-name">${esc(c.name)}</span><span class="fp-place">${esc(c.place)}</span>
+          </button>`,
+      )
+      .join('')
+    feat.innerHTML = `<div class="feat-stage">
+        <div class="feat-screen" data-mode="d">
+          <div class="fw-chrome"><i></i><i></i><i></i><em id="feat-host"></em></div>
+          <video id="feat-video" muted loop playsinline preload="metadata" aria-label=""></video>
+        </div>
+        <div class="feat-modes" role="group" aria-label="Screen size">
+          <button type="button" data-feat-mode="d" aria-pressed="true">Desktop</button>
+          <button type="button" data-feat-mode="m" aria-pressed="false">Phone</button>
+        </div>
       </div>
-    </div>
-  </article>`
-  $('#proj-built').innerHTML = built.map(card).join('')
-  $('#proj-building').innerHTML = building.map(card).join('')
-
-  /* ---------- tabs ---------- */
-  const tabs = $('#show-tabs')
-  const setTab = (id, focus) => {
-    $$('[role=tab]', tabs).forEach((t) => {
-      const on = t.dataset.tab === id
-      t.setAttribute('aria-selected', on)
-      t.tabIndex = on ? 0 : -1
-      if (on && focus) t.focus()
-      $('#' + t.getAttribute('aria-controls')).hidden = !on
+      <div class="feat-info" aria-live="polite">
+        <div class="proj-meta"><span class="pill live" id="feat-status"></span><span id="feat-ind"></span></div>
+        <h3 id="feat-name"></h3>
+        <p id="feat-sum"></p>
+        <ul class="proj-built" id="feat-built"></ul>
+        <div class="feat-teams" id="feat-teams"></div>
+        <div class="proj-actions">
+          <button type="button" class="btn primary" id="feat-live">Open it live</button>
+          <button type="button" class="btn" id="feat-film">Watch the build</button>
+          <a class="link" id="feat-visit" target="_blank" rel="noopener">Visit the site ↗</a>
+        </div>
+        <p class="feat-note">A real recording of the live site. Nothing staged.</p>
+      </div>`
+    const v = $('#feat-video')
+    const showFeat = (play) => {
+      const c = featured[fi]
+      $$('[data-feat]', pick).forEach((b, i) => b.setAttribute('aria-pressed', i === fi))
+      $$('[data-feat-mode]', feat).forEach((b) => b.setAttribute('aria-pressed', b.dataset.featMode === fm))
+      feat.setAttribute('style', themeVars(c))
+      feat.classList.toggle('light', !!c.theme.light)
+      $('.feat-screen', feat).dataset.mode = fm
+      $('#feat-host').textContent = host(c.url)
+      $('#feat-status').textContent = c.status
+      $('#feat-ind').textContent = `${c.industry} · ${c.place}`
+      $('#feat-name').textContent = c.name
+      $('#feat-sum').textContent = c.summary
+      $('#feat-built').innerHTML = c.built.slice(0, 4).map((b) => `<li>${esc(b)}</li>`).join('')
+      $('#feat-teams').innerHTML = (c.teams || [])
+        .map((id) => TEAMS.find((t) => t.id === id))
+        .filter(Boolean)
+        .map((t) => `<a href="#studio" class="team-chip" data-team-link="${t.id}">${esc(t.name)}</a>`)
+        .join('')
+      $('#feat-live').dataset.live = c.id
+      $('#feat-film').dataset.film = c.id
+      $('#feat-film').hidden = !hasFilm(c)
+      $('#feat-visit').href = c.url
+      v.poster = fm === 'm' ? c.walk.mPoster : c.walk.dPoster
+      v.src = fm === 'm' ? c.walk.m : c.walk.d
+      v.setAttribute('aria-label', `${c.name}: ${fm === 'm' ? 'phone' : 'desktop'} walkthrough of the live site`)
+      if (play && !REDUCED) v.play().catch(() => {})
+    }
+    pick.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-feat]')
+      if (!b) return
+      fi = +b.dataset.feat
+      showFeat(true)
+      track('sb_featured_pick', { client: featured[fi].id })
     })
-    const on = $(`[data-tab="${id}"]`, tabs)
-    const thumb = $('.thumb', tabs)
-    thumb.style.left = on.offsetLeft + 'px'
-    thumb.style.width = on.offsetWidth + 'px'
+    feat.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-feat-mode]')
+      if (!b) return
+      fm = b.dataset.featMode
+      showFeat(true)
+    })
+    showFeat(false)
+    // play while on screen
+    if (!REDUCED && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (es) => es.forEach((e) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())),
+        { threshold: 0.3 },
+      ).observe(v)
+    }
   }
-  tabs.addEventListener('click', (e) => {
-    const t = e.target.closest('[role=tab]')
-    if (t) setTab(t.dataset.tab)
-  })
-  tabs.addEventListener('keydown', (e) => {
-    const list = $$('[role=tab]', tabs)
-    const i = list.findIndex((t) => t.getAttribute('aria-selected') === 'true')
-    const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-    if (!n) return
-    e.preventDefault()
-    setTab(list[(i + n + list.length) % list.length].dataset.tab, true)
-  })
-  requestAnimationFrame(() => setTab('built'))
-  addEventListener('resize', () =>
-    setTab($('[aria-selected="true"]', tabs)?.dataset.tab || 'built'),
-  )
-  document.fonts?.ready.then(() =>
-    setTab($('[aria-selected="true"]', tabs)?.dataset.tab || 'built'),
-  )
 
-  /* ---------- "how it works" links ---------- */
-  $('#show-how').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-how]')
-    if (!b) return
-    if (b.dataset.how !== 'any') setScope({ scenarioId: b.dataset.how, journeySource: 'showcase' })
-    scrollToId('how')
-  })
+  /* ---------- live right now: every live site, moving ---------- */
+  const live = CLIENTS.filter((c) => c.url && c.walk)
+  const grid = $('#live-grid')
+  if (grid) {
+    grid.innerHTML = live
+      .map(
+        (c) => `<article class="live-card${c.theme.light ? ' light' : ''}" id="proj-${c.id}" style="${themeVars(c)}">
+      <button type="button" class="live-shot" data-live="${c.id}" aria-label="Open ${esc(c.name)} live on this page">
+        <span class="live-browser"><span class="proj-chrome"><i></i><i></i><i></i><em>${esc(host(c.url))}</em></span>${walkVideo(c, 'd')}</span>
+        <span class="live-phone">${walkVideo(c, 'm')}</span>
+        <span class="live-badge"><i></i>Live</span>
+      </button>
+      <div class="live-info">
+        <span class="live-logo">${logoArt(c)}</span>
+        <div class="proj-meta"><span>${esc(c.industry)}${c.place ? ' · ' + esc(c.place) : ''}</span></div>
+        <h3>${esc(c.name)}</h3>
+        <p>${esc(c.summary)}</p>
+        <div class="proj-actions">
+          <button type="button" class="btn primary sm" data-live="${c.id}">Open it live</button>
+          ${hasFilm(c) ? `<button type="button" class="btn sm" data-film="${c.id}">Watch the build</button>` : ''}
+          <a class="link" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(host(c.url))} ↗</a>
+        </div>
+      </div>
+    </article>`,
+      )
+      .join('')
+    playWhenVisible(grid)
+  }
 
   /* ================================================================ */
   /* Project film                                                     */
@@ -506,30 +514,28 @@ export function createShowcase() {
   document.addEventListener('click', (e) => {
     const f = e.target.closest('[data-film]')
     if (f) return open(f.dataset.film, f)
-    const s = e.target.closest('[data-show]')
-    if (s && s.closest('#brand-wall')) {
-      setTab(s.dataset.show)
-      const el = document.getElementById('proj-' + s.dataset.focus)
-      el?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' })
-      el?.classList.add('flash')
-      setTimeout(() => el?.classList.remove('flash'), 1600)
-    }
   })
 
   /* ================================================================ */
   /* Live demos: the real software, running in a sandboxed frame      */
   /* ================================================================ */
   const demos = CLIENTS.filter((c) => c.demo)
+  const demoArt = (c) => {
+    const img = (c.app || c).views?.[0]?.img || c.walk?.dPoster
+    return img
+      ? `<img src="${img}" alt="" loading="lazy" decoding="async" />`
+      : `<span class="demo-poster">${logoArt(c, { big: true })}</span>`
+  }
   $('#demo-grid').innerHTML =
     demos
       .map(
         (c) => `<article class="demo-card${c.theme.light ? ' light' : ''}" style="${themeVars(c)}">
       <button type="button" class="demo-shot" data-demo="${c.id}" aria-label="Launch the ${esc(c.demo.title)}">
-        <img src="${(c.app || c).views[0].img}" alt="" loading="lazy" decoding="async" />
+        ${demoArt(c)}
         <span class="demo-live"><i></i>Live software</span>
       </button>
       <div class="demo-info">
-        <span class="demo-logo">${logoArt(c)}</span>
+        ${c.logo ? `<span class="demo-logo">${logoArt(c)}</span>` : ''}
         <h3>${esc(c.demo.title)}</h3>
         <p>Built for ${esc(c.name)}. ${esc(c.demo.note)}</p>
         <div class="proj-actions">
@@ -544,21 +550,49 @@ export function createShowcase() {
 
   const demo = $('#demo')
   const frame = $('#demo-iframe')
+  const SANDBOX_DEMO = frame.getAttribute('sandbox')
+  // a client's live site runs on its own origin, so it may keep its own scripts and storage
+  const SANDBOX_LIVE =
+    'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads'
   let demoOpener = null
+  let slowTimer = 0
   const cache = {}
+  const setDevice = (d) => {
+    demo.dataset.device = d
+    $$('[data-device]', demo).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === d)))
+  }
+  function showDialog(c, { kind, title, note, openUrl }, from) {
+    demoOpener = from || document.activeElement
+    $('#demo-kind').textContent = kind
+    $('#demo-title').textContent = title
+    $('#demo-note').textContent = note
+    frame.title = title
+    const open = $('#demo-open')
+    open.hidden = !openUrl
+    if (openUrl) open.href = openUrl
+    $('#demo-slow').hidden = !openUrl
+    if (openUrl) $('#demo-slow-link').href = openUrl
+    demo.setAttribute('style', themeVars(c))
+    demo.classList.toggle('light', !!c.theme.light)
+    demo.classList.remove('ready', 'slow')
+    $('#demo-loading').textContent = 'Loading…'
+    setDevice(matchMedia('(max-width: 760px)').matches ? 'phone' : 'desktop')
+    demo.hidden = false
+    document.documentElement.classList.add('film-open')
+    $('#demo-close').focus({ preventScroll: true })
+    clearTimeout(slowTimer)
+    // a site that refuses to be framed never says so; after a while, point to the new-tab link
+    slowTimer = setTimeout(() => demo.classList.add('slow'), 9000)
+    frame.onload = () => {
+      if (frame.getAttribute('src') === 'about:blank') return
+      clearTimeout(slowTimer)
+      demo.classList.add('ready')
+    }
+  }
   async function openDemo(id, from) {
     const c = clientById(id)
     if (!c?.demo) return
-    demoOpener = from || document.activeElement
-    $('#demo-title').textContent = c.demo.title
-    $('#demo-note').textContent = c.demo.note
-    frame.title = c.demo.title
-    demo.setAttribute('style', themeVars(c))
-    demo.classList.toggle('light', !!c.theme.light)
-    demo.hidden = false
-    demo.classList.remove('ready')
-    document.documentElement.classList.add('film-open')
-    $('#demo-close').focus({ preventScroll: true })
+    showDialog(c, { kind: 'Live demo', title: c.demo.title, note: c.demo.note }, from)
     track('sb_demo_opened', { client: c.id })
     try {
       // fetched as text and shown with srcdoc: works from the CDN, and the sandbox keeps
@@ -567,39 +601,58 @@ export function createShowcase() {
         if (!r.ok) throw new Error(r.status)
         return r.text()
       })
+      if (demo.hidden) return
+      frame.setAttribute('sandbox', SANDBOX_DEMO)
+      frame.removeAttribute('src')
       frame.srcdoc =
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank">' +
         cache[id] +
         '</html>'
-      frame.onload = () => demo.classList.add('ready')
     } catch {
       $('#demo-loading').textContent = 'The demo could not load. Please try again in a moment.'
     }
   }
+  // the client's real website, live, inside this page
+  function openLive(id, from) {
+    const c = clientById(id)
+    const url = c?.url && safeUrl(c.url)
+    if (!url || url === '#') return
+    showDialog(c, { kind: 'Live site', title: c.name, note: host(url), openUrl: url }, from)
+    track('sb_live_opened', { client: c.id })
+    frame.removeAttribute('srcdoc')
+    frame.setAttribute('sandbox', SANDBOX_LIVE)
+    frame.src = url
+  }
   function closeDemo() {
     if (demo.hidden) return
     demo.hidden = true
-    frame.srcdoc = ''
-    $('#demo-loading').textContent = 'Loading…'
+    clearTimeout(slowTimer)
+    frame.removeAttribute('srcdoc')
+    frame.src = 'about:blank'
     if (film.hidden) document.documentElement.classList.remove('film-open')
     demoOpener?.focus?.({ preventScroll: true })
   }
   demo.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       e.stopPropagation()
-      return closeDemo()
+      closeDemo()
     }
-    if (e.key === 'Tab') {
-      // only two stops: the close button and the demo itself
-      e.preventDefault()
-      ;(document.activeElement === frame ? $('#demo-close') : frame).focus()
-    }
+  })
+  demo.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-device]')
+    if (d) setDevice(d.dataset.device)
   })
   $('#demo-close').addEventListener('click', closeDemo)
   document.addEventListener('click', (e) => {
     const d = e.target.closest('[data-demo]')
-    if (d) openDemo(d.dataset.demo, d)
+    if (d) return openDemo(d.dataset.demo, d)
+    const l = e.target.closest('[data-live]')
+    if (l) {
+      e.preventDefault()
+      if (!film.hidden) close()
+      openLive(l.dataset.live, l)
+    }
   })
 
-  return { open, close, openDemo, closeDemo }
+  return { open, close, openDemo, openLive, closeDemo }
 }

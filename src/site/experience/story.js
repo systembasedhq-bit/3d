@@ -234,8 +234,7 @@ export function createStory({ onBeat, onChoose } = {}) {
         <div class="ch-ctas">
           <button class="btn primary" data-book data-from="walkthrough">Get my recommendation <span aria-hidden="true">&rarr;</span></button>
           <button class="btn" data-see-rec>See what’s included</button>
-        </div>
-        <button class="link ch-community" data-community-invite="walkthrough">Or follow along as we build in public &rarr;</button>`
+        </div>`
     }
     return `<span class="ch-num">${String(i + 1).padStart(2, '0')} · ${esc(BEAT_LABELS[i])}</span>
       <h3 class="display">${esc(b.title)}</h3><p>${esc(b.body)}</p>

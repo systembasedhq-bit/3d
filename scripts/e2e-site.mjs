@@ -126,7 +126,7 @@ for (const kind of ['desktop', 'phone']) {
     const anchors = await page.evaluate(() =>
       [
         'top',
-        'company',
+        'featured',
         'start',
         'how',
         'journey',
@@ -134,7 +134,8 @@ for (const kind of ['desktop', 'phone']) {
         'work',
         'packages',
         'projects',
-        'community',
+        'studio',
+        'luke',
         'faq',
         'inquiry',
       ].filter((id) => !document.getElementById(id)),
@@ -174,10 +175,6 @@ for (const kind of ['desktop', 'phone']) {
       log.push(`${i}:${s.pill || '-'}`)
       if (i === 0 || i === 2 || i === 4 || i === 5 || i === 7)
         await page.screenshot({ path: `${OUT}/${kind}-${sc.id}-beat${i}.png` })
-      if (await page.evaluate(() => !document.getElementById('invite').hidden)) {
-        await page.keyboard.press('Escape')
-        await page.waitForTimeout(450)
-      }
     }
     check(
       `UX-0${['response', 'growth', 'brand', 'ops'].indexOf(sc.id) + 2}`,
@@ -196,47 +193,6 @@ for (const kind of ['desktop', 'phone']) {
       if (s.kpiBooked && +s.kpiBooked > 0 && (!b.lead || b.lead.stage < 3)) back = false
     }
     check('UX-06', `${kind}: "${sc.id}" reverses consistently when scrolling up`, back)
-    await ctx.close()
-  }
-
-  /* ---------- community invitation ---------- */
-  {
-    const { ctx, page } = await open(kind)
-    await toBeat(page, 5)
-    const early = await page.evaluate(() => !document.getElementById('invite').hidden)
-    check('UX-13', `${kind}: no invite without a chosen bottleneck`, !early)
-    await page.evaluate(() =>
-      document.getElementById('start').scrollIntoView({ behavior: 'instant' }),
-    )
-    await page.click('[data-problem="growth"]')
-    for (const i of [1, 2, 3, 4, 5]) await toBeat(page, i)
-    await page.waitForTimeout(1300)
-    const shown = await page.evaluate(() => !document.getElementById('invite').hidden)
-    const focusIn = await page.evaluate(() =>
-      document.getElementById('invite').contains(document.activeElement),
-    )
-    await page.screenshot({ path: `${OUT}/${kind}-invite.png` })
-    const btn = await page.$eval('.invite-ctas .btn.primary', (b) => b.textContent.trim())
-    await page.keyboard.press('Escape')
-    await page.waitForTimeout(500)
-    const closed = await page.evaluate(
-      () => document.getElementById('invite').hidden && !document.body.classList.contains('locked'),
-    )
-    await toBeat(page, 6)
-    await toBeat(page, 5)
-    await page.waitForTimeout(900)
-    const again = await page.evaluate(() => !document.getElementById('invite').hidden)
-    check(
-      'UX-13',
-      `${kind}: invite after choice + owner view, focus trapped, Esc closes, not repeated`,
-      shown && focusIn && closed && !again,
-      `button: ${btn}`,
-    )
-    check(
-      'UX-12',
-      `${kind}: no join link offered while the community link is empty`,
-      /notified/i.test(btn),
-    )
     await ctx.close()
   }
 
@@ -277,8 +233,6 @@ for (const kind of ['desktop', 'phone']) {
     await page.evaluate(() =>
       document.getElementById('packages').scrollIntoView({ behavior: 'instant' }),
     )
-    const jumped = await page.evaluate(() => !document.getElementById('invite').hidden)
-    check('UX-13', `${kind}: jumping past the story with a link never pops the invite`, !jumped)
     await page.click('[data-accept="capture"]')
     await page.waitForTimeout(900)
     await page.fill('#f-name', 'Jordan Rivera')
@@ -305,36 +259,6 @@ for (const kind of ['desktop', 'phone']) {
     await ctx.close()
   }
 
-  /* ---------- waitlist is community, not sales ---------- */
-  {
-    received.length = 0
-    const { ctx, page } = await open(kind, {
-      FORM_ENDPOINT: 'http://127.0.0.1:5261/relay',
-      FORM_MODE: 'relay',
-    })
-    await page.evaluate(() =>
-      document.getElementById('community').scrollIntoView({ behavior: 'instant' }),
-    )
-    await page.waitForTimeout(600)
-    await page.screenshot({ path: `${OUT}/${kind}-community.png` })
-    await page.click('#community-cta [data-community-invite]')
-    await page.waitForTimeout(1100)
-    await page.click('[data-waitlist-open]')
-    await page.fill('#wl-email', 'owner@example.com')
-    await page.click('#waitlist button[type=submit]')
-    await page.waitForTimeout(300)
-    const needsConsent = /tick/i.test(await page.textContent('#wl-msg'))
-    await page.check('#wl-consent')
-    await page.click('#waitlist button[type=submit]')
-    await page.waitForTimeout(1200)
-    const r = received[0] || {}
-    check(
-      'UX-12',
-      `${kind}: waitlist needs consent and is tagged community, not inquiry`,
-      needsConsent && r.sb_intake_source === 'community_waitlist' && !/sb-inquiry/.test(r.tags),
-    )
-    await ctx.close()
-  }
 }
 
 /* ---------- reduced motion, widths, menu ---------- */
@@ -354,7 +278,7 @@ for (const kind of ['desktop', 'phone']) {
     const page = await ctx.newPage()
     await page.goto(URL_)
     await page.waitForTimeout(800)
-    for (const id of ['start', 'how', 'systems', 'packages', 'community', 'inquiry']) {
+    for (const id of ['featured', 'work', 'studio', 'start', 'systems', 'packages', 'luke', 'inquiry']) {
       await page.evaluate(
         (id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' }),
         id,
@@ -408,46 +332,121 @@ for (const kind of ['desktop', 'phone']) {
   const { ctx, page, errors } = await open(kind)
   await page.evaluate(() => document.getElementById('work').scrollIntoView({ behavior: 'instant' }))
   await page.waitForTimeout(2600)
-  const wall = await page.evaluate(() => {
-    const tiles = [...document.querySelectorAll('#brand-wall .bw-tile')]
-    return {
-      names: tiles.map((t) => t.querySelector('.bw-cap strong').textContent),
-      broken: [...document.querySelectorAll('#brand-wall img, #work img')]
-        .filter((i) => i.complete && i.naturalWidth === 0)
-        .map((i) => i.src),
-      lit: document.getElementById('brand-wall').classList.contains('lit'),
-    }
-  })
-  check(
-    'UX-21',
-    `${kind}: logo wall shows the published clients only, every logo loads`,
-    wall.lit &&
-      wall.names.includes('Divine Detailing') &&
-      wall.names.includes('Wreck & Refine') &&
-      wall.names.includes('Veterans Funeral Care') &&
-      wall.names.includes('Cayena Food Garden') &&
-      wall.names.includes('ROC Memorials & Monuments') &&
-      !wall.names.some((n) => /hunters/i.test(n)) &&
-      !wall.broken.length,
-    wall.names.join(', ') + (wall.broken.length ? ' · broken: ' + wall.broken.join(' ') : ''),
-  )
-
-  // tabs: keyboard
-  await page.focus('#tab-built')
-  await page.keyboard.press('ArrowRight')
-  const tab = await page.evaluate(() => ({
-    building: !document.getElementById('show-building').hidden,
-    built: !document.getElementById('show-built').hidden,
-    focus: document.activeElement.id,
+  const work = await page.evaluate(() => ({
+    names: [...document.querySelectorAll('#live-grid .live-card h3')].map((h) => h.textContent),
+    links: [...document.querySelectorAll('#live-grid .live-info a.link')].map((a) => a.href),
+    broken: [...document.querySelectorAll('#work img, #featured img')]
+      .filter((i) => i.complete && i.naturalWidth === 0)
+      .map((i) => i.src),
   }))
   check(
-    'UX-22',
-    `${kind}: work tabs switch with the keyboard`,
-    tab.building && !tab.built && tab.focus === 'tab-building',
+    'UX-21',
+    `${kind}: every live site is listed with a working link, Spartan first, no unpublished clients`,
+    work.names[0] === 'Spartan Mobile Detailing' &&
+      [
+        'Divine Detailing',
+        'Wreck & Refine',
+        'Literally Painting',
+        'Cayena Food Garden',
+        'Faith Found',
+      ].every((n) => work.names.includes(n)) &&
+      work.links.some((l) => /machoneautomotive\.us/.test(l)) &&
+      !work.names.some((n) => /hunters/i.test(n)) &&
+      !work.broken.length,
+    work.names.join(', ') + (work.broken.length ? ' · broken: ' + work.broken.join(' ') : ''),
   )
+  // the moving previews actually load and play while on screen
+  await page.waitForTimeout(1500)
+  const moving = await page.evaluate(() =>
+    [...document.querySelectorAll('#live-grid video')]
+      .filter((v) => {
+        const r = v.getBoundingClientRect()
+        return r.bottom > 0 && r.top < innerHeight
+      })
+      .map((v) => ({ ready: v.readyState, paused: v.paused })),
+  )
+  check(
+    'UX-22',
+    `${kind}: live previews on screen load and play`,
+    moving.length > 0 && moving.every((v) => v.ready >= 2 && !v.paused),
+    JSON.stringify(moving),
+  )
+  // featured reel: switch project and screen size
+  await page.evaluate(() =>
+    document.getElementById('featured').scrollIntoView({ behavior: 'instant' }),
+  )
+  await page.click('#feat-pick [data-feat="1"]')
+  await page.click('[data-feat-mode="m"]')
+  await page.waitForTimeout(1800)
+  const feat = await page.evaluate(() => {
+    const v = document.getElementById('feat-video')
+    return {
+      name: document.getElementById('feat-name').textContent,
+      mode: document.querySelector('.feat-screen').dataset.mode,
+      src: v.currentSrc.split('/').pop(),
+      ready: v.readyState,
+      live: document.getElementById('feat-live').dataset.live,
+    }
+  })
+  await page.screenshot({ path: `${OUT}/${kind}-featured.png` })
+  check(
+    'UX-22',
+    `${kind}: featured reel switches project and phone/desktop, video loads`,
+    feat.name === 'Divine Detailing' &&
+      feat.mode === 'm' &&
+      /divine-m/.test(feat.src) &&
+      feat.ready >= 2 &&
+      feat.live === 'divine',
+    JSON.stringify(feat),
+  )
+  // live view: the real site, framed in this page, desktop then phone width
+  await page.click('#feat-live')
+  await page.waitForTimeout(400)
+  const lv = await page.evaluate(() => {
+    const f = document.getElementById('demo-iframe')
+    return {
+      open: !document.getElementById('demo').hidden,
+      kind: document.getElementById('demo-kind').textContent,
+      src: f.getAttribute('src'),
+      sandbox: f.getAttribute('sandbox'),
+      openHref: document.getElementById('demo-open').href,
+      device: document.getElementById('demo').dataset.device,
+      focus: document.activeElement.id,
+    }
+  })
+  await page.click('[data-device="desktop"]')
+  const wide = await page.$eval('#demo-frame', (e) => e.getBoundingClientRect().width)
+  await page.click('[data-device="phone"]')
+  await page.waitForTimeout(700)
+  const narrow = await page.$eval('#demo-frame', (e) => e.getBoundingClientRect().width)
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  const lvAfter = await page.evaluate(() => ({
+    hidden: document.getElementById('demo').hidden,
+    src: document.getElementById('demo-iframe').getAttribute('src'),
+    back: document.activeElement.id,
+  }))
+  check(
+    'UX-27',
+    `${kind}: "Open it live" frames the real site with a device toggle, Escape closes and unloads it`,
+    lv.open &&
+      lv.kind === 'Live site' &&
+      /divinedetailingestimate\.com/.test(lv.src) &&
+      /allow-same-origin/.test(lv.sandbox) &&
+      /divinedetailingestimate\.com/.test(lv.openHref) &&
+      lv.device === (kind === 'phone' ? 'phone' : 'desktop') &&
+      lv.focus === 'demo-close' &&
+      (kind === 'phone' || narrow < wide * 0.5) &&
+      lvAfter.hidden &&
+      lvAfter.src === 'about:blank' &&
+      lvAfter.back === 'feat-live',
+    JSON.stringify({ lv, wide, narrow, lvAfter }),
+  )
+  await page.evaluate(() => document.getElementById('work').scrollIntoView({ behavior: 'instant' }))
+  await page.waitForTimeout(600)
 
   // film: open from the wall, chapters, results, focus and Escape
-  const opener = await page.$('#brand-wall [data-film="divine"]')
+  const opener = await page.$('#live-grid [data-film="divine"]')
   await opener.click()
   await page.waitForTimeout(1500)
   const f1 = await page.evaluate(() => ({
@@ -507,7 +506,7 @@ for (const kind of ['desktop', 'phone']) {
   )
 
   // "see how the system works" hands off to the walkthrough with the matching scenario
-  await page.click('#brand-wall [data-film="wreck"]')
+  await page.click('#live-grid [data-film="wreck"]')
   await page.waitForTimeout(600)
   await page.click('#film-chapters [data-ch="3"]')
   await page.waitForTimeout(900)
@@ -580,22 +579,81 @@ for (const kind of ['desktop', 'phone']) {
   )
   await ctx.close()
 }
+for (const kind of ['desktop', 'phone']) {
+  const { ctx, page, errors } = await open(kind)
+  await page.evaluate(() => document.getElementById('studio').scrollIntoView({ behavior: 'instant' }))
+  await page.waitForTimeout(500)
+  const teams = await page.$$eval('#teams .team h3', (h) => h.map((x) => x.textContent))
+  const all = await page.$$eval('#log .log-row', (r) => r.length)
+  await page.click('#log-filter [data-log="team:growth"]')
+  const growth = await page.$$eval('#log .log-row', (r) => r.map((x) => x.dataset.team))
+  await page.click('#log-filter [data-log="all"]')
+  await page.click('[data-log-more]')
+  const expanded = await page.$$eval('#log .log-row', (r) => r.length)
+  await page.screenshot({ path: `${OUT}/${kind}-studio.png` })
+  check(
+    'UX-28',
+    `${kind}: studio shows the four teams and a filterable, dated log`,
+    teams.join('|') === 'Vision Enhancing Team|Design Team|Integration Team|Growth Team' &&
+      all === 6 &&
+      growth.length > 0 &&
+      growth.every((t) => t === 'growth') &&
+      expanded > all,
+    JSON.stringify({ teams, all, growth, expanded }),
+  )
+  const luke = await page.evaluate(() => ({
+    title: document.getElementById('luke-title')?.textContent,
+    values: document.querySelectorAll('#luke .values li').length,
+    cred: /Business Operations/.test(document.querySelector('#luke .cred')?.textContent || ''),
+  }))
+  check(
+    'UX-29',
+    `${kind}: founder section with values and education`,
+    !!luke.title && luke.values === 4 && luke.cred,
+    JSON.stringify(luke),
+  )
+  // legal pages: footer link, and direct links carrier reviewers can open
+  await page.click('footer [data-legal="sms"]')
+  await page.waitForTimeout(700)
+  const sms = await page.$eval('#sheet-body', (b) => b.innerText)
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(600)
+  await page.goto(URL_ + '#privacy')
+  await page.waitForTimeout(1200)
+  const priv = await page.evaluate(() => ({
+    open: document.getElementById('sheet').classList.contains('open'),
+    text: document.getElementById('sheet-body').innerText,
+  }))
+  check(
+    'UX-30',
+    `${kind}: SMS terms and privacy policy open from the footer and from #privacy`,
+    /Reply STOP/.test(sms) &&
+      /HELP/.test(sms) &&
+      /Message and data rates may apply/i.test(sms) &&
+      /frequency varies/i.test(sms) &&
+      priv.open &&
+      /do not sell/i.test(priv.text),
+    '',
+  )
+  check('UX-19', `${kind}: no page errors in studio, founder and legal`, !errors.length, errors.join(' | '))
+  await ctx.close()
+}
 {
   // reduced motion: the film still works, as cuts
   const { ctx, page, errors } = await open('phone', {}, { reducedMotion: 'reduce' })
   await page.evaluate(() => document.getElementById('work').scrollIntoView({ behavior: 'instant' }))
   await page.waitForTimeout(400)
-  await page.click('#brand-wall [data-film="veterans"]')
+  await page.click('#demo-grid [data-film="veterans"]')
   await page.waitForTimeout(4200)
   const r = await page.evaluate(() => ({
     reduced: document.getElementById('film').classList.contains('reduced'),
     ch: +document.getElementById('film').dataset.ch,
-    lit: document.getElementById('brand-wall').classList.contains('lit'),
+    still: [...document.querySelectorAll('#live-grid video')].every((v) => !v.hasAttribute('autoplay')),
   }))
   check(
     'UX-08',
-    'reduced motion: logo wall shows at once, film advances with cuts',
-    r.reduced && r.ch >= 1 && r.lit && !errors.length,
+    'reduced motion: previews hold still, film advances with cuts',
+    r.reduced && r.ch >= 1 && r.still && !errors.length,
     JSON.stringify(r),
   )
   await ctx.close()

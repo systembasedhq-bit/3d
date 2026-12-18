@@ -57,7 +57,11 @@ export const FAQ = [
     a: 'We read what you shared and reply personally with a recommendation and the next step, usually a short fit call. Nothing is built or billed until you agree to a written scope.',
   },
   {
-    q: 'What is the System-Based Business Community?',
-    a: 'A place to watch real systems being built, learn what works and connect with other owners and operators. It’s free to follow. Templates and done-for-you help are there if you want them, never required.',
+    q: 'Can I see work you’ve actually built?',
+    a: 'Yes. Every site under Live right now is a real business and a live site. Open it right on this page, on desktop or phone, or visit it directly. The studio log lists what shipped and when.',
+  },
+  {
+    q: 'Who will I be working with?',
+    a: 'Luke, directly, from the first call through launch. Behind him, each part of the work has an owner: vision, design, integration and growth. You always know who answers for what.',
   },
 ]
