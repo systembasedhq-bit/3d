@@ -152,7 +152,9 @@ export function createShowcase() {
     const showFeat = (play) => {
       const c = featured[fi]
       $$('[data-feat]', pick).forEach((b, i) => b.setAttribute('aria-pressed', i === fi))
-      $$('[data-feat-mode]', feat).forEach((b) => b.setAttribute('aria-pressed', b.dataset.featMode === fm))
+      $$('[data-feat-mode]', feat).forEach((b) =>
+        b.setAttribute('aria-pressed', b.dataset.featMode === fm),
+      )
       feat.setAttribute('style', themeVars(c))
       feat.classList.toggle('light', !!c.theme.light)
       $('.feat-screen', feat).dataset.mode = fm
@@ -161,11 +163,16 @@ export function createShowcase() {
       $('#feat-ind').textContent = `${c.industry} · ${c.place}`
       $('#feat-name').textContent = c.name
       $('#feat-sum').textContent = c.summary
-      $('#feat-built').innerHTML = c.built.slice(0, 4).map((b) => `<li>${esc(b)}</li>`).join('')
+      $('#feat-built').innerHTML = c.built
+        .slice(0, 4)
+        .map((b) => `<li>${esc(b)}</li>`)
+        .join('')
       $('#feat-teams').innerHTML = (c.teams || [])
         .map((id) => TEAMS.find((t) => t.id === id))
         .filter(Boolean)
-        .map((t) => `<a href="#studio" class="team-chip" data-team-link="${t.id}">${esc(t.name)}</a>`)
+        .map(
+          (t) => `<a href="#studio" class="team-chip" data-team-link="${t.id}">${esc(t.name)}</a>`,
+        )
         .join('')
       $('#feat-live').dataset.live = c.id
       $('#feat-film').dataset.film = c.id
@@ -173,7 +180,10 @@ export function createShowcase() {
       $('#feat-visit').href = c.url
       v.poster = fm === 'm' ? c.walk.mPoster : c.walk.dPoster
       v.src = fm === 'm' ? c.walk.m : c.walk.d
-      v.setAttribute('aria-label', `${c.name}: ${fm === 'm' ? 'phone' : 'desktop'} walkthrough of the live site`)
+      v.setAttribute(
+        'aria-label',
+        `${c.name}: ${fm === 'm' ? 'phone' : 'desktop'} walkthrough of the live site`,
+      )
       if (play && !REDUCED) v.play().catch(() => {})
     }
     pick.addEventListener('click', (e) => {
@@ -205,7 +215,9 @@ export function createShowcase() {
   if (grid) {
     grid.innerHTML = live
       .map(
-        (c) => `<article class="live-card${c.theme.light ? ' light' : ''}" id="proj-${c.id}" style="${themeVars(c)}">
+        (
+          c,
+        ) => `<article class="live-card${c.theme.light ? ' light' : ''}" id="proj-${c.id}" style="${themeVars(c)}">
       <button type="button" class="live-shot" data-live="${c.id}" aria-label="Open ${esc(c.name)} live on this page">
         <span class="live-browser"><span class="proj-chrome"><i></i><i></i><i></i><em>${esc(host(c.url))}</em></span>${walkVideo(c, 'd')}</span>
         <span class="live-phone">${walkVideo(c, 'm')}</span>
@@ -559,7 +571,9 @@ export function createShowcase() {
   const cache = {}
   const setDevice = (d) => {
     demo.dataset.device = d
-    $$('[data-device]', demo).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === d)))
+    $$('[data-device]', demo).forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.device === d)),
+    )
   }
   function showDialog(c, { kind, title, note, openUrl }, from) {
     demoOpener = from || document.activeElement

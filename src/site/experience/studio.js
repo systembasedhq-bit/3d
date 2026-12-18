@@ -6,7 +6,12 @@ import { $, $$, esc } from './util.js'
 import { published, client as clientById } from '../clients.js'
 import { TEAMS, LOG } from '../studio.js'
 
-const DATE = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+const DATE = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 const fmtDate = (d) => DATE.format(new Date(d + 'T00:00:00Z'))
 const teamName = (id) => TEAMS.find((t) => t.id === id)?.short || id
 const clientName = (id) => (id === 'sb' ? 'System-Based' : clientById(id)?.name || id)
