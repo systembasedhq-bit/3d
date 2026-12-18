@@ -36,6 +36,11 @@ export const CONFIG = {
   // false = anything not approved reads "Confirmed after scoping" (public default)
   SHOW_PROPOSED: pick('SHOW_PROPOSED', null, false),
 
+  // Phone field on the inquiry form. Off by default: when the GHL chat widget is on the
+  // same page, a second form collecting phone numbers fails GHL's SMS compliance review
+  // ("Multiple opt-ins"). Turn on only if the chat widget is not on this page.
+  FORM_PHONE: pick('FORM_PHONE', null, false),
+
   // The 3D mockup tool link in Work. Empty hides the link (the GHL drop-in has no tool).
   MOCKUP_TOOL_URL: pick('MOCKUP_TOOL_URL', import.meta.env.VITE_SB_MOCKUP_URL, '../index.html'),
 }

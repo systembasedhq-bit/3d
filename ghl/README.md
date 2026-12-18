@@ -52,14 +52,16 @@ The block moves the site to the top of `<body>` once, even if GHL runs the code 
 
 ## 3. Settings (`window.SB_CONFIG`)
 
-| Key             | Set it to                                                          | When blank                                                        |
-| --------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| `FORM_ENDPOINT` | The relay URL (step 4), or a GHL Inbound Webhook URL               | The form says sending isn’t switched on, and keeps what was typed |
-| `FORM_MODE`     | `'relay'`, `'ghl'` or `'auto'`                                     | `'auto'` detects GHL webhook URLs                                 |
-| `BOOKING_URL`   | GHL calendar permanent link                                        | No calendar after an inquiry                                      |
-| `COMMUNITY_URL` | The working join link for the System-Based Business Community      | Visitors get an honest waitlist instead of a join button          |
-| `CONTACT_EMAIL` | An inbox you read                                                  | Not shown                                                         |
-| `SHOW_PROPOSED` | Keep `false` until prices are approved in `src/catalog/catalog.js` | Unapproved prices read “Confirmed after scoping”                  |
+| Key              | Set it to                                                                            | When blank                                                                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FORM_ENDPOINT`  | The relay URL (step 4), or a GHL Inbound Webhook URL                                 | The form says sending isn’t switched on, and keeps what was typed                                                                                    |
+| `FORM_MODE`      | `'relay'`, `'ghl'` or `'auto'`                                                       | `'auto'` detects GHL webhook URLs                                                                                                                    |
+| `BOOKING_URL`    | GHL calendar permanent link                                                          | No calendar after an inquiry                                                                                                                         |
+| `COMMUNITY_URL`  | The working join link for the System-Based Business Community                        | Visitors get an honest waitlist instead of a join button                                                                                             |
+| `CONTACT_EMAIL`  | An inbox you read                                                                    | Not shown                                                                                                                                            |
+| `SHOW_PROPOSED`  | Keep `false` until prices are approved in `src/catalog/catalog.js`                   | Unapproved prices read “Confirmed after scoping”                                                                                                     |
+| `CHAT_WIDGET_ID` | Your GHL chat widget id (Sites → Chat Widget → Get Code, the `data-widget-id` value) | No chat widget. The block loads the widget itself, once; don't paste the widget code as well                                                         |
+| `FORM_PHONE`     | Keep `false` while the chat widget is on this page                                   | The inquiry form asks for email only. GHL's SMS compliance review rejects a page with a second form that collects phone numbers ("Multiple opt-ins") |
 
 Only fill a value once it is real and tested. Never invent a link.
 

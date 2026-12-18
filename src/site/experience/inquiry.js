@@ -16,6 +16,13 @@ const pkg = (id) => PACKAGES.find((p) => p.id === id)
 
 export function createInquiry() {
   const form = $('#inquiry-form')
+  if (CONFIG.FORM_PHONE && !$('#f-phone')) {
+    // optional phone field, only where no other SMS opt-in shares the page
+    $('#f-email').insertAdjacentHTML(
+      'afterend',
+      `<label for="f-phone">Phone <em>(optional)</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" />`,
+    )
+  }
   const msg = $('#form-msg')
   let busy = false
   let started = false

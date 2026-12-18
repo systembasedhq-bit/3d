@@ -69,6 +69,8 @@ const snippet = `<!--
     COMMUNITY_URL: '',   // System-Based Business Community join link. Blank = waitlist
     CONTACT_EMAIL: '',   // shown if online sending isn't switched on yet
     SHOW_PROPOSED: false, // keep false until the owner approves prices in the catalog
+    CHAT_WIDGET_ID: '6b1da8640101dca0e4764eb0', // GHL chat widget id. Loaded once by this block; do not paste the widget code too
+    FORM_PHONE: false,   // keep false while the chat widget is on this page (GHL SMS compliance: one opt-in per page)
     MOCKUP_TOOL_URL: ''
   };
   // phones need a viewport tag; GHL pages normally have one, this adds it if not
@@ -87,7 +89,8 @@ ${markup}
 <script>
   (function () {
     // Runs once even if GHL re-executes custom code: put the site directly in <body>
-    // and hide only GHL's own (now empty) page wrapper. Chat widgets, pixels and
+    // and collapse GHL's own (now empty) page wrapper. Collapsing (not hiding) keeps
+    // anything fixed on screen inside it, such as a chat widget, visible. Pixels and
     // other scripts GHL adds to <body> are left untouched.
     if (window.__sbMounted) return;
     if (document.querySelectorAll('#sb-root').length > 1)
@@ -98,9 +101,19 @@ ${markup}
     var wrap = root;
     while (wrap.parentElement && wrap.parentElement !== document.body) wrap = wrap.parentElement;
     document.body.insertBefore(root, document.body.firstChild);
-    if (wrap !== root) wrap.style.display = 'none';
+    if (wrap !== root)
+      wrap.style.cssText += ';height:0!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important';
     root.style.display = '';
     document.body.classList.add('intro');
+    // GHL chat widget: loaded once, straight into <body>, so it is never inside the collapsed wrapper
+    var cfg = window.SB_CONFIG || {};
+    if (cfg.CHAT_WIDGET_ID && !document.querySelector('script[data-widget-id]')) {
+      var w = document.createElement('script');
+      w.src = 'https://widgets.leadconnectorhq.com/loader.js';
+      w.setAttribute('data-resources-url', 'https://widgets.leadconnectorhq.com/chat-widget/loader.js');
+      w.setAttribute('data-widget-id', cfg.CHAT_WIDGET_ID);
+      document.body.appendChild(w);
+    }
   })();
 </script>
 ${module.join('\n')}
