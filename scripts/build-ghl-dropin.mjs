@@ -83,6 +83,13 @@ const snippet = `<!--
 </script>
 ${styles.join('\n')}
 ${preloads.join('\n')}
+<style>
+  /* GHL paints the page background as its own fixed layer (white by default). It sits
+     above <body>'s colour, so the site's dark background must sit on #sb-root itself,
+     and GHL's layer is hidden. */
+  #sb-root { background: #0a0a0b; min-height: 100vh; }
+  #__nuxt .bgCover { display: none !important; }
+</style>
 <div id="sb-root" data-sb-version="2-${ver}" style="display:none">
 ${markup}
 </div>

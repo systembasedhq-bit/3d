@@ -27,6 +27,13 @@
 </script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@fd40e64fff55e2b3bcad8015948134962bec7c80/assets/site-Cbbx2fn2.css">
 
+<style>
+  /* GHL paints the page background as its own fixed layer (white by default). It sits
+     above <body>'s colour, so the site's dark background must sit on #sb-root itself,
+     and GHL's layer is hidden. */
+  #sb-root { background: #0a0a0b; min-height: 100vh; }
+  #__nuxt .bgCover { display: none !important; }
+</style>
 <div id="sb-root" data-sb-version="2-fd40e64" style="display:none">
 <a class="sr-only" href="#main">Skip to content</a>
 
