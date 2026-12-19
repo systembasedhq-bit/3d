@@ -62,6 +62,9 @@ export const categories = [
     photoAlt: 'Renovated front lawn, thick and striped, in front of a split-level house',
     pos: '50% 60%',
     posM: '68% 50%',
+    // looping background video on the home page panel (tools/panel-video.py)
+    video: 'skid-panel',
+    videoAlt: 'Skid steer grading a yard flat for a new lawn',
     project: 'lawn',
     services: [
       ['sod', 'Sod', 'Ground cleared, graded and rolled, then sod laid tight for a finished lawn on day one.'],
@@ -79,10 +82,10 @@ export const categories = [
     short: 'Paver patios, walkways, steps and walls.',
     intro:
       'Hardscape done in the right order: dig out, build and compact the base, then lay it straight. A patio or wall is only as good as what is under it.',
-    photo: 'walk-finished',
-    photoAlt: 'Finished front walkway curving between a lawn and planted beds',
-    pos: '50% 60%',
-    posM: '45% 50%',
+    photo: 'stonehouse-walk',
+    photoAlt: 'Paver walk curving between block seat walls to the front steps of a stone house',
+    pos: '50% 80%',
+    posM: '40% 50%',
     project: 'wallbed',
     services: [
       ['paver-patios-walkways', 'Paver patios and walkways', 'Excavated, base built and compacted, pavers laid to line and locked in with edging.'],
@@ -119,6 +122,9 @@ export const categories = [
     photoAlt: 'Power washer writing I am dirty into a grimy concrete walk',
     pos: '50% 52%',
     posM: '50% 50%',
+    // looping background video on the home page panel (tools/panel-video.py)
+    video: 'wash-panel',
+    videoAlt: 'Surface cleaner power washing concrete walks along a house',
     project: 'deck',
     services: [
       ['power-washing', 'Power washing', 'Siding, decks, walks, patios and fences washed back to clean.'],
@@ -131,7 +137,7 @@ export const categories = [
     name: 'Snow Plowing',
     short: 'Seasonal plowing and shoveling add-ons.',
     intro:
-      'Rochester winters, handled. Get on the route for the season or call us per storm, for homes and commercial lots.',
+      'Rochester winters, handled. Get on the route for the season or call us per trip, for homes and commercial lots.',
         winter: true,
     photo: 'plow-truck',
     photoAlt: 'Black pickup with a red Western plow pushing fresh snow off a driveway',
@@ -140,7 +146,7 @@ export const categories = [
     project: null,
     services: [
       ['seasonal-plowing', 'Seasonal plowing', 'On the route all winter. Driveways and lots cleared after every qualifying snowfall.'],
-      ['per-storm-plowing', 'Per-storm plowing', 'No season commitment: pay for the storms you need us for.'],
+      ['per-trip-plowing', 'Per-trip plowing', 'No season commitment: call us when you need a plow and pay per trip.'],
       ['shoveling-add-ons', 'Shoveling add-ons', 'Walks, steps and entries cleared by hand along with the plow.'],
     ],
   },
@@ -188,7 +194,7 @@ export const photos = {
   'walk-finished': ['IMG_1537', 'Finished front walkway, beds tucked in along it', 'patios-pavers-retaining-walls'],
   'walk-border': ['IMG_1628', 'Walkway from the drive to the door', 'patios-pavers-retaining-walls'],
   'paver-walk-stone': ['80203756096__A36101D8-4C2C-4745-BB65-DC86596B7886', 'Paver walk with a dark border and fresh beds', 'patios-pavers-retaining-walls'],
-  'stonehouse-walk': ['IMG_0752', 'Paver walk and curved seat walls at a stone house', 'patios-pavers-retaining-walls'],
+  'stonehouse-walk': ['IMG_0752-x2', 'Paver walk and curved seat walls at a stone house', 'patios-pavers-retaining-walls'],
   'paver-patio': ['IMG_0383', 'Grey paver patio with seat wall, ready for dinner', 'patios-pavers-retaining-walls'],
   'seat-wall': ['IMG_1631', 'Block seat wall along a new porch, base compacted', 'patios-pavers-retaining-walls'],
   'porch-wall': ['IMG_0401', 'Block wall wrapping a new front porch', 'patios-pavers-retaining-walls'],
@@ -248,7 +254,7 @@ export const projects = {
   path: { title: 'Overgrowth → a walkable path', cat: 'landscaping-cleanups', text: 'Overgrowth cut back along a fence until there was a path again.', before: 'IMG_5480', after: 'IMG_5490' },
   wallbed: { title: 'Loose stones → stacked stone wall', cat: 'patios-pavers-retaining-walls', text: 'A tired island bed with a stump, rebuilt behind a stacked fieldstone wall with a new tree.', before: 'IMG_1265', after: 'IMG_1266' },
   walkwall: { title: 'Driveway bed → stone wall', cat: 'patios-pavers-retaining-walls', text: 'Dead grasses and loose stone along the paver walk, rebuilt as a stacked stone wall bed.', before: 'IMG_1275', after: 'IMG_1276' },
-  stonehouse: { title: 'Bare front → wall and paver walk', cat: 'patios-pavers-retaining-walls', text: 'A stone house with a dirt front yard: block walls first, then a paver walk between them.', before: 'IMG_0405', after: 'IMG_0752' },
+  stonehouse: { title: 'Bare front → wall and paver walk', cat: 'patios-pavers-retaining-walls', text: 'A stone house with a dirt front yard: block walls first, then a paver walk between them.', before: 'IMG_0405', after: 'IMG_0752-x2' },
   lawn2: { title: 'Brown lawn → new grass', cat: 'lawns-grading-drainage', text: 'Stripped, graded and reseeded. The same lawn a season later.', before: 'IMG_1039', after: 'IMG_1043' },
   island: { title: 'Rubble → topsoil', cat: 'lawns-grading-drainage', text: 'A parking lot island full of rubble, cleaned out and filled with topsoil.', before: 'IMG_1415', after: 'IMG_1416' },
   stump: { title: 'Stump ground out', cat: 'tree-work', text: 'Stumps ground below grade and the spots topsoiled back into the lawn.', before: 'IMG_0268', after: 'IMG_0269' },
@@ -263,5 +269,5 @@ export const faq = [
   ['How do quotes work?', 'We walk the property with you and tell you plainly what it takes. No runaround.'],
   ['What happens to the debris?', 'It goes with us. Beds get blown out, walks get swept, and the property is left clean.'],
   ['Where do you work?', 'Homes and businesses across Rochester and Monroe County.'],
-  ['Do you plow commercial lots?', 'Yes. Snow plowing is residential and commercial, with seasonal and per-storm options.'],
+  ['Do you plow commercial lots?', 'Yes. Snow plowing is residential and commercial, with seasonal and per-trip options.'],
 ]

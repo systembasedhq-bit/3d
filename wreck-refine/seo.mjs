@@ -53,7 +53,7 @@ export const seo = {
   },
   'snow-plowing.html': {
     title: 'Snow Plowing in Rochester, NY | Wreck & Refine',
-    desc: 'Residential and commercial snow plowing in Rochester and Monroe County, seasonal or per storm, with shoveling add-ons. Call (585) 727-5050.',
+    desc: 'Residential and commercial snow plowing in Rochester and Monroe County, seasonal or per trip, with shoveling add-ons. Call (585) 727-5050.',
     kw: ['snow plowing Rochester NY', 'snow removal Rochester NY', 'commercial snow plowing Rochester NY', 'residential snow plowing Monroe County', 'driveway plowing Rochester NY', 'seasonal snow plowing contract Rochester'],
   },
   'projects.html': {

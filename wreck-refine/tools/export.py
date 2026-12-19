@@ -46,7 +46,7 @@ for key,p in data['projects'].items():
     else:
         out(Image.open(FULL+p['before']+'.jpg'),f'ba-{key}-b',1200,640); out(Image.open(FULL+p['after']+'.jpg'),f'ba-{key}-a',1200,640)
 # keep sizes of hand-made assets
-for n in ['emblem','wordmark']:
+for n in ['emblem','wordmark','logo-full']:
     man[n]=list(Image.open(M+n+'.webp').size)
 json.dump(man,open(M+'manifest.json','w'),separators=(',',':'))
 print(len(man),'images')

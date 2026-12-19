@@ -63,7 +63,7 @@ The **address** goes in GHL's own **Street Address** field and the **source** in
 - **Patios, Pavers & Retaining Walls:** Paver patios and walkways, Flagstone steps, Retaining walls, Polymeric sand
 - **Concrete & Stone Driveways:** Concrete driveways, Sidewalks and slabs, Gravel driveways, Stone pads
 - **Property Maintenance:** Power washing, Gutter cleanouts, Mailbox installs
-- **Snow Plowing:** Seasonal plowing, Per-storm plowing, Shoveling add-ons
+- **Snow Plowing:** Seasonal plowing, Per-trip plowing, Shoveling add-ons
 
 ### 2b. Custom values
 

@@ -3,7 +3,7 @@
  "shards": [
   {
    "branch": "wreck-cdn",
-   "commit": "59f9f94ac74abc03f5dca9590b602a8549526b4f",
+   "commit": "ced32c012f49dd641ff0eb1cb8d7aa6531021263",
    "mb": 45,
    "files": [
     "site.css",
@@ -177,17 +177,17 @@
     "media/ba-ring-b.webp",
     "media/ba-rock-a.webp",
     "media/ba-rock-b.webp",
-    "media/ba-stone-a.webp",
-    "media/ba-stone-b.webp",
-    "media/ba-stonehouse-a.webp",
-    "media/forms-set.webp"
+    "media/favicon.png"
    ]
   },
   {
    "branch": "wreck-cdn-2",
-   "commit": "701bcde0091ceca02681a06772c9733f95781201",
-   "mb": 37.9,
+   "commit": "34545cf6e5494f1d5ab0b9d944ae8494009b6e10",
+   "mb": 45,
    "files": [
+    "media/ba-stone-a.webp",
+    "media/ba-stone-b.webp",
+    "media/ba-stonehouse-a.webp",
     "media/ba-stonehouse-b.webp",
     "media/ba-stump-a.webp",
     "media/ba-stump-b.webp",
@@ -215,6 +215,7 @@
     "media/drive-slab.webp",
     "media/drive-stamped-border.webp",
     "media/drive-washed.webp",
+    "media/forms-set.webp",
     "media/french-drain.webp",
     "media/graded-side.webp",
     "media/graded-yard.webp",
@@ -225,6 +226,7 @@
     "media/lawn-striped.webp",
     "media/laying-pavers.webp",
     "media/loader-tree.webp",
+    "media/logo-full.webp",
     "media/lot-cleared.webp",
     "media/mossy-gutter.webp",
     "media/office-lawn-bed.webp",
@@ -251,6 +253,10 @@
     "media/rig.webp",
     "media/screeding.webp",
     "media/seat-wall.webp",
+    "media/skid-panel-tall.mp4",
+    "media/skid-panel-tall.webp",
+    "media/skid-panel.mp4",
+    "media/skid-panel.webp",
     "media/smiley.webp",
     "media/spruce-down.webp",
     "media/stamped-patio.webp",
@@ -271,7 +277,18 @@
     "media/walk-border.webp",
     "media/walk-curve.webp",
     "media/walk-finished.webp",
-    "media/walk-washed.webp"
+    "media/walk-washed.webp",
+    "media/wash-panel-tall.mp4"
+   ]
+  },
+  {
+   "branch": "wreck-cdn-3",
+   "commit": "cda80972e1cc70d9a94f19ef509cd618660d4478",
+   "mb": 4.1,
+   "files": [
+    "media/wash-panel-tall.webp",
+    "media/wash-panel.mp4",
+    "media/wash-panel.webp"
    ]
   }
  ]

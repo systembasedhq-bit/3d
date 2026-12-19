@@ -31,14 +31,36 @@ node wreck-refine/build.mjs
 
 ## The home film
 
-`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, for portrait screens) are the one video on the site. It opens on the lawn before and after wipe (*Wrecked* and *Refined* tags ride the green seam), then runs the owner's own job clips: grading for a new lawn, tree work from the bucket truck, a stump pull, power washing, paver base prep, a concrete driveway pour, a stamped concrete walk, and winter plowing. Each shot carries a green service tag. Portrait phone clips sit side by side in the wide cut and landscape clips stack in the tall cut, so no clip is enlarged past its source. iPhone HDR footage is converted to normal color on the way in. The Wreck & Refine logo is a badge on the page in the top right corner, not part of the video. The film plays muted behind the home headline, next to a short estimate form. After about 12 seconds of watching, a pop-up offers an estimate for any service (once per visit, and never after a request has been sent). Re-render with:
+`site/media/hero-film.mp4` (16:9) and `hero-film-tall.mp4` (9:16, for portrait screens) are the one video on the site. It opens on one lawn job in four quick steps (dead lawn, graded, seed and straw, striped lawn), each wiping into the next along a green seam with a numbered step tag, then runs the owner's own job clips: tree work from the bucket truck, a stump pull, power washing, paver base prep, a concrete driveway pour, a stamped concrete walk, and winter plowing. Each shot carries a green service tag. Portrait phone clips sit side by side in the wide cut and landscape clips stack in the tall cut, so no clip is enlarged past its source. iPhone HDR footage is converted to normal color on the way in. The Wreck & Refine logo is a badge on the page in the top right corner, not part of the video. The film plays muted behind the home headline, next to a short estimate form. After about 12 seconds of watching, a pop-up offers an estimate for any service (once per visit, and never after a request has been sent). Re-render with:
 
 ```bash
-WR_FULL=/path/full WR_ALIGNED=/path/aligned WR_CLIPS=/path/clips python3 wreck-refine/tools/film.py land
-WR_FULL=/path/full WR_ALIGNED=/path/aligned WR_CLIPS=/path/clips python3 wreck-refine/tools/film.py tall
+WR_FULL=/path/full WR_ALIGNED=/path/aligned WR_CLIPS=/path/clips WR_LAWN=/path/lawn python3 wreck-refine/tools/film.py land
+WR_FULL=/path/full WR_ALIGNED=/path/aligned WR_CLIPS=/path/clips WR_LAWN=/path/lawn python3 wreck-refine/tools/film.py tall
 ```
 
-`WR_FULL` and `WR_ALIGNED` are the photo folders described under Photos, so the stills are cut from full-resolution originals. `WR_CLIPS` is the folder holding the original job videos; the file names, the part of each clip used and its speed are in the `SRC` table at the top of `tools/film.py`. The tags use `tools/fonts/Archivo.ttf` (SIL Open Font License), the site's display font.
+`WR_FULL` and `WR_ALIGNED` are the photo folders described under Photos, so the stills are cut from full-resolution originals. `WR_LAWN` holds the four lawn photos as `1.jpg` to `4.jpg` in that order (the first two were enlarged 2x with an EDSR super-resolution model, since the originals are only 1206 px wide). `WR_CLIPS` is the folder holding the original job videos; the file names, the part of each clip used and its speed are in the `SRC` table at the top of `tools/film.py`. The tags use `tools/fonts/Archivo.ttf` (SIL Open Font License), the site's display font.
+
+## Panel videos
+
+Two of the "What we do" slides on the home page play a muted, looping video over their photo once they scroll into view: Lawns, Grading & Drainage (`media/skid-panel*.mp4`, the skid steer grading a yard) and Property Maintenance (`media/wash-panel*.mp4`, surface cleaner power washing). Phones get the `-tall` cut. The photo stays underneath, so anyone with reduced motion turned on, or a slow connection, still sees a full slide. Set a category's `video` in `data.mjs` to add one to another slide, and render it with:
+
+```bash
+WR_CLIPS=/path/clips python3 wreck-refine/tools/panel-video.py wash skid
+```
+
+## Logo
+
+`tools/logo.py` cuts the logo (black and olive on white) onto a transparent background by unmixing each pixel into one of the two inks, so the edges stay smooth with no white halo. It writes:
+
+- `media/emblem.webp`: the round WR mark, used on the film, the estimate card and the pop-up.
+- `media/wordmark.webp`: the mark beside "Wreck & Refine / Landscaping LLC", used in the header and the share image.
+- `media/logo-full.webp`: the whole stacked logo with the slogan, used in the footer.
+- `media/favicon.png`: the mark on a dark disc, so it shows on light and dark browser tabs.
+- `ghl/brand/*.png`: each of those as a full-size PNG, in a version for dark backgrounds (white and a lifted olive) and one for light backgrounds (the original black and olive).
+
+```bash
+python3 wreck-refine/tools/logo.py /path/logo.png
+```
 
 ## GoHighLevel
 

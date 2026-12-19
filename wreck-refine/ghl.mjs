@@ -41,7 +41,7 @@ for (const file of readdirSync(SITE).filter((f) => f.endsWith('.html')).sort()) 
 ${config}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
 <link rel="stylesheet" href="${url('site.css')}">
-<link rel="icon" href="${url('media/emblem.webp')}">
+<link rel="icon" href="${url('media/favicon.png')}">
 <style>html,body{margin:0!important;padding:0!important;background:#0c0d0b!important;height:auto!important;overflow-x:clip!important;overflow-y:visible!important}#wr-site{display:block}</style>
 <div id="wr-site">
 ${body}

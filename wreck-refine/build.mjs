@@ -70,7 +70,7 @@ function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
 <div class="strip">${I.flake}<span><strong>${biz.season} snow route enrollment is open.</strong><em> Residential and commercial.</em></span><a href="snow-plowing.html">Get on the list →</a></div>
 <header class="top"><div class="in">
-  <a class="brand" href="index.html" aria-label="Wreck & Refine home"><img src="media/wordmark.webp" alt="Wreck & Refine Landscape LLC, Rochester NY" width="477" height="89"></a>
+  <a class="brand" href="index.html" aria-label="Wreck & Refine home"><img src="media/wordmark.webp" alt="Wreck & Refine Landscaping LLC logo" width="1000" height="179"></a>
   <ul class="nav">
     <li><a href="index.html"${cur('home')}>Home</a></li>
     <li class="svc"><a href="services.html"${cur('services')}>Services</a><button class="chev" type="button" aria-expanded="false" aria-label="Show services menu">${I.chev}</button>${megaMenu()}</li>
@@ -82,7 +82,7 @@ function header(active) {
   <button class="burger" type="button" data-menu aria-expanded="false" aria-label="Open menu">${I.burger}</button>
 </div></header>
 <nav class="drawer" aria-label="Menu">
-  <div class="head"><a class="brand" href="index.html"><img src="media/wordmark.webp" alt="Wreck & Refine" width="150"></a><button class="burger" style="display:grid" type="button" data-menu aria-label="Close menu">${I.x}</button></div>
+  <div class="head"><a class="brand" href="index.html"><img src="media/wordmark.webp" alt="Wreck & Refine" width="1000" height="179"></a><button class="burger" style="display:grid" type="button" data-menu aria-label="Close menu">${I.x}</button></div>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><details><summary>Services</summary><ul>
@@ -105,7 +105,7 @@ const closer = (title = 'Walk the property with the owner.', text = 'Tell us wha
 const footer = () => `
 <footer class="foot">
   <div class="grid">
-    <div><img class="em" src="media/emblem.webp" alt="Wreck & Refine emblem" width="88" height="88" loading="lazy"><p class="tag">Wreck the mess.<br>Refine the rest.</p><p style="color:var(--ink-dim);max-width:34ch">Owner-operated landscaping, hardscape and snow plowing for ${biz.area}.</p></div>
+    <div><img class="logo" src="media/logo-full.webp" alt="Wreck & Refine Landscaping LLC. Wreck the mess. Refine the rest." width="1100" height="777" loading="lazy"><p style="color:var(--ink-dim);max-width:34ch">Owner-operated landscaping, hardscape and snow plowing for ${biz.area}.</p></div>
     <div><h4>Services</h4><ul>${categories.slice(0, 4).map((c) => `<li><a href="${page(c)}">${esc(c.name)}</a></li>`).join('')}</ul></div>
     <div><h4>&nbsp;</h4><ul>${categories.slice(4).map((c) => `<li><a href="${page(c)}">${esc(c.name)}</a></li>`).join('')}<li><a href="services.html">All services</a></li></ul></div>
     <div><h4>Get in touch</h4><ul><li><a href="tel:${biz.tel}">${biz.phone}</a></li><li><a href="estimate.html">Request an estimate</a></li><li><a href="projects.html">Projects & Gallery</a></li><li><a href="contact.html">Contact</a></li></ul><p style="color:var(--ink-dim);font-size:14px;margin-top:12px">Serving ${biz.area}</p></div>
@@ -141,7 +141,7 @@ function doc({ file, title, desc, active, body, search }) {
 <meta property="og:image:alt" content="${esc(s.ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema(file, (f) => f)).replace(/</g, '\\u003c')}</script>
-<link rel="icon" href="media/emblem.webp">
+<link rel="icon" href="media/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
 <link rel="stylesheet" href="site.css">
@@ -197,8 +197,8 @@ const winterBand = () => `
   <div>
     <span class="pill">${I.flake.replace('class="flake"', 'class="flake" style="color:#0d1a24"')}${biz.season} enrollment open</span>
     <h2>Rochester winter is coming.</h2>
-    <p class="lede" style="margin-top:16px">Need a driveway, lot or property kept clear this season? Residential and commercial, with seasonal and per-storm options.</p>
-    <div class="opts"><div><b>Seasonal</b><span>On the route all winter</span></div><div><b>Per storm</b><span>Pay for the storms you need</span></div></div>
+    <p class="lede" style="margin-top:16px">Need a driveway, lot or property kept clear this season? Residential and commercial, with seasonal and per-trip options.</p>
+    <div class="opts"><div><b>Seasonal</b><span>On the route all winter</span></div><div><b>Per trip</b><span>Pay only for the trips you need</span></div></div>
     <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn go" href="estimate.html?s=seasonal-plowing">Request winter service</a><a class="btn ghost" href="snow-plowing.html">Snow plowing details</a></div>
   </div>
   <div class="pic">${img('plow-truck', 'Black pickup with a red Western plow pushing fresh snow off a driveway', { sizes: '(max-width: 860px) 100vw, 45vw', pos: '60% 50%' })}</div>
@@ -215,7 +215,7 @@ doc({
 <section class="hero" data-src-land="media/hero-film.mp4" data-src-tall="media/hero-film-tall.mp4" data-poster-land="media/hero-poster.webp" data-poster-tall="media/hero-poster-tall.webp">
   <video muted loop playsinline autoplay preload="auto" aria-label="Real Wreck & Refine jobs: before and after"></video>
   <div class="grain"></div>
-  <div class="badge" aria-hidden="true"><img src="media/emblem.webp" alt="" width="44" height="44"><img src="media/wordmark.webp" alt="" width="190" height="35"></div>
+  <div class="badge" aria-hidden="true"><img src="media/emblem.webp" alt="" width="512" height="512"></div>
   <div class="in">
     <div class="copy">
       <h1><small class="loc">${esc(seo['index.html'].loc)}</small><span>Wreck the mess.</span><span class="g">Refine the rest.</span></h1>
@@ -235,7 +235,7 @@ doc({
   <nav class="rail" aria-label="Jump to a service">${categories.map((c, k) => `<button type="button" aria-label="Show ${esc(c.name)}"><span class="th"><img src="media/${c.photo}-m.webp" alt="" width="60" height="60" loading="lazy" decoding="async" style="object-position:${c.posM || c.pos || '50% 50%'}"></span><b><i>${String(k + 1).padStart(2, '0')}</i>${esc(RAIL[c.slug] || c.name)}</b></button>`).join('')}</nav>
   ${categories.map((c) => `
   <article class="panel${c.winter ? ' cold' : ''}">
-    <div class="bg">${catPic(c)}</div>
+    <div class="bg">${catPic(c)}${c.video ? `<video class="pv" muted loop playsinline preload="none" aria-label="${esc(c.videoAlt)}" data-src-land="media/${c.video}.mp4" data-src-tall="media/${c.video}-tall.mp4" data-poster-land="media/${c.video}.webp" data-poster-tall="media/${c.video}-tall.webp"></video>` : ''}</div>
     <div class="in">
       <a class="name" href="${page(c)}"><h3>${esc(c.name)}</h3></a>
       <p>${esc(c.intro)}</p>

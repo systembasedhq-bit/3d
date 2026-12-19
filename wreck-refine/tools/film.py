@@ -24,8 +24,17 @@ L=orient=='land'
 def P(key,title,fl=(.5,.5),ft=(.5,.5),dur=4.4):
     f=fl if L else ft
     return dict(title=title,before=fit(load(f'ba-{key}-b'),f),after=fit(load(f'ba-{key}-a'),f),dur=dur)
+LAWN=os.environ.get('WR_LAWN','')  # folder with 1.jpg..4.jpg: dead lawn, graded dirt, seed and straw, striped lawn
+def Q(steps,fl,ft,hold=.85,wipe=.4,last=1.6):
+    # steps: [(file, label, refined?)]; each step holds briefly, then the next wipes in left to right
+    f=fl if L else ft
+    imgs=[fit(Image.open(os.path.join(LAWN,a)).convert('RGB'),f[k]) for k,(a,_,_) in enumerate(steps)]
+    dur=len(steps)*hold+(len(steps)-1)*wipe+(last-hold)
+    return dict(seq=imgs,steps=steps,hold=hold,wipe=wipe,dur=dur,title='Lawn renovation')
 def S(slug,title,fl=(.5,.5),ft=(.5,.5),dur=3.2,label=None):
     return dict(title=title,after=fit(load(slug),fl if L else ft),dur=dur,label=label)
+LAWNSTEPS=[('1.jpg','01  DEAD LAWN',False),('2.jpg','02  GRADED',False),('3.jpg','03  SEED & STRAW',False),('4.jpg','04  REFINED',True)]
+LAWNSEQ=Q(LAWNSTEPS,[(.5,.6),(.5,.62),(.5,.62),(.5,.62)],[(.3,.5),(.62,.5),(.62,.5),(.55,.5)])
 CLIPS=os.environ.get('WR_CLIPS','')
 SCR='/tmp/claude-0/s/920435110110/scratchpad/clips_'+orient
 # HLG (iPhone HDR) -> SDR, so the footage isn't washed out
@@ -58,8 +67,7 @@ G=6  # gap between panels
 if L:
     pw=(W-2*G)//3
     scenes=[
-     P('lawn','Dead lawn → striped turf',(.5,.55),(.66,.5)),
-     S('grading-tractor','Graded for new lawn',(.5,.6),(.62,.5),dur=2.6,label='GRADING & NEW LAWN'),
+     LAWNSEQ,
      V([('bucket',(0,0,W,H),.5,.5,None)],'TREE WORK',5.0),
      V([('stump',(0,0,pw,H),.5,.5,'STUMP REMOVAL'),('wash',(pw+G,0,pw,H),.5,.4,'POWER WASHING'),('walk',(2*(pw+G),0,W-2*(pw+G),H),.5,.5,'STAMPED CONCRETE')],None,4.3),
      S('screeding','Base prep',(.5,.5),(.5,.5),dur=2.8,label='PAVER BASE PREP'),
@@ -69,8 +77,7 @@ if L:
 else:
     ph=(H-G)//2
     scenes=[
-     P('lawn','Dead lawn → striped turf',(.5,.55),(.66,.5)),
-     S('grading-tractor','Graded for new lawn',(.5,.6),(.62,.5),dur=2.6,label='GRADING & NEW LAWN'),
+     LAWNSEQ,
      V([('stump',(0,0,W,H),.5,.5,None)],'STUMP REMOVAL',4.2),
      V([('bucket',(0,0,W,ph),.42,.5,'TREE WORK'),('pour',(0,ph+G,W,H-ph-G),.5,.5,'CONCRETE DRIVEWAY')],None,4.4),
      V([('wash',(0,0,W,H),.5,.5,None)],'POWER WASHING',4.6),
@@ -94,9 +101,10 @@ def tag(text,fg,bg):
 TAG_R=tag('REFINED',(12,13,11,255),(95,208,63,255))
 TAG_W=tag('WRECKED',(242,242,238,255),(12,13,11,200))
 _tags={}
-def label_tag(text):
-    if text not in _tags: _tags[text]=tag(text,(12,13,11,255),(95,208,63,255))
-    return _tags[text]
+def label_tag(text,dark=False):
+    k=(text,dark)
+    if k not in _tags: _tags[k]=tag(text,(242,242,238,255),(12,13,11,215)) if dark else tag(text,(12,13,11,255),(95,208,63,255))
+    return _tags[k]
 def brand(img,x):
     img=img.convert('RGBA')
     if x is not None:  # tags ride the seam: refined (left, revealed) / wrecked (right)
@@ -104,15 +112,34 @@ def brand(img,x):
         if x-g-TAG_R.width>0: img.alpha_composite(TAG_R,(x-g-TAG_R.width,y))
         if x+g+TAG_W.width<W: img.alpha_composite(TAG_W,(x+g,y))
     return img.convert('RGB')
-def place_label(img,text):
-    tg=label_tag(text); img.alpha_composite(tg,(int(36*U) if L else int(28*U),int(H*(.1 if L else .095))))
+def place_label(img,text,dark=False):
+    tg=label_tag(text,dark); img.alpha_composite(tg,(int(36*U) if L else int(28*U),int(H*(.1 if L else .095))))
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
 def frame_of(img,t,dur,zoom=(1.0,1.07)):
     z=zoom[0]+(zoom[1]-zoom[0])*(t/dur)
     w,h=img.size; cw,ch=w/z,h/z; x=(w-cw)/2; y=(h-ch)/2
     return img.crop((x,y,x+cw,y+ch)).resize((W,H),Image.BICUBIC)
+def seam(out,a,x):
+    out=out.copy(); out.paste(a.crop((0,0,x,H)),(0,0))
+    glow=Image.new('L',(W,H),0); ImageDraw.Draw(glow).rectangle((x-10,0,x+10,H),fill=150)
+    glow=glow.filter(ImageFilter.GaussianBlur(14))
+    out=Image.composite(Image.new('RGB',(W,H),(95,208,63)),out,glow.point(lambda v:int(v*.75)))
+    ImageDraw.Draw(out).rectangle((x-2,0,x+1,H),fill=(205,255,180)); return out
 def scene_frame(s,t):
     d=s['dur']
+    if 'seq' in s:
+        h,w=s['hold'],s['wipe']; n=len(s['seq']); step=h+w
+        k=min(n-1,int(t//step)); lt=t-k*step
+        z=lambda im,tt: frame_of(im,tt,step+1.2,(1.0,1.05))
+        cur=z(s['seq'][k],lt)
+        if k<n-1 and lt>h:
+            p=ease((lt-h)/w); x=int(W*p)
+            nxt=z(s['seq'][k+1],0)
+            img=seam(cur,nxt,x) if 0<x<W else (nxt if x>=W else cur)
+            k_lab=k+1 if p>.5 else k
+        else: img=cur; k_lab=k
+        img=img.convert('RGBA'); _,lab,ref=s['steps'][k_lab]; place_label(img,lab,dark=not ref)
+        return img.convert('RGB'), None
     if 'panels' in s:
         out=Image.new('RGB',(W,H),(12,13,11)).convert('RGBA')
         for name,(x,y,w,h),fx,fy,lab in s['panels']:
