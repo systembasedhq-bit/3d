@@ -19,8 +19,6 @@
  *   demo       optional live demo opened on the site: { title, src (an .html?url import), note }
  *   url        the live site, shown inside the page ("Live view") and linked
  *   walk       real screen recordings of the live site: { d, m, dPoster, mPoster } (desktop / phone)
- *   teams      the studio teams on the project (see src/site/studio.js)
- *   featured   shown first, in the featured reel at the top of the page
  */
 import divineLogo from './media/clients/divine-logo.webp'
 import wreckWordmark from './media/clients/wreck-wordmark.webp'
@@ -75,6 +73,8 @@ import guestnestM1 from './media/clients/guestnest-m1.webp'
 
 import spartanLogo from './media/clients/spartan-logo.webp'
 import literallyLogo from './media/clients/literally-logo.webp'
+import faithLogo from './media/clients/faith-logo.webp'
+import licoLogo from './media/clients/lico-logo.webp'
 import veteransSite from './media/demos/veterans-website.html?url'
 import licoLab from './media/demos/lico-launch-lab.html?url'
 
@@ -113,7 +113,6 @@ export const CLIENTS = [
   {
     id: 'spartan',
     published: true,
-    featured: true,
     stage: 'built',
     status: 'Live',
     name: 'Spartan Mobile Detailing',
@@ -133,7 +132,6 @@ export const CLIENTS = [
     logo: { src: spartanLogo },
     url: 'https://spartandetailingfl.com/',
     walk: walk(spartanWalkD, spartanWalkM, spartanPosterD, spartanPosterM),
-    teams: ['design', 'integration'],
     links: [{ label: 'Visit the live site', url: 'https://spartandetailingfl.com/' }],
     scenario: 'response',
   },
@@ -187,8 +185,6 @@ export const CLIENTS = [
     },
     url: 'https://divinedetailingestimate.com/',
     walk: walk(divineWalkD, divineWalkM, divinePosterD, divinePosterM),
-    teams: ['design', 'integration', 'growth'],
-    featured: true,
     links: [{ label: 'Visit the live site', url: 'https://divinedetailingestimate.com/' }],
     scenario: 'response',
   },
@@ -225,7 +221,6 @@ export const CLIENTS = [
     ],
     url: 'https://wreckandrefinelandscaping.com/',
     walk: walk(wreckWalkD, wreckWalkM, wreckPosterD, wreckPosterM),
-    teams: ['design', 'integration'],
     links: [
       { label: 'Visit the live site', url: 'https://wreckandrefinelandscaping.com/estimate' },
     ],
@@ -251,7 +246,6 @@ export const CLIENTS = [
     logo: { src: literallyLogo },
     url: 'https://literallypainting.com/',
     walk: walk(literallyWalkD, literallyWalkM, literallyPosterD, literallyPosterM),
-    teams: ['design', 'integration'],
     links: [{ label: 'Visit the live site', url: 'https://literallypainting.com/' }],
     scenario: 'response',
   },
@@ -289,7 +283,6 @@ export const CLIENTS = [
       src: veteransSite,
       note: 'The full website, running here as a working copy.',
     },
-    teams: ['design', 'integration'],
     links: [],
     scenario: 'brand',
   },
@@ -339,7 +332,6 @@ export const CLIENTS = [
       src: rocDesigner,
       note: 'A working copy. Nothing you enter is sent to ROC or saved.',
     },
-    teams: ['design', 'integration'],
     links: [],
     scenario: 'brand',
   },
@@ -375,7 +367,6 @@ export const CLIENTS = [
     ],
     url: 'https://machoneautomotive.us/',
     walk: walk(guestnestWalkD, guestnestWalkM, guestnestPosterD, guestnestPosterM),
-    teams: ['vision', 'design'],
     links: [{ label: 'Visit the live site', url: 'https://machoneautomotive.us/' }],
     scenario: 'brand',
   },
@@ -410,7 +401,6 @@ export const CLIENTS = [
     ],
     url: 'https://www.cayenafoodgarden.com/home',
     walk: walk(cayenaWalkD, cayenaWalkM, cayenaPosterD, cayenaPosterM),
-    teams: ['vision', 'design', 'integration'],
     links: [{ label: 'Visit the live site', url: 'https://www.cayenafoodgarden.com/home' }],
     scenario: 'brand',
   },
@@ -433,9 +423,9 @@ export const CLIENTS = [
     systems: ['BB', 'CR', 'AO'],
     theme: { bg: '#0e0c10', ink: '#f3eee6', accent: '#c9a56a', light: false },
     wordmark: { top: 'Faith Found', sub: 'Mind · Body · Spirit' },
+    logo: { src: faithLogo, wide: true },
     url: 'https://faithfound.us/',
     walk: walk(faithWalkD, faithWalkM, faithPosterD, faithPosterM),
-    teams: ['vision', 'design', 'integration'],
     links: [{ label: 'Visit the live site', url: 'https://faithfound.us/' }],
   },
   {
@@ -457,12 +447,12 @@ export const CLIENTS = [
     systems: ['BB', 'AO'],
     theme: { bg: '#0b0b0a', ink: '#f1ede4', accent: '#e8672a', light: false },
     wordmark: { top: 'Lock In or Clock Out', sub: 'Launch Lab' },
+    logo: { src: licoLogo },
     demo: {
       title: 'LICO Launch Lab',
       src: licoLab,
       note: 'The working plan for Drop 001. Names, prices and dates are working assumptions.',
     },
-    teams: ['vision', 'design'],
     links: [],
   },
   {

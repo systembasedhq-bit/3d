@@ -58,7 +58,7 @@ export const FAQ = [
   },
   {
     q: 'Can I see work you’ve actually built?',
-    a: 'Yes. Every site under Live right now is a real business and a live site. Open it right on this page, on desktop or phone, or visit it directly. The studio log lists what shipped and when.',
+    a: 'Yes. Every site under Live right now is a real business and a live site. Open it right on this page, on desktop or phone, or visit it directly.',
   },
   {
     q: 'Who will I be working with?',

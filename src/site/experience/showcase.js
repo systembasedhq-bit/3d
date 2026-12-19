@@ -1,6 +1,5 @@
 /*
  * Work & Systems Showcase
- *   - featured reel: real recordings of the featured live sites, desktop and phone
  *   - live right now: every live site, moving, with "Open it live" (the real site, framed
  *     in this page on desktop or phone size)
  *   - open the work: websites and software running inside the page (sandboxed)
@@ -18,7 +17,6 @@ import { published as CLIENTS, client as clientById } from '../clients.js'
 import { SYSTEMS } from '../../catalog/catalog.js'
 import { setScope } from './scope-store.js'
 import { track } from './analytics.js'
-import { TEAMS } from '../studio.js'
 
 const sysName = (code) => SYSTEMS.find((s) => s.code === code)?.name || code
 const themeVars = (c) => `--c-bg:${c.theme.bg};--c-ink:${c.theme.ink};--c-accent:${c.theme.accent}`
@@ -109,105 +107,6 @@ export function createShowcase() {
   }
   const walkVideo = (c, m, cls = '') =>
     `<video class="${cls}" data-autoplay data-src="${m === 'm' ? c.walk.m : c.walk.d}" poster="${m === 'm' ? c.walk.mPoster : c.walk.dPoster}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`
-
-  /* ---------- featured reel: the first projects, desktop and phone ---------- */
-  const featured = CLIENTS.filter((c) => c.featured && c.walk)
-  const feat = $('#feat')
-  const pick = $('#feat-pick')
-  let fi = 0
-  let fm = matchMedia('(max-width: 760px)').matches ? 'm' : 'd'
-  if (feat && featured.length) {
-    pick.innerHTML = featured
-      .map(
-        (c, i) =>
-          `<button type="button" class="fp-btn${c.theme.light ? ' light' : ''}" data-feat="${i}" aria-pressed="${i === 0}" style="${themeVars(c)}">
-            <span class="fp-logo">${logoArt(c)}</span><span class="fp-name">${esc(c.name)}</span><span class="fp-place">${esc(c.place)}</span>
-          </button>`,
-      )
-      .join('')
-    feat.innerHTML = `<div class="feat-stage">
-        <div class="feat-screen" data-mode="d">
-          <div class="fw-chrome"><i></i><i></i><i></i><em id="feat-host"></em></div>
-          <video id="feat-video" muted loop playsinline preload="metadata" aria-label=""></video>
-        </div>
-        <div class="feat-modes" role="group" aria-label="Screen size">
-          <button type="button" data-feat-mode="d" aria-pressed="true">Desktop</button>
-          <button type="button" data-feat-mode="m" aria-pressed="false">Phone</button>
-        </div>
-      </div>
-      <div class="feat-info" aria-live="polite">
-        <div class="proj-meta"><span class="pill live" id="feat-status"></span><span id="feat-ind"></span></div>
-        <h3 id="feat-name"></h3>
-        <p id="feat-sum"></p>
-        <ul class="proj-built" id="feat-built"></ul>
-        <div class="feat-teams" id="feat-teams"></div>
-        <div class="proj-actions">
-          <button type="button" class="btn primary" id="feat-live">Open it live</button>
-          <button type="button" class="btn" id="feat-film">Watch the build</button>
-          <a class="link" id="feat-visit" target="_blank" rel="noopener">Visit the site ↗</a>
-        </div>
-        <p class="feat-note">A real recording of the live site. Nothing staged.</p>
-      </div>`
-    const v = $('#feat-video')
-    const showFeat = (play) => {
-      const c = featured[fi]
-      $$('[data-feat]', pick).forEach((b, i) => b.setAttribute('aria-pressed', i === fi))
-      $$('[data-feat-mode]', feat).forEach((b) =>
-        b.setAttribute('aria-pressed', b.dataset.featMode === fm),
-      )
-      feat.setAttribute('style', themeVars(c))
-      feat.classList.toggle('light', !!c.theme.light)
-      $('.feat-screen', feat).dataset.mode = fm
-      $('#feat-host').textContent = host(c.url)
-      $('#feat-status').textContent = c.status
-      $('#feat-ind').textContent = `${c.industry} · ${c.place}`
-      $('#feat-name').textContent = c.name
-      $('#feat-sum').textContent = c.summary
-      $('#feat-built').innerHTML = c.built
-        .slice(0, 4)
-        .map((b) => `<li>${esc(b)}</li>`)
-        .join('')
-      $('#feat-teams').innerHTML = (c.teams || [])
-        .map((id) => TEAMS.find((t) => t.id === id))
-        .filter(Boolean)
-        .map(
-          (t) => `<a href="#studio" class="team-chip" data-team-link="${t.id}">${esc(t.name)}</a>`,
-        )
-        .join('')
-      $('#feat-live').dataset.live = c.id
-      $('#feat-film').dataset.film = c.id
-      $('#feat-film').hidden = !hasFilm(c)
-      $('#feat-visit').href = c.url
-      v.poster = fm === 'm' ? c.walk.mPoster : c.walk.dPoster
-      v.src = fm === 'm' ? c.walk.m : c.walk.d
-      v.setAttribute(
-        'aria-label',
-        `${c.name}: ${fm === 'm' ? 'phone' : 'desktop'} walkthrough of the live site`,
-      )
-      if (play && !REDUCED) v.play().catch(() => {})
-    }
-    pick.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-feat]')
-      if (!b) return
-      fi = +b.dataset.feat
-      showFeat(true)
-      track('sb_featured_pick', { client: featured[fi].id })
-    })
-    feat.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-feat-mode]')
-      if (!b) return
-      fm = b.dataset.featMode
-      showFeat(true)
-    })
-    showFeat(false)
-    // play while on screen
-    if (!REDUCED && 'IntersectionObserver' in window) {
-      new IntersectionObserver(
-        (es) => es.forEach((e) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())),
-        { threshold: 0.3 },
-      ).observe(v)
-    }
-  }
 
   /* ---------- live right now: every live site, moving ---------- */
   const live = CLIENTS.filter((c) => c.url && c.walk)
@@ -559,6 +458,22 @@ export function createShowcase() {
       )
       .join('') +
     `<button type="button" class="work-card next demo-next" data-book data-from="demos"><span class="eyebrow">Custom software</span><strong>Need a tool like this for your business?</strong><span class="link">Talk to us →</span></button>`
+
+  /* ---------- logos settle into focus as their card comes on screen ---------- */
+  const plates = $$('.live-logo, .demo-logo, .demo-poster')
+  if (REDUCED || !('IntersectionObserver' in window)) plates.forEach((p) => p.classList.add('lit'))
+  else {
+    const lightIo = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (!e.isIntersecting) return
+          e.target.classList.add('lit')
+          lightIo.unobserve(e.target)
+        }),
+      { threshold: 0.35 },
+    )
+    plates.forEach((p) => lightIo.observe(p))
+  }
 
   const demo = $('#demo')
   const frame = $('#demo-iframe')

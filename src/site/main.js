@@ -33,7 +33,6 @@ import { getScope, setScope, onScope, toggleService } from './experience/scope-s
 import { track } from './experience/analytics.js'
 import { createDiagnostic } from './experience/diagnostic.js'
 import { createStory } from './experience/story.js'
-import { createStudio } from './experience/studio.js'
 import { LEGAL } from './legal.js'
 import { createInquiry } from './experience/inquiry.js'
 import avatarImg from './media/avatar.jpg'
@@ -109,7 +108,7 @@ const spy = new IntersectionObserver(
     }),
   { rootMargin: '-45% 0px -50% 0px' },
 )
-;['work', 'studio', 'systems', 'how', 'packages', 'luke'].forEach((id) =>
+;['work', 'find', 'systems', 'luke', 'faq'].forEach((id) =>
   spy.observe(document.getElementById(id)),
 )
 
@@ -169,11 +168,6 @@ $('#rail').innerHTML = SYSTEMS.map(
   (s) => `<button type="button" class="chip" data-explore="${s.code}">${esc(s.name)}</button>`,
 ).join('')
 
-/* ================================================================== */
-/* What we do                                                          */
-/* ================================================================== */
-createStudio()
-
 /* ---------- Founder portrait: set PORTRAIT_URL in window.SB_CONFIG once the photo is ready */
 if (CONFIG.PORTRAIT_URL) {
   const pic = new Image()
@@ -193,7 +187,7 @@ if (CONFIG.PORTRAIT_URL) {
 const inquiry = createInquiry()
 const showRecommendation = (sc) => {
   if (sc.recommend.packageId) focusPackage(sc.recommend.packageId)
-  else scrollToId('projects')
+  else showProjects()
 }
 createDiagnostic({
   onSeeIncluded: () =>
@@ -203,80 +197,16 @@ createStory({
   onChoose: showRecommendation,
 })
 
-/* ================================================================== */
-/* The four systems                                                    */
-/* ================================================================== */
-const VISUAL = {
-  CR: `<div class="mini mini-cr"><span class="b in">Hi, is anyone free tomorrow?</span><span class="b out">Yes! 9 AM or 1:30 PM?</span><span class="b in">9 works.</span><span class="tick">Booked</span></div>`,
-  GR: `<div class="mini mini-gr"><div class="flowline"><span>Ad</span><i></i><span>Page</span><i></i><span>Lead</span></div><div class="bars"><b style="--h:35%"></b><b style="--h:55%"></b><b style="--h:48%"></b><b style="--h:72%"></b><b style="--h:86%"></b></div></div>`,
-  BB: `<div class="mini mini-bb"><div class="win"><span class="bar"></span><span class="h"></span><span class="l"></span><span class="l s"></span><span class="cta">Book</span></div></div>`,
-  AO: `<div class="mini mini-ao"><svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M40 26 L100 60 M160 26 L100 60 M40 94 L100 60 M160 94 L100 60"/></svg><span class="n n1">Inbox</span><span class="n n2">CRM</span><span class="n n3">Calendar</span><span class="n n4">Team</span><span class="hub">${monogram(18)}</span></div>`,
-}
-let exSystem = 'CR'
-$('#ex-tabs').innerHTML = SYSTEMS.map(
-  (
-    s,
-  ) => `<button type="button" class="ex-tab" role="tab" data-tab="${s.code}" aria-selected="${s.code === exSystem}">
-    <span><strong>${esc(s.name)}</strong><em>${esc(SYSTEM_LINES[s.code])}</em></span></button>`,
-).join('')
-const inPackages = (code) => PACKAGES.filter((p) => p.services.includes(code)).map((p) => p.name)
-function renderExplorer(keepOpen) {
-  const s = system(exSystem)
-  const picked = new Set(getScope().selectedServiceIds)
-  const panel = $('#ex-panel')
-  if (!keepOpen) {
-    panel.classList.remove('swap')
-    void panel.offsetWidth
-    panel.classList.add('swap')
-  }
-  panel.innerHTML = `
-    <div class="ex-top">
-      <div class="ex-head"><h3 class="display">${esc(s.name)}</h3><p class="lede">${esc(SYSTEM_LINES[s.code])}</p></div>
-      ${VISUAL[s.code]}
-    </div>
-    <div class="ex-two">
-      <div class="sh-block"><h4>The problem</h4><p>${esc(s.problem)}</p></div>
-      <div class="sh-block"><h4>What changes</h4><p>${esc(s.outcome)}</p></div>
-    </div>
-    <div class="sh-block"><h4>How it flows</h4><div class="flow">${s.process
-      .map(
-        (f, i) =>
-          `${i ? '<i></i>' : ''}<span style="animation-delay:${0.1 + i * 0.06}s">${esc(f)}</span>`,
-      )
-      .join('')}</div></div>
-    <div class="sh-block"><h4>What’s included</h4>
-      <div class="svc-list">${servicesOf(s.code)
-        .map((v) => {
-          const pk = inPackages(v.code)
-          const on = picked.has(v.code)
-          return `<details class="svc" data-svc="${v.code}"${keepOpen === v.code ? ' open' : ''}>
-            <summary><strong>${esc(v.name)}</strong><span class="badge">${soldAsLabel[v.soldAs]}</span></summary>
-            <dl>
-              <div><dt>You get</dt><dd>${esc(v.deliverables)}</dd></div>
-              <div><dt>You provide</dt><dd>${esc(v.client)}</dd></div>
-              <div><dt>After launch</dt><dd>${esc(v.ongoing)}</dd></div>
-              <div><dt>Where it’s sold</dt><dd>${pk.length ? `In ${pk.join(', ')}` : v.soldAs.startsWith('project') ? 'As a one-time project' : 'As an add-on'}</dd></div>
-            </dl>
-            <button type="button" class="link" data-add="${v.code}" aria-pressed="${on}">${on ? '✓ In your scope (remove)' : '+ Add to my scope'}</button>
-          </details>`
-        })
-        .join('')}</div>
-    </div>
-    <p class="muted" style="font-size:14px">Upgrades: ${esc(s.upgrades)}.</p>`
-  $$('.ex-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === exSystem))
-}
-$('#ex-tabs').addEventListener('click', (e) => {
-  const t = e.target.closest('[data-tab]')
-  if (!t) return
-  exSystem = t.dataset.tab
-  renderExplorer()
-  track('sb_system_explored', { system: exSystem })
-})
-renderExplorer()
+// hero chips and work sheets point at a system: open "Build your own" on that system
 const explore = (code) => {
-  exSystem = code
-  renderExplorer()
+  setView('composer')
   scrollToId('systems')
+  const g = document.getElementById('cg-' + code)
+  if (g) {
+    g.classList.remove('focus')
+    void g.offsetWidth
+    g.classList.add('focus')
+  }
   track('sb_system_explored', { system: code })
 }
 
@@ -304,12 +234,18 @@ const moveThumb = () => {
   thumb.style.left = on.offsetLeft + 'px'
   thumb.style.width = on.offsetWidth + 'px'
 }
-const setView = (v) => {
+function setView(v) {
   $$('[data-view]', ctoggle).forEach((x) => x.setAttribute('aria-pressed', x.dataset.view === v))
   $('#view-packages').hidden = v !== 'packages'
   $('#view-composer').hidden = v !== 'composer'
+  $('#view-projects').hidden = v !== 'projects'
   moveThumb()
   if (v === 'composer') track('sb_composer_opened', {}, { once: true })
+  if (v === 'projects') track('sb_projects_opened', {}, { once: true })
+}
+function showProjects() {
+  setView('projects')
+  scrollToId('systems')
 }
 ctoggle.addEventListener('click', (e) => {
   const b = e.target.closest('[data-view]')
@@ -350,7 +286,7 @@ function renderPlans() {
       <p class="muted">Pick exactly the services you need, or scope a one-time build.</p>
       <div style="display:grid;gap:10px;margin-top:auto">
         <button type="button" class="btn" data-view-composer>Build your own</button>
-        <a class="link" href="#projects" style="justify-self:center;font-size:14px">See one-time projects →</a>
+        <button type="button" class="link" data-view-projects style="justify-self:center;font-size:14px">See one-time projects →</button>
       </div></article>`
 }
 renderPlans()
@@ -395,7 +331,7 @@ $('#compare-btn').addEventListener('click', (e) => {
 
 $('#comp-list').innerHTML = SYSTEMS.map(
   (s) =>
-    `<fieldset class="comp-group"><legend>${esc(s.name)}</legend>${servicesOf(s.code)
+    `<fieldset class="comp-group" id="cg-${s.code}"><legend>${esc(s.name)}</legend><p class="cg-line">${esc(SYSTEM_LINES[s.code])}</p>${servicesOf(s.code)
       .map(
         (
           v,
@@ -439,7 +375,7 @@ function renderComposer() {
 }
 
 /* ================================================================== */
-/* Projects + upgrade path                                             */
+/* One-time projects                                                   */
 /* ================================================================== */
 $('#builds').innerHTML = PROJECTS.map(
   (p) =>
@@ -449,31 +385,6 @@ $('#process').innerHTML = PROJECT_PROCESS.map(
   (p, i) =>
     `<li><b>${String(i + 1).padStart(2, '0')}</b><strong>${esc(p.step)}</strong><span>${esc(p.note)}</span></li>`,
 ).join('')
-const PATH = [
-  { step: 'Project', note: 'Build the brand, site or tool.', tag: 'Quoted' },
-  ...PACKAGES.map((p) => ({
-    step: p.name,
-    note: p.outcome + '.',
-    tag: showValue(p.management) ? `${money(p.management.value)}/mo` : 'Monthly',
-  })),
-]
-const pathEl = $('#path-track')
-pathEl.innerHTML = PATH.map(
-  (p, i) =>
-    `<div class="path-step"><span class="node">${String(i + 1).padStart(2, '0')}</span><strong>${esc(p.step)}</strong><span>${esc(p.note)}</span><em>${esc(p.tag)}</em></div>`,
-).join('')
-const pathSteps = $$('.path-step', pathEl)
-const onPath = () => {
-  const r = pathEl.getBoundingClientRect()
-  const p = REDUCED
-    ? 1
-    : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.6)))
-  pathEl.style.setProperty('--p', p)
-  pathSteps.forEach((s, i) => s.classList.toggle('on', p >= i / (PATH.length - 1) - 0.02))
-}
-addEventListener('scroll', onPath, { passive: true })
-onPath()
-
 /* ---------- FAQ ---------- */
 $('#faq-list').innerHTML = FAQ.map(
   (f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`,
@@ -503,7 +414,6 @@ onScope(() => {
   renderPlans()
   renderComposer()
   renderScopeBar()
-  renderExplorer($('#ex-panel details[open]')?.dataset.svc || '')
 })
 renderComposer()
 renderScopeBar()
@@ -707,6 +617,10 @@ document.addEventListener('click', (e) => {
     return explore(ex.dataset.explore)
   }
   if (t.closest('[data-view-composer]')) return setView('composer')
+  if (t.closest('[data-view-projects], a[href="#projects"]')) {
+    e.preventDefault()
+    return showProjects()
+  }
   const p = t.closest('[data-plan]')
   if (p) return openPackage(p.dataset.plan, e)
   if (t.closest('[data-performance]')) return openPerformance(e)

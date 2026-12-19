@@ -126,7 +126,7 @@ for (const kind of ['desktop', 'phone']) {
     const anchors = await page.evaluate(() =>
       [
         'top',
-        'featured',
+        'find',
         'start',
         'how',
         'journey',
@@ -134,7 +134,6 @@ for (const kind of ['desktop', 'phone']) {
         'work',
         'packages',
         'projects',
-        'studio',
         'luke',
         'faq',
         'inquiry',
@@ -278,7 +277,7 @@ for (const kind of ['desktop', 'phone']) {
     const page = await ctx.newPage()
     await page.goto(URL_)
     await page.waitForTimeout(800)
-    for (const id of ['featured', 'work', 'studio', 'start', 'systems', 'packages', 'luke', 'inquiry']) {
+    for (const id of ['work', 'find', 'start', 'how', 'systems', 'packages', 'luke', 'inquiry']) {
       await page.evaluate(
         (id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' }),
         id,
@@ -317,7 +316,7 @@ for (const kind of ['desktop', 'phone']) {
   const { ctx, page } = await open('phone')
   await page.click('.burger')
   await page.waitForTimeout(500)
-  await page.click('#menu a[href="#packages"]')
+  await page.click('#menu a[href="#systems"]')
   await page.waitForTimeout(900)
   const stuck = await page.evaluate(
     () =>
@@ -335,7 +334,7 @@ for (const kind of ['desktop', 'phone']) {
   const work = await page.evaluate(() => ({
     names: [...document.querySelectorAll('#live-grid .live-card h3')].map((h) => h.textContent),
     links: [...document.querySelectorAll('#live-grid .live-info a.link')].map((a) => a.href),
-    broken: [...document.querySelectorAll('#work img, #featured img')]
+    broken: [...document.querySelectorAll('#work img')]
       .filter((i) => i.complete && i.naturalWidth === 0)
       .map((i) => i.src),
   }))
@@ -371,36 +370,29 @@ for (const kind of ['desktop', 'phone']) {
     moving.length > 0 && moving.every((v) => v.ready >= 2 && !v.paused),
     JSON.stringify(moving),
   )
-  // featured reel: switch project and screen size
-  await page.evaluate(() =>
-    document.getElementById('featured').scrollIntoView({ behavior: 'instant' }),
-  )
-  await page.click('#feat-pick [data-feat="1"]')
-  await page.click('[data-feat-mode="m"]')
-  await page.waitForTimeout(1800)
-  const feat = await page.evaluate(() => {
-    const v = document.getElementById('feat-video')
-    return {
-      name: document.getElementById('feat-name').textContent,
-      mode: document.querySelector('.feat-screen').dataset.mode,
-      src: v.currentSrc.split('/').pop(),
-      ready: v.readyState,
-      live: document.getElementById('feat-live').dataset.live,
-    }
+  // logos: every client plate is the same size, and the Faith Found / LICO logos load
+  const logos = await page.evaluate(async () => {
+    const plates = [...document.querySelectorAll('#live-grid .live-logo')].map((e) => {
+      const r = e.getBoundingClientRect()
+      return `${Math.round(r.width)}x${Math.round(r.height)}`
+    })
+    const srcs = [
+      document.querySelector('#proj-faith .live-logo img')?.src,
+      document.querySelector('#demo-grid .demo-poster img, #demo-grid .demo-logo img')?.src,
+    ]
+    const ok = await Promise.all(
+      srcs.map((u) => (u ? fetch(u).then((r) => r.ok, () => false) : false)),
+    )
+    return { sizes: [...new Set(plates)], srcs: srcs.map((u) => (u || '').slice(0, 40)), ok }
   })
-  await page.screenshot({ path: `${OUT}/${kind}-featured.png` })
   check(
     'UX-22',
-    `${kind}: featured reel switches project and phone/desktop, video loads`,
-    feat.name === 'Divine Detailing' &&
-      feat.mode === 'm' &&
-      /divine-m/.test(feat.src) &&
-      feat.ready >= 2 &&
-      feat.live === 'divine',
-    JSON.stringify(feat),
+    `${kind}: logo plates share one size; Faith Found and LICO logos load`,
+    logos.sizes.length === 1 && logos.ok.every(Boolean),
+    JSON.stringify(logos),
   )
   // live view: the real site, framed in this page, desktop then phone width
-  await page.click('#feat-live')
+  await page.click('#live-grid .btn[data-live="divine"]')
   await page.waitForTimeout(400)
   const lv = await page.evaluate(() => {
     const f = document.getElementById('demo-iframe')
@@ -424,7 +416,7 @@ for (const kind of ['desktop', 'phone']) {
   const lvAfter = await page.evaluate(() => ({
     hidden: document.getElementById('demo').hidden,
     src: document.getElementById('demo-iframe').getAttribute('src'),
-    back: document.activeElement.id,
+    back: document.activeElement.matches('.btn[data-live="divine"]'),
   }))
   check(
     'UX-27',
@@ -439,7 +431,7 @@ for (const kind of ['desktop', 'phone']) {
       (kind === 'phone' || narrow < wide * 0.5) &&
       lvAfter.hidden &&
       lvAfter.src === 'about:blank' &&
-      lvAfter.back === 'feat-live',
+      lvAfter.back === true,
     JSON.stringify({ lv, wide, narrow, lvAfter }),
   )
   await page.evaluate(() => document.getElementById('work').scrollIntoView({ behavior: 'instant' }))
@@ -581,25 +573,41 @@ for (const kind of ['desktop', 'phone']) {
 }
 for (const kind of ['desktop', 'phone']) {
   const { ctx, page, errors } = await open(kind)
-  await page.evaluate(() => document.getElementById('studio').scrollIntoView({ behavior: 'instant' }))
-  await page.waitForTimeout(500)
-  const teams = await page.$$eval('#teams .team h3', (h) => h.map((x) => x.textContent))
-  const all = await page.$$eval('#log .log-row', (r) => r.length)
-  await page.click('#log-filter [data-log="team:growth"]')
-  const growth = await page.$$eval('#log .log-row', (r) => r.map((x) => x.dataset.team))
-  await page.click('#log-filter [data-log="all"]')
-  await page.click('[data-log-more]')
-  const expanded = await page.$$eval('#log .log-row', (r) => r.length)
-  await page.screenshot({ path: `${OUT}/${kind}-studio.png` })
+  const removed = await page.evaluate(() =>
+    ['featured', 'studio', 'teams', 'log'].filter((id) => document.getElementById(id)),
+  )
+  await page.evaluate(() => document.getElementById('systems').scrollIntoView({ behavior: 'instant' }))
+  await page.waitForTimeout(400)
+  await page.click('#config-toggle [data-view="projects"]')
+  await page.waitForTimeout(300)
+  const views = await page.evaluate(() => ({
+    packages: !document.getElementById('view-packages').hidden,
+    projects: !document.getElementById('view-projects').hidden,
+    builds: document.querySelectorAll('#builds [data-project]').length,
+    steps: [...document.querySelectorAll('.find-steps a')].map((a) => a.getAttribute('href')),
+  }))
+  await page.screenshot({ path: `${OUT}/${kind}-find-projects.png` })
+  const code = await page.$eval('#builds [data-project]', (b) => b.dataset.project)
+  await page.click('#builds [data-project]')
+  await page.waitForTimeout(1200)
+  const sent = await page.evaluate((code) => {
+    const r = document.getElementById('inquiry').getBoundingClientRect()
+    return {
+      scope: JSON.parse(sessionStorage.getItem('sb-scope') || localStorage.getItem('sb-scope') || '{}'),
+      nearForm: r.top < innerHeight && r.bottom > 0,
+      code,
+    }
+  }, code)
   check(
     'UX-28',
-    `${kind}: studio shows the four teams and a filterable, dated log`,
-    teams.join('|') === 'Vision Enhancing Team|Design Team|Integration Team|Growth Team' &&
-      all === 6 &&
-      growth.length > 0 &&
-      growth.every((t) => t === 'growth') &&
-      expanded > all,
-    JSON.stringify({ teams, all, growth, expanded }),
+    `${kind}: one guided section: problem → story → packages/build/projects → form`,
+    !removed.length &&
+      !views.packages &&
+      views.projects &&
+      views.builds > 0 &&
+      views.steps.join(' ') === '#start #how #systems #inquiry' &&
+      sent.nearForm,
+    JSON.stringify({ removed, views, nearForm: sent.nearForm }),
   )
   const luke = await page.evaluate(() => ({
     title: document.getElementById('luke-title')?.textContent,
@@ -635,7 +643,7 @@ for (const kind of ['desktop', 'phone']) {
       /do not sell/i.test(priv.text),
     '',
   )
-  check('UX-19', `${kind}: no page errors in studio, founder and legal`, !errors.length, errors.join(' | '))
+  check('UX-19', `${kind}: no page errors in find, founder and legal`, !errors.length, errors.join(' | '))
   await ctx.close()
 }
 {
