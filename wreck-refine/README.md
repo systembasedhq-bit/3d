@@ -10,7 +10,7 @@ Static, multi-page site for Wreck & Refine Landscape LLC (Rochester, NY). No fra
 | All Services (the **Services** nav link) | `site/services.html` |
 | Landscaping & Cleanups | `site/landscaping-cleanups.html` |
 | Tree Work | `site/tree-work.html` |
-| Lawns, Grading & Drainage | `site/lawns-grading-drainage.html` |
+| Lawns, Grading & Drainage | `site/excavating-drainage-grading.html` |
 | Patios, Pavers & Retaining Walls | `site/patios-pavers-retaining-walls.html` |
 | Concrete & Stone Driveways | `site/concrete-stone-driveways.html` |
 | Property Maintenance | `site/property-maintenance.html` |
@@ -19,7 +19,7 @@ Static, multi-page site for Wreck & Refine Landscape LLC (Rochester, NY). No fra
 | Request an estimate | `site/estimate.html` |
 | Contact | `site/contact.html` |
 
-**Services** in the nav goes to the All Services page. The chevron or a hover opens a mega menu, where each category links to its own page and each service links to its section on that page (for example `lawns-grading-drainage.html#french-drains`). Every "Ask about…" button opens the estimate form with that service already ticked (`estimate.html?s=french-drains`).
+**Services** in the nav goes to the All Services page. The chevron or a hover opens a mega menu, where each category links to its own page and each service links to its section on that page (for example `excavating-drainage-grading.html#french-drains`). Every "Ask about…" button opens the estimate form with that service already ticked (`estimate.html?s=french-drains`).
 
 ## Editing
 
@@ -108,7 +108,11 @@ All photos come from the client's Drive folder "Landscape photos-2" (281 photos)
 
 Each category page shows its own pairs and photos. The Projects & Gallery page shows them all, grouped by category, and any photo opens full screen.
 
-- **Drag sliders.** Pairs marked `slide: true` were shot from about the same spot. `tools/align.py` lines them up (feature matching) and crops both to the area they share, so the wipe lands cleanly. Pairs taken from different angles sit side by side instead.
+- **Drag sliders.** Every before/after is a drag slider. Pairs marked `slide: true` were shot from about the same spot: `tools/align.py` lines them up (feature matching) and crops both to the area they share, so the wipe lands cleanly. Pairs shot from a different spot are cropped to one shared frame by `tools/export.py`; `fb` / `fa` (`[x, y, zoom]`, fractions) move the crop onto the same subject in the before / after photo.
+- **Home slideshow.** `SHOW` in `build.mjs` lists the slides: `{ ba: key }` for a slider, or `{ steps: [[photo, label], ...] }` for a job shown in stages (`plain: true` drops the step numbers when the photos are separate jobs). `SHOW_GROUPS` are the tabs.
+- **Local SEO.** `biz.towns` in `data.mjs` feeds the "Where we work" band, the schema `areaServed` and the page copy. Descriptions and keywords per page are in `seo.mjs`.
+- **Contact.** Set `biz.email` in `data.mjs` to show the Email button on the Contact page.
+- **Customer video.** Put the video and a poster image in `site/media` and fill in `testimonial` in `data.mjs`; the home page section appears once `video` is set.
 - **Exporting.** `tools/export.py` writes each photo as WebP: `<name>.webp` at up to 2400 px for full-screen covers and 1600 px for the rest, plus `<name>-m.webp` for phones. It also writes `media/manifest.json` (pixel sizes) for the page builder.
 
 To change photos:

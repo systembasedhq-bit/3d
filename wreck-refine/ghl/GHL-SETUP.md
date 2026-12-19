@@ -14,7 +14,8 @@ The **path must match exactly**, because the menus and buttons link to these pat
 | All Services | `/services` | `services.html` |
 | Landscaping & Cleanups | `/landscaping-cleanups` | `landscaping-cleanups.html` |
 | Tree Work | `/tree-work` | `tree-work.html` |
-| Lawns, Grading & Drainage | `/lawns-grading-drainage` | `lawns-grading-drainage.html` |
+| Excavating, Drainage & Grading | `/excavating-drainage-grading` | `excavating-drainage-grading.html` |
+| Demolition, Debris & Junk Removal | `/demolition-debris-junk-removal` | `demolition-debris-junk-removal.html` |
 | Patios, Pavers & Retaining Walls | `/patios-pavers-retaining-walls` | `patios-pavers-retaining-walls.html` |
 | Concrete & Stone Driveways | `/concrete-stone-driveways` | `concrete-stone-driveways.html` |
 | Property Maintenance | `/property-maintenance` | `property-maintenance.html` |
@@ -59,10 +60,11 @@ The **address** goes in GHL's own **Street Address** field and the **source** in
 
 - **Landscaping & Cleanups:** Spring and fall cleanups, Mulch, Bed edging, Weeding, Planting, Shrub trimming, Brush clearing
 - **Tree Work:** Tree trimming and pruning, Tree removal, Storm damage cleanup, Stump grinding, Limb and brush haul-off
-- **Lawns, Grading & Drainage:** Sod, Hydroseeding, Seed and straw, Topsoil, Grading, French drains, Catch basins
+- **Excavating, Drainage & Grading:** Excavating, Sod, Hydroseeding, Seed and straw, Topsoil, Grading, French drains, Catch basins
+- **Demolition, Debris & Junk Removal:** Shed, deck and fence demolition, Debris removal, Junk removal, Land and lot clearing, Landscape tear-outs
 - **Patios, Pavers & Retaining Walls:** Paver patios and walkways, Flagstone steps, Retaining walls, Polymeric sand
 - **Concrete & Stone Driveways:** Concrete driveways, Sidewalks and slabs, Gravel driveways, Stone pads
-- **Property Maintenance:** Power washing, Gutter cleanouts, Mailbox installs
+- **Property Maintenance:** Power washing, Gutter cleanouts
 - **Snow Plowing:** Seasonal plowing, Per-trip plowing, Shoveling add-ons
 
 ### 2b. Custom values

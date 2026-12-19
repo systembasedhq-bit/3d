@@ -44,7 +44,17 @@ for key,p in data['projects'].items():
     if p.get('slide'):
         out(Image.open(ALN+key+'-before.jpg'),f'ba-{key}-b',1800,900); out(Image.open(ALN+key+'-after.jpg'),f'ba-{key}-a',1800,900)
     else:
-        out(Image.open(FULL+p['before']+'.jpg'),f'ba-{key}-b',1200,640); out(Image.open(FULL+p['after']+'.jpg'),f'ba-{key}-a',1200,640)
+        # shot from a different spot: crop both to one frame (same shape, subject placed by fb/fa) so the drag slider still reads
+        b,a=[trim(ImageOps.exif_transpose(Image.open(FULL+p[k]+'.jpg')).convert('RGB')) for k in ('before','after')]
+        r=p.get('ratio') or (4/5 if min(b.width/b.height,a.width/a.height)<1 else 4/3)
+        def frame(im,f):
+            fx,fy,z=(list(f)+[1])[:3] if f else (.5,.5,1)
+            w,h=im.size; cw,ch=(h*r,h) if w/h>r else (w,w/r); cw/=z; ch/=z
+            x=min(max(0,fx*w-cw/2),w-cw); y=min(max(0,fy*h-ch/2),h-ch)
+            return im.crop((round(x),round(y),round(x+cw),round(y+ch)))
+        b,a=frame(b,p.get('fb')),frame(a,p.get('fa'))
+        sz=(min(b.width,a.width),min(b.height,a.height)); sz=(sz[0],round(sz[0]/r))
+        out(b.resize(sz,Image.LANCZOS),f'ba-{key}-b',1800,900); out(a.resize(sz,Image.LANCZOS),f'ba-{key}-a',1800,900)
 # keep sizes of hand-made assets
 for n in ['emblem','wordmark','logo-full']:
     man[n]=list(Image.open(M+n+'.webp').size)

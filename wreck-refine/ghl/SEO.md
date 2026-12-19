@@ -23,17 +23,17 @@ After every page is filled in and published:
 ```
 Landscaping in Rochester, NY | Wreck & Refine Landscape
 ```
-**Content → Description** (146 characters)
+**Content → Description** (161 characters)
 ```
-Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver patios, retaining walls, driveways, power washing and snow plowing.
+Owner-operated landscaping in Rochester, Webster, Penfield, Fairport and Pittsford, NY: cleanups, mulch, tree work, excavating, junk removal, patios and plowing.
 ```
 **Keywords**
 ```
-landscaping Rochester NY, landscaper Rochester NY, landscaping company Monroe County, yard cleanup Rochester NY, mulch installation Rochester NY, tree removal Rochester NY, paver patio Rochester NY, retaining walls Rochester NY, snow plowing Rochester NY, power washing Rochester NY
+landscaping Rochester NY, landscaper Rochester NY, landscaping company Monroe County, yard cleanup Rochester NY, mulch installation Rochester NY, tree removal Rochester NY, paver patio Rochester NY, retaining walls Rochester NY, snow plowing Rochester NY, power washing Rochester NY, landscaping Webster NY, landscaping Penfield NY, landscaping Fairport NY, landscaping Pittsford NY, landscaping Greece NY, landscaping Irondequoit NY, landscape rebuild Rochester NY, landscaper near me
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-index.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-index.jpg
 ```
 Image alt text: `Wreck & Refine Landscape logo, slogan and phone number (585) 727-5050 over a finished front bed in Rochester, NY`
 
@@ -59,7 +59,7 @@ https://wreckandrefinelandscaping.com/
       "name": "Wreck & Refine Landscape LLC",
       "url": "https://wreckandrefinelandscaping.com/",
       "telephone": "+1-585-727-5050",
-      "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+      "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -69,10 +69,162 @@ https://wreckandrefinelandscaping.com/
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -85,8 +237,8 @@ https://wreckandrefinelandscaping.com/
         "Wreck and Refine Landscaping"
       ],
       "slogan": "Wreck the mess. Refine the rest.",
-      "description": "Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver patios, retaining walls, driveways, power washing and snow plowing.",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-index.jpg",
+      "description": "Owner-operated landscaping in Rochester, Webster, Penfield, Fairport and Pittsford, NY: cleanups, mulch, tree work, excavating, junk removal, patios and plowing.",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-index.jpg",
       "knowsAbout": [
         "Spring and fall cleanups",
         "Mulch",
@@ -100,6 +252,7 @@ https://wreckandrefinelandscaping.com/
         "Storm damage cleanup",
         "Stump grinding",
         "Limb and brush haul-off",
+        "Excavating",
         "Sod",
         "Hydroseeding",
         "Seed and straw",
@@ -107,6 +260,11 @@ https://wreckandrefinelandscaping.com/
         "Grading",
         "French drains",
         "Catch basins",
+        "Shed, deck and fence demolition",
+        "Debris removal",
+        "Junk removal",
+        "Land and lot clearing",
+        "Landscape tear-outs",
         "Paver patios and walkways",
         "Flagstone steps",
         "Retaining walls",
@@ -117,7 +275,6 @@ https://wreckandrefinelandscaping.com/
         "Stone pads",
         "Power washing",
         "Gutter cleanouts",
-        "Mailbox installs",
         "Seasonal plowing",
         "Per-trip plowing",
         "Shoveling add-ons"
@@ -226,9 +383,16 @@ https://wreckandrefinelandscaping.com/
           },
           {
             "@type": "OfferCatalog",
-            "name": "Lawns, Grading & Drainage",
-            "url": "https://wreckandrefinelandscaping.com/lawns-grading-drainage",
+            "name": "Excavating, Drainage & Grading",
+            "url": "https://wreckandrefinelandscaping.com/excavating-drainage-grading",
             "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Excavating"
+                }
+              },
               {
                 "@type": "Offer",
                 "itemOffered": {
@@ -276,6 +440,48 @@ https://wreckandrefinelandscaping.com/
                 "itemOffered": {
                   "@type": "Service",
                   "name": "Catch basins"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Demolition, Debris & Junk Removal",
+            "url": "https://wreckandrefinelandscaping.com/demolition-debris-junk-removal",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Shed, deck and fence demolition"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Debris removal"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Junk removal"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Land and lot clearing"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Landscape tear-outs"
                 }
               }
             ]
@@ -368,13 +574,6 @@ https://wreckandrefinelandscaping.com/
                   "@type": "Service",
                   "name": "Gutter cleanouts"
                 }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Mailbox installs"
-                }
               }
             ]
           },
@@ -417,7 +616,7 @@ https://wreckandrefinelandscaping.com/
           "name": "Who actually shows up?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The owner. Wreck & Refine is owner-operated and the owner is on every job, so you deal with the person doing the work from the first walk-through to the cleanup."
+            "text": "Our crews, with the owner running the job. Wreck & Refine is owner-operated: the owner walks the property with you, prices it and checks the work through to the cleanup."
           }
         },
         {
@@ -466,9 +665,9 @@ https://wreckandrefinelandscaping.com/
 ```
 Landscaping Services in Rochester, NY | Wreck & Refine
 ```
-**Content → Description** (154 characters)
+**Content → Description** (155 characters)
 ```
-Every Wreck & Refine service in one place: cleanups and mulch, tree work, lawns and drainage, patios and walls, driveways, power washing and snow plowing.
+Landscaping across Rochester and Monroe County: cleanups, mulch, tree work, excavating, drainage, demo and junk removal, patios, walls, driveways and snow.
 ```
 **Keywords**
 ```
@@ -476,7 +675,7 @@ landscaping services Rochester NY, hardscaping Rochester NY, lawn and landscape 
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-services.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-services.jpg
 ```
 Image alt text: `Front bed rebuilt in black mulch with boulders`
 
@@ -492,7 +691,7 @@ https://wreckandrefinelandscaping.com/services
     {
       "@type": "WebPage",
       "name": "Landscaping Services in Rochester, NY | Wreck & Refine",
-      "description": "Every Wreck & Refine service in one place: cleanups and mulch, tree work, lawns and drainage, patios and walls, driveways, power washing and snow plowing.",
+      "description": "Landscaping across Rochester and Monroe County: cleanups, mulch, tree work, excavating, drainage, demo and junk removal, patios, walls, driveways and snow.",
       "url": "https://wreckandrefinelandscaping.com/services",
       "about": {
         "@type": "HomeAndConstructionBusiness",
@@ -500,7 +699,7 @@ https://wreckandrefinelandscaping.com/services
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -510,10 +709,162 @@ https://wreckandrefinelandscaping.com/services
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -552,17 +903,17 @@ https://wreckandrefinelandscaping.com/services
 ```
 Yard Cleanups & Mulch in Rochester, NY | Wreck & Refine
 ```
-**Content → Description** (156 characters)
+**Content → Description** (143 characters)
 ```
-Spring and fall cleanups, mulch, bed edging, weeding, planting, shrub trimming and brush clearing in Rochester, NY. Debris hauled away. Call (585) 727-5050.
+Yard cleanups, mulch, edging, weeding, planting, shrub trimming and brush clearing in Rochester, Webster, Penfield, Fairport and Pittsford, NY.
 ```
 **Keywords**
 ```
-yard cleanup Rochester NY, spring cleanup Rochester NY, fall cleanup Rochester NY, mulch installation Rochester NY, bed edging Rochester NY, shrub trimming Rochester NY, brush clearing Rochester NY, landscaping Monroe County
+yard cleanup Rochester NY, spring cleanup Rochester NY, fall cleanup Rochester NY, mulch installation Rochester NY, bed edging Rochester NY, shrub trimming Rochester NY, brush clearing Rochester NY, landscaping Monroe County, yard cleanup Webster NY, mulch Penfield NY, fall cleanup Fairport NY, landscape cleanup Pittsford NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-landscaping-cleanups.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-landscaping-cleanups.jpg
 ```
 Image alt text: `Front bed rebuilt in black mulch with boulders, clean curve along the walk`
 
@@ -589,14 +940,14 @@ https://wreckandrefinelandscaping.com/landscaping-cleanups
       ],
       "description": "The yard you keep putting off. We clear it out, cut clean edges, lay fresh mulch and leave the beds looking finished, with every bag of debris hauled away.",
       "url": "https://wreckandrefinelandscaping.com/landscaping-cleanups",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-landscaping-cleanups.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-landscaping-cleanups.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -606,10 +957,162 @@ https://wreckandrefinelandscaping.com/landscaping-cleanups
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -621,10 +1124,162 @@ https://wreckandrefinelandscaping.com/landscaping-cleanups
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -730,17 +1385,17 @@ https://wreckandrefinelandscaping.com/landscaping-cleanups
 ```
 Tree Removal & Trimming in Rochester, NY | Wreck & Refine
 ```
-**Content → Description** (148 characters)
+**Content → Description** (152 characters)
 ```
-Tree trimming and pruning, tree removal, storm damage cleanup, stump grinding and limb haul-off in Rochester and Monroe County. Call (585) 727-5050.
+Tree removal, trimming, storm cleanup and stump grinding in Rochester, Webster, Irondequoit, Penfield and Greece, NY. Debris hauled off. (585) 727-5050.
 ```
 **Keywords**
 ```
-tree removal Rochester NY, tree trimming Rochester NY, tree service Rochester NY, stump grinding Rochester NY, storm damage cleanup Rochester NY, limb removal Monroe County
+tree removal Rochester NY, tree trimming Rochester NY, tree service Rochester NY, stump grinding Rochester NY, storm damage cleanup Rochester NY, limb removal Monroe County, tree removal Webster NY, tree service Irondequoit NY, stump grinding Penfield NY, tree trimming Greece NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-tree-work.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-tree-work.jpg
 ```
 Image alt text: `Bucket truck working on a tree removal at sundown`
 
@@ -765,14 +1420,14 @@ https://wreckandrefinelandscaping.com/tree-work
       ],
       "description": "Limbs over the roof, trees that need to come down, a yard full of storm debris. We cut it back, take it down and haul every piece of it away.",
       "url": "https://wreckandrefinelandscaping.com/tree-work",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-tree-work.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-tree-work.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -782,10 +1437,162 @@ https://wreckandrefinelandscaping.com/tree-work
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -797,10 +1604,162 @@ https://wreckandrefinelandscaping.com/tree-work
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -884,29 +1843,29 @@ https://wreckandrefinelandscaping.com/tree-work
 
 ---
 
-## Lawns, Grading & Drainage  ·  page path `/lawns-grading-drainage`  ·  paste-in `lawns-grading-drainage.html`
+## Excavating, Drainage & Grading  ·  page path `/excavating-drainage-grading`  ·  paste-in `excavating-drainage-grading.html`
 
-**Content → Title** (57 characters)
+**Content → Title** (47 characters)
 ```
-Sod, Grading & Drainage in Rochester, NY | Wreck & Refine
+Excavating, Drainage & Grading in Rochester, NY
 ```
-**Content → Description** (144 characters)
+**Content → Description** (149 characters)
 ```
-New lawns from sod, hydroseeding or seed and straw, plus topsoil, grading, french drains and catch basins in Rochester, NY. Call (585) 727-5050.
+Excavating, grading, french drains, catch basins, topsoil and new lawns in Rochester, Webster, Penfield, Henrietta and Pittsford, NY. (585) 727-5050.
 ```
 **Keywords**
 ```
-sod installation Rochester NY, hydroseeding Rochester NY, lawn installation Rochester NY, yard grading Rochester NY, french drain installation Rochester NY, yard drainage Rochester NY, catch basin installation Monroe County, topsoil Rochester NY
+excavating Rochester NY, excavation contractor Rochester NY, yard grading Rochester NY, french drain installation Rochester NY, yard drainage Rochester NY, catch basin installation Monroe County, sod installation Rochester NY, hydroseeding Rochester NY, topsoil Rochester NY, excavating Webster NY, yard grading Webster NY, french drain Penfield NY, drainage contractor Monroe County, skid steer work Rochester NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-lawns-grading-drainage.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-excavating-drainage-grading.jpg
 ```
 Image alt text: `Renovated front lawn, thick and striped, in front of a split-level house`
 
 **Links & tags → Canonical URL**
 ```
-https://wreckandrefinelandscaping.com/lawns-grading-drainage
+https://wreckandrefinelandscaping.com/excavating-drainage-grading
 ```
 **Schema markup**
 ```json
@@ -915,8 +1874,9 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
   "@graph": [
     {
       "@type": "Service",
-      "name": "Lawns, Grading & Drainage",
+      "name": "Excavating, Drainage & Grading",
       "serviceType": [
+        "Excavating",
         "Sod",
         "Hydroseeding",
         "Seed and straw",
@@ -925,16 +1885,16 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
         "French drains",
         "Catch basins"
       ],
-      "description": "Bare patches, soggy corners and water heading for the foundation. We fix the ground first, then put a lawn on it that lasts.",
-      "url": "https://wreckandrefinelandscaping.com/lawns-grading-drainage",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-lawns-grading-drainage.jpg",
+      "description": "Machine work done right: digging out, cutting grade so water runs away from the house, drains where it pools, then topsoil and a lawn that lasts.",
+      "url": "https://wreckandrefinelandscaping.com/excavating-drainage-grading",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-excavating-drainage-grading.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -944,10 +1904,162 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -959,10 +2071,162 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -972,8 +2236,16 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Lawns, Grading & Drainage",
+        "name": "Excavating, Drainage & Grading",
         "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Excavating",
+              "description": "Skid steer work: digging out old landscaping, beds, pads and trenches, and hauling the spoil away."
+            }
+          },
           {
             "@type": "Offer",
             "itemOffered": {
@@ -1051,8 +2323,472 @@ https://wreckandrefinelandscaping.com/lawns-grading-drainage
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Lawns, Grading & Drainage",
-          "item": "https://wreckandrefinelandscaping.com/lawns-grading-drainage"
+          "name": "Excavating, Drainage & Grading",
+          "item": "https://wreckandrefinelandscaping.com/excavating-drainage-grading"
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+## Demolition, Debris & Junk Removal  ·  page path `/demolition-debris-junk-removal`  ·  paste-in `demolition-debris-junk-removal.html`
+
+**Content → Title** (50 characters)
+```
+Demolition, Debris & Junk Removal in Rochester, NY
+```
+**Content → Description** (155 characters)
+```
+Shed, deck and fence demolition, debris and junk removal, lot clearing and landscape tear-outs in Rochester, Webster, Penfield and Greece, NY. Hauled away.
+```
+**Keywords**
+```
+junk removal Rochester NY, debris removal Rochester NY, shed demolition Rochester NY, deck removal Rochester NY, fence removal Rochester NY, yard debris removal Monroe County, storm debris cleanup Rochester NY, land clearing Rochester NY, lot clearing Monroe County, junk removal Webster NY, junk removal Penfield NY, debris removal Greece NY, landscape tear out Rochester NY
+```
+**Images → Social image** (1200×630: paste this URL, or upload the image file)
+```
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-demolition-debris-junk-removal.jpg
+```
+Image alt text: `Old shed crushed under storm-felled trees, waiting to be cut up and hauled off`
+
+**Links & tags → Canonical URL**
+```
+https://wreckandrefinelandscaping.com/demolition-debris-junk-removal
+```
+**Schema markup**
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Demolition, Debris & Junk Removal",
+      "serviceType": [
+        "Shed, deck and fence demolition",
+        "Debris removal",
+        "Junk removal",
+        "Land and lot clearing",
+        "Landscape tear-outs"
+      ],
+      "description": "The wreck part. Old sheds, decks and fences torn down, storm debris and brush piles cleared, junk loaded up, and all of it hauled away so the property can start over.",
+      "url": "https://wreckandrefinelandscaping.com/demolition-debris-junk-removal",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-demolition-debris-junk-removal.jpg",
+      "provider": {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://wreckandrefinelandscaping.com/#business",
+        "name": "Wreck & Refine Landscape LLC",
+        "url": "https://wreckandrefinelandscaping.com/",
+        "telephone": "+1-585-727-5050",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rochester",
+          "addressRegion": "NY",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        ]
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Monroe County, NY"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Demolition, Debris & Junk Removal",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Shed, deck and fence demolition",
+              "description": "Old sheds, decks, fences and playsets taken apart, loaded up and hauled off."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Debris removal",
+              "description": "Storm debris, brush piles, yard waste and construction leftovers cleared off the property."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Junk removal",
+              "description": "Old furniture, appliances and clutter cleared out of garages, basements, sheds and yards."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Land and lot clearing",
+              "description": "Overgrown lots and wooded edges cleared of brush, small trees and debris."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Landscape tear-outs",
+              "description": "Tired beds, shrubs, stone, timbers and old walks ripped out so the yard can be rebuilt."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://wreckandrefinelandscaping.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://wreckandrefinelandscaping.com/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Demolition, Debris & Junk Removal",
+          "item": "https://wreckandrefinelandscaping.com/demolition-debris-junk-removal"
         }
       ]
     }
@@ -1070,15 +2806,15 @@ Paver Patios & Retaining Walls in Rochester, NY
 ```
 **Content → Description** (145 characters)
 ```
-Paver patios and walkways, flagstone steps, retaining walls and polymeric sand in Rochester and Monroe County, built and cleaned up by the owner.
+Paver patios, walkways, flagstone steps and retaining walls in Rochester, Webster, Fairport, Pittsford and Brighton, NY. Full landscape rebuilds.
 ```
 **Keywords**
 ```
-paver patio Rochester NY, retaining wall contractor Rochester NY, paver walkway Rochester NY, flagstone steps Rochester NY, hardscaping Rochester NY, polymeric sand Monroe County
+paver patio Rochester NY, retaining wall contractor Rochester NY, paver walkway Rochester NY, flagstone steps Rochester NY, hardscaping Rochester NY, polymeric sand Monroe County, paver patio Webster NY, retaining wall Fairport NY, paver walkway Pittsford NY, landscape rebuild Webster NY, hardscaping Brighton NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-patios-pavers-retaining-walls.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-patios-pavers-retaining-walls.jpg
 ```
 Image alt text: `Paver walk curving between block seat walls to the front steps of a stone house`
 
@@ -1102,14 +2838,14 @@ https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls
       ],
       "description": "Hardscape done in the right order: dig out, build and compact the base, then lay it straight. A patio or wall is only as good as what is under it.",
       "url": "https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-patios-pavers-retaining-walls.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-patios-pavers-retaining-walls.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1119,10 +2855,162 @@ https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -1134,10 +3022,162 @@ https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -1219,17 +3259,17 @@ https://wreckandrefinelandscaping.com/patios-pavers-retaining-walls
 ```
 Concrete Driveways in Rochester, NY | Wreck & Refine
 ```
-**Content → Description** (145 characters)
+**Content → Description** (141 characters)
 ```
-Concrete driveways, sidewalks and slabs, gravel driveways and stone pads in Rochester and Monroe County. Owner on every job. Call (585) 727-5050.
+Concrete driveways, sidewalks, slabs, gravel drives and stone pads in Rochester, Webster, Penfield, Greece and Henrietta, NY. (585) 727-5050.
 ```
 **Keywords**
 ```
-concrete driveway Rochester NY, concrete contractor Rochester NY, gravel driveway Rochester NY, concrete sidewalk Rochester NY, concrete slab Monroe County, stone driveway Rochester NY
+concrete driveway Rochester NY, concrete contractor Rochester NY, gravel driveway Rochester NY, concrete sidewalk Rochester NY, concrete slab Monroe County, stone driveway Rochester NY, concrete driveway Webster NY, driveway contractor Penfield NY, gravel driveway Greece NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-concrete-stone-driveways.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-concrete-stone-driveways.jpg
 ```
 Image alt text: `New concrete driveway with a decorative border at a new-build house`
 
@@ -1253,14 +3293,14 @@ https://wreckandrefinelandscaping.com/concrete-stone-driveways
       ],
       "description": "Driveways, walks and pads built on a base that is compacted properly, so they stay flat and drain the way they should.",
       "url": "https://wreckandrefinelandscaping.com/concrete-stone-driveways",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-concrete-stone-driveways.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-concrete-stone-driveways.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1270,10 +3310,162 @@ https://wreckandrefinelandscaping.com/concrete-stone-driveways
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -1285,10 +3477,162 @@ https://wreckandrefinelandscaping.com/concrete-stone-driveways
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -1370,17 +3714,17 @@ https://wreckandrefinelandscaping.com/concrete-stone-driveways
 ```
 Power Washing & Gutter Cleaning in Rochester, NY
 ```
-**Content → Description** (140 characters)
+**Content → Description** (139 characters)
 ```
-Power washing for siding, decks, walks, patios and fences, plus gutter cleanouts and mailbox installs in Rochester, NY. Call (585) 727-5050.
+Power washing for siding, decks, walks, patios and fences, plus gutter cleanouts, in Rochester, Webster, Penfield, Fairport and Greece, NY.
 ```
 **Keywords**
 ```
-power washing Rochester NY, pressure washing Rochester NY, gutter cleaning Rochester NY, deck washing Rochester NY, paver cleaning Rochester NY, mailbox installation Monroe County
+power washing Rochester NY, pressure washing Rochester NY, gutter cleaning Rochester NY, deck washing Rochester NY, paver cleaning Rochester NY, house washing Monroe County, power washing Webster NY, pressure washing Penfield NY, gutter cleaning Fairport NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-property-maintenance.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-property-maintenance.jpg
 ```
 Image alt text: `Power washer writing I am dirty into a grimy concrete walk`
 
@@ -1398,19 +3742,18 @@ https://wreckandrefinelandscaping.com/property-maintenance
       "name": "Property Maintenance",
       "serviceType": [
         "Power washing",
-        "Gutter cleanouts",
-        "Mailbox installs"
+        "Gutter cleanouts"
       ],
       "description": "The jobs that keep a property looking cared for between the big projects, handled by the same crew that does the landscaping.",
       "url": "https://wreckandrefinelandscaping.com/property-maintenance",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-property-maintenance.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-property-maintenance.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1420,10 +3763,162 @@ https://wreckandrefinelandscaping.com/property-maintenance
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -1435,10 +3930,162 @@ https://wreckandrefinelandscaping.com/property-maintenance
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -1464,14 +4111,6 @@ https://wreckandrefinelandscaping.com/property-maintenance
               "@type": "Service",
               "name": "Gutter cleanouts",
               "description": "Gutters and downspouts cleared out so water goes where it should."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Mailbox installs",
-              "description": "Posts set straight and solid with the new box mounted to the right height."
             }
           }
         ]
@@ -1512,17 +4151,17 @@ https://wreckandrefinelandscaping.com/property-maintenance
 ```
 Snow Plowing in Rochester, NY | Wreck & Refine
 ```
-**Content → Description** (138 characters)
+**Content → Description** (143 characters)
 ```
-Residential and commercial snow plowing in Rochester and Monroe County, seasonal or per trip, with shoveling add-ons. Call (585) 727-5050.
+Residential and commercial snow plowing in Rochester, Webster, Penfield, Irondequoit and Greece, NY. Seasonal or per trip. Call (585) 727-5050.
 ```
 **Keywords**
 ```
-snow plowing Rochester NY, snow removal Rochester NY, commercial snow plowing Rochester NY, residential snow plowing Monroe County, driveway plowing Rochester NY, seasonal snow plowing contract Rochester
+snow plowing Rochester NY, snow removal Rochester NY, commercial snow plowing Rochester NY, residential snow plowing Monroe County, driveway plowing Rochester NY, seasonal snow plowing contract Rochester, snow plowing Webster NY, snow removal Penfield NY, snow plowing Irondequoit NY, snow plowing Greece NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/og-snow-plowing.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/og-snow-plowing.jpg
 ```
 Image alt text: `Black pickup with a red Western plow pushing fresh snow off a driveway`
 
@@ -1545,14 +4184,14 @@ https://wreckandrefinelandscaping.com/snow-plowing
       ],
       "description": "Rochester winters, handled. Get on the route for the season or call us per trip, for homes and commercial lots.",
       "url": "https://wreckandrefinelandscaping.com/snow-plowing",
-      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/og-snow-plowing.jpg",
+      "image": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/og-snow-plowing.jpg",
       "provider": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://wreckandrefinelandscaping.com/#business",
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1562,10 +4201,162 @@ https://wreckandrefinelandscaping.com/snow-plowing
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -1577,10 +4368,162 @@ https://wreckandrefinelandscaping.com/snow-plowing
       "areaServed": [
         {
           "@type": "City",
-          "name": "Rochester",
+          "name": "Rochester, NY",
           "containedInPlace": {
-            "@type": "State",
-            "name": "New York"
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Webster, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Penfield, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Fairport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Pittsford, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brighton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Irondequoit, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Greece, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Henrietta, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Perinton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "East Rochester, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Gates, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Chili, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Spencerport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Hilton, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Brockport, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Honeoye Falls, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Mendon, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Rush, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Scottsville, NY",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Monroe County, NY"
           }
         },
         {
@@ -1654,17 +4597,17 @@ https://wreckandrefinelandscaping.com/snow-plowing
 ```
 Landscaping Before & After Photos | Rochester, NY
 ```
-**Content → Description** (154 characters)
+**Content → Description** (149 characters)
 ```
-Real before and after photos from Wreck & Refine jobs around Rochester, NY: cleanups, mulch beds, tree work, lawns, walkways, driveways and power washing.
+Before and after photos from Wreck & Refine jobs around Rochester and Monroe County: landscape rebuilds, cleanups, mulch, tree work, lawns and walls.
 ```
 **Keywords**
 ```
-landscaping before and after Rochester NY, landscaping projects Rochester NY, paver walkway photos, yard cleanup before and after, Wreck & Refine projects
+landscaping before and after Rochester NY, landscaping projects Rochester NY, paver walkway photos, yard cleanup before and after, Wreck & Refine projects, landscape rebuild before and after, Webster NY landscaping projects
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-projects.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-projects.jpg
 ```
 Image alt text: `Finished paver walkway at a Rochester, NY home`
 
@@ -1680,7 +4623,7 @@ https://wreckandrefinelandscaping.com/projects
     {
       "@type": "CollectionPage",
       "name": "Landscaping Before & After Photos | Rochester, NY",
-      "description": "Real before and after photos from Wreck & Refine jobs around Rochester, NY: cleanups, mulch beds, tree work, lawns, walkways, driveways and power washing.",
+      "description": "Before and after photos from Wreck & Refine jobs around Rochester and Monroe County: landscape rebuilds, cleanups, mulch, tree work, lawns and walls.",
       "url": "https://wreckandrefinelandscaping.com/projects",
       "about": {
         "@type": "HomeAndConstructionBusiness",
@@ -1688,7 +4631,7 @@ https://wreckandrefinelandscaping.com/projects
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1698,10 +4641,162 @@ https://wreckandrefinelandscaping.com/projects
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -1740,9 +4835,9 @@ https://wreckandrefinelandscaping.com/projects
 ```
 Get a Landscaping Estimate in Rochester, NY | Wreck & Refine
 ```
-**Content → Description** (155 characters)
+**Content → Description** (150 characters)
 ```
-Request an estimate for landscaping, tree work, patios, driveways, power washing or snow plowing in Rochester and Monroe County. The owner walks every job.
+Free landscaping estimate in Rochester, Webster, Penfield, Fairport, Pittsford and across Monroe County. Tree work, patios, driveways and plowing too.
 ```
 **Keywords**
 ```
@@ -1750,7 +4845,7 @@ landscaping estimate Rochester NY, landscaping quote Rochester NY, hardscape est
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-estimate.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-estimate.jpg
 ```
 Image alt text: `New concrete driveway poured by Wreck & Refine`
 
@@ -1766,7 +4861,7 @@ https://wreckandrefinelandscaping.com/estimate
     {
       "@type": "WebPage",
       "name": "Get a Landscaping Estimate in Rochester, NY | Wreck & Refine",
-      "description": "Request an estimate for landscaping, tree work, patios, driveways, power washing or snow plowing in Rochester and Monroe County. The owner walks every job.",
+      "description": "Free landscaping estimate in Rochester, Webster, Penfield, Fairport, Pittsford and across Monroe County. Tree work, patios, driveways and plowing too.",
       "url": "https://wreckandrefinelandscaping.com/estimate",
       "about": {
         "@type": "HomeAndConstructionBusiness",
@@ -1774,7 +4869,7 @@ https://wreckandrefinelandscaping.com/estimate
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1784,10 +4879,162 @@ https://wreckandrefinelandscaping.com/estimate
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {
@@ -1826,17 +5073,17 @@ https://wreckandrefinelandscaping.com/estimate
 ```
 Contact Wreck & Refine Landscape | Rochester, NY Landscaper
 ```
-**Content → Description** (140 characters)
+**Content → Description** (151 characters)
 ```
-Call or text (585) 727-5050 to reach the owner of Wreck & Refine Landscape, serving homes and businesses across Rochester and Monroe County.
+Call, text or email Wreck & Refine, (585) 727-5050. Owner-operated landscaping for Rochester, Webster, Penfield, Fairport, Pittsford and Monroe County.
 ```
 **Keywords**
 ```
-Wreck & Refine Landscape, Wreck and Refine Landscaping, landscaper near me Rochester NY, contact landscaper Rochester NY
+Wreck & Refine Landscape, Wreck and Refine Landscaping, landscaper near me Rochester NY, contact landscaper Rochester NY, landscaper Webster NY, landscaping company Penfield NY, landscaper Fairport NY
 ```
 **Images → Social image** (1200×630: paste this URL, or upload the image file)
 ```
-https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34545cf6e5494f1d5ab0b9d944ae8494009b6e10/media/og-contact.jpg
+https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@34ee16b8bef634d184da3c7ce16eb67953a0e25b/media/og-contact.jpg
 ```
 Image alt text: `Wreck & Refine bucket truck at sundown`
 
@@ -1852,7 +5099,7 @@ https://wreckandrefinelandscaping.com/contact
     {
       "@type": "ContactPage",
       "name": "Contact Wreck & Refine Landscape | Rochester, NY Landscaper",
-      "description": "Call or text (585) 727-5050 to reach the owner of Wreck & Refine Landscape, serving homes and businesses across Rochester and Monroe County.",
+      "description": "Call, text or email Wreck & Refine, (585) 727-5050. Owner-operated landscaping for Rochester, Webster, Penfield, Fairport, Pittsford and Monroe County.",
       "url": "https://wreckandrefinelandscaping.com/contact",
       "about": {
         "@type": "HomeAndConstructionBusiness",
@@ -1860,7 +5107,7 @@ https://wreckandrefinelandscaping.com/contact
         "name": "Wreck & Refine Landscape LLC",
         "url": "https://wreckandrefinelandscaping.com/",
         "telephone": "+1-585-727-5050",
-        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@ced32c012f49dd641ff0eb1cb8d7aa6531021263/media/emblem.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/systembasedhq-bit/3d@5332af89bdde4207363d926c59237849d350e982/media/emblem.webp",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Rochester",
@@ -1870,10 +5117,162 @@ https://wreckandrefinelandscaping.com/contact
         "areaServed": [
           {
             "@type": "City",
-            "name": "Rochester",
+            "name": "Rochester, NY",
             "containedInPlace": {
-              "@type": "State",
-              "name": "New York"
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Webster, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Penfield, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fairport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Pittsford, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brighton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Irondequoit, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Greece, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Henrietta, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Perinton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "East Rochester, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Gates, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Chili, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Spencerport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Hilton, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Brockport, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Honeoye Falls, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Mendon, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Rush, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Scottsville, NY",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monroe County, NY"
             }
           },
           {

@@ -200,6 +200,33 @@ const PHONE_SMS = '+15857275050'
     pvs.forEach((v) => { v.addEventListener('playing', () => v.classList.add('on')); pio.observe(v) })
   }
 
+  // home slideshow: tabs jump to a kind of work, arrows step through, the counter follows the swipe
+  $$('[data-show]').forEach((sh) => {
+    const tr = sh.querySelector('.show-track'), slides = [...sh.querySelectorAll('.show-slide')]
+    const tabs = [...sh.querySelectorAll('.show-tabs button')], count = sh.querySelector('.show-count')
+    const prev = sh.querySelector('.show-prev'), next = sh.querySelector('.show-next')
+    const pad = (k) => String(k).padStart(2, '0')
+    let cur = 0
+    const step = () => (slides[1] ? slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left : 1)
+    const show = (i) => { cur = i
+      count.textContent = pad(i + 1) + ' / ' + pad(slides.length)
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1
+      const g = slides[i].dataset.group
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.group === g)))
+      const on = tabs.find((t) => t.dataset.group === g), row = on && on.parentElement
+      if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.offsetLeft - row.offsetLeft - 20, behavior: 'smooth' })
+    }
+    const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); tr.scrollTo({ left: i * step(), behavior: reduce || Math.abs(i - cur) > 1 ? 'auto' : 'smooth' }); show(i) }
+    prev.addEventListener('click', () => go(cur - 1)); next.addEventListener('click', () => go(cur + 1))
+    tabs.forEach((t) => t.addEventListener('click', () => go(slides.findIndex((s) => s.dataset.group === t.dataset.group))))
+    tr.addEventListener('keydown', (e) => { if (e.target.type === 'range') return
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1) } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1) } })
+    let t
+    tr.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+      const i = Math.round(tr.scrollLeft / step()); if (i !== cur && slides[i]) show(i) }, 80) }, { passive: true })
+    show(0)
+  })
+
   // full-screen photo viewer: every a.lb on the page, in page order; arrows, swipe, Esc
   const lbs = $$('a.lb')
   if (lbs.length) {

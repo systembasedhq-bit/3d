@@ -596,3 +596,55 @@ h1 .loc{display:block;font:700 13px/1.3 var(--text);font-stretch:normal;letter-s
 .hero .badge{background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .hero .badge img{width:76px;height:76px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
 @media (max-width:600px){.hero .badge{padding:0}.hero .badge img{width:54px;height:54px}}
+
+/* home slideshow: before/after sliders and step sequences, one at a time */
+.show{--stage:min(58svh,560px);margin-top:36px}
+.show-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.show-tabs button{flex:0 0 auto;font:700 14px/1 var(--body);padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-dim);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.show-tabs button:hover{color:var(--ink);border-color:var(--green)}
+.show-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#0c0d0b}
+.show-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:32px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.show-track::-webkit-scrollbar{display:none}
+.show-slide{scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
+.show-slide .figure{display:grid;grid-template-columns:auto minmax(240px,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.show-slide .ba{height:var(--stage);width:auto;max-width:min(100%,960px);max-height:none}
+.show-slide .cap h3{font-size:clamp(30px,3.6vw,50px)}
+.show-slide .figure.steps{display:block}
+.stp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;height:var(--stage);border-radius:6px;overflow:hidden}
+.stp a{position:relative;display:block;overflow:hidden;background:var(--soil3);cursor:zoom-in}
+.stp img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.stp a:hover img{transform:scale(1.04)}
+.stp .lab{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:3px;font:800 14px/1 var(--display);font-stretch:72%;text-transform:uppercase;letter-spacing:.04em;background:rgba(12,13,11,.82);color:var(--ink)}
+.stp .lab.a{background:var(--green);color:#0c0d0b}
+.show-nav{display:flex;align-items:center;gap:16px;margin-top:22px}
+.show-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--soil3);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.show-nav button:hover{background:var(--green);border-color:var(--green);color:#0c0d0b}
+.show-nav button:disabled{opacity:.35;pointer-events:none}
+.show-nav svg{width:22px;height:22px}
+.show-count{font:800 18px/1 var(--display);font-stretch:72%;letter-spacing:.06em;color:var(--ink-dim);min-width:76px;text-align:center}
+@media (max-width:860px){
+  .show{--stage:auto}
+  .show-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .show-tabs::-webkit-scrollbar{display:none}
+  .show-tabs button{white-space:nowrap}
+  .show-slide .figure{display:block}
+  .show-slide .ba{width:100%;height:auto;max-width:none;max-height:64svh;margin:0 auto}
+  .stp{grid-template-columns:1fr 1fr;height:auto}
+  .stp a{aspect-ratio:1}
+  .stp a:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:2/1}
+  .show-nav{justify-content:center}
+}
+/* towns we serve */
+.town-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:28px 0 0}
+.town-list li{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-weight:700;background:var(--soil2)}
+.town-list li span{color:var(--ink-dim);font-weight:400}
+.town-note{color:var(--ink-dim);max-width:80ch;margin:24px 0 0;font-size:15px}
+/* customer video */
+.review .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.review .kick{color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:0 0 12px}
+.review blockquote{margin:20px 0 0;font-size:clamp(19px,1.8vw,24px);line-height:1.45}
+.rv-who{display:flex;flex-direction:column;margin:18px 0 26px}.rv-who span{color:var(--ink-dim);font-size:14px}
+.rv-vid video{width:100%;max-height:78svh;border-radius:8px;background:#000;display:block}
+@media (max-width:860px){.review .in{grid-template-columns:minmax(0,1fr)}.review .rv-vid{order:-1}}
+.ways:not(.w3){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.ways:not(.w3){grid-template-columns:minmax(0,1fr)}}

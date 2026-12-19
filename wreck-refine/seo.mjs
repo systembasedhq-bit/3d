@@ -10,68 +10,73 @@ export const LOC = 'Rochester, NY'
 export const seo = {
   'index.html': {
     title: 'Landscaping in Rochester, NY | Wreck & Refine Landscape',
-    desc: 'Owner-operated landscaping in Rochester, NY: cleanups, mulch, tree work, paver patios, retaining walls, driveways, power washing and snow plowing.',
-    kw: ['landscaping Rochester NY', 'landscaper Rochester NY', 'landscaping company Monroe County', 'yard cleanup Rochester NY', 'mulch installation Rochester NY', 'tree removal Rochester NY', 'paver patio Rochester NY', 'retaining walls Rochester NY', 'snow plowing Rochester NY', 'power washing Rochester NY'],
+    desc: 'Owner-operated landscaping in Rochester, Webster, Penfield, Fairport and Pittsford, NY: cleanups, mulch, tree work, excavating, junk removal, patios and plowing.',
+    kw: ['landscaping Rochester NY', 'landscaper Rochester NY', 'landscaping company Monroe County', 'yard cleanup Rochester NY', 'mulch installation Rochester NY', 'tree removal Rochester NY', 'paver patio Rochester NY', 'retaining walls Rochester NY', 'snow plowing Rochester NY', 'power washing Rochester NY', 'landscaping Webster NY', 'landscaping Penfield NY', 'landscaping Fairport NY', 'landscaping Pittsford NY', 'landscaping Greece NY', 'landscaping Irondequoit NY', 'landscape rebuild Rochester NY', 'landscaper near me'],
     og: 'bed-after', ogAlt: 'Wreck & Refine Landscape logo, slogan and phone number (585) 727-5050 over a finished front bed in Rochester, NY',
     loc: 'Landscaping · Rochester, NY',
   },
   'services.html': {
     title: 'Landscaping Services in Rochester, NY | Wreck & Refine',
-    desc: 'Every Wreck & Refine service in one place: cleanups and mulch, tree work, lawns and drainage, patios and walls, driveways, power washing and snow plowing.',
+    desc: 'Landscaping across Rochester and Monroe County: cleanups, mulch, tree work, excavating, drainage, demo and junk removal, patios, walls, driveways and snow.',
     kw: ['landscaping services Rochester NY', 'hardscaping Rochester NY', 'lawn and landscape services Monroe County', 'property maintenance Rochester NY', 'landscape contractor Rochester NY'],
     og: 'bed-after', ogAlt: 'Front bed rebuilt in black mulch with boulders',
   },
   'landscaping-cleanups.html': {
     title: 'Yard Cleanups & Mulch in Rochester, NY | Wreck & Refine',
-    desc: 'Spring and fall cleanups, mulch, bed edging, weeding, planting, shrub trimming and brush clearing in Rochester, NY. Debris hauled away. Call (585) 727-5050.',
-    kw: ['yard cleanup Rochester NY', 'spring cleanup Rochester NY', 'fall cleanup Rochester NY', 'mulch installation Rochester NY', 'bed edging Rochester NY', 'shrub trimming Rochester NY', 'brush clearing Rochester NY', 'landscaping Monroe County'],
+    desc: 'Yard cleanups, mulch, edging, weeding, planting, shrub trimming and brush clearing in Rochester, Webster, Penfield, Fairport and Pittsford, NY.',
+    kw: ['yard cleanup Rochester NY', 'spring cleanup Rochester NY', 'fall cleanup Rochester NY', 'mulch installation Rochester NY', 'bed edging Rochester NY', 'shrub trimming Rochester NY', 'brush clearing Rochester NY', 'landscaping Monroe County', 'yard cleanup Webster NY', 'mulch Penfield NY', 'fall cleanup Fairport NY', 'landscape cleanup Pittsford NY'],
   },
   'tree-work.html': {
     title: 'Tree Removal & Trimming in Rochester, NY | Wreck & Refine',
-    desc: 'Tree trimming and pruning, tree removal, storm damage cleanup, stump grinding and limb haul-off in Rochester and Monroe County. Call (585) 727-5050.',
-    kw: ['tree removal Rochester NY', 'tree trimming Rochester NY', 'tree service Rochester NY', 'stump grinding Rochester NY', 'storm damage cleanup Rochester NY', 'limb removal Monroe County'],
+    desc: 'Tree removal, trimming, storm cleanup and stump grinding in Rochester, Webster, Irondequoit, Penfield and Greece, NY. Debris hauled off. (585) 727-5050.',
+    kw: ['tree removal Rochester NY', 'tree trimming Rochester NY', 'tree service Rochester NY', 'stump grinding Rochester NY', 'storm damage cleanup Rochester NY', 'limb removal Monroe County', 'tree removal Webster NY', 'tree service Irondequoit NY', 'stump grinding Penfield NY', 'tree trimming Greece NY'],
   },
-  'lawns-grading-drainage.html': {
-    title: 'Sod, Grading & Drainage in Rochester, NY | Wreck & Refine',
-    desc: 'New lawns from sod, hydroseeding or seed and straw, plus topsoil, grading, french drains and catch basins in Rochester, NY. Call (585) 727-5050.',
-    kw: ['sod installation Rochester NY', 'hydroseeding Rochester NY', 'lawn installation Rochester NY', 'yard grading Rochester NY', 'french drain installation Rochester NY', 'yard drainage Rochester NY', 'catch basin installation Monroe County', 'topsoil Rochester NY'],
+  'excavating-drainage-grading.html': {
+    title: 'Excavating, Drainage & Grading in Rochester, NY',
+    desc: 'Excavating, grading, french drains, catch basins, topsoil and new lawns in Rochester, Webster, Penfield, Henrietta and Pittsford, NY. (585) 727-5050.',
+    kw: ['excavating Rochester NY', 'excavation contractor Rochester NY', 'yard grading Rochester NY', 'french drain installation Rochester NY', 'yard drainage Rochester NY', 'catch basin installation Monroe County', 'sod installation Rochester NY', 'hydroseeding Rochester NY', 'topsoil Rochester NY', 'excavating Webster NY', 'yard grading Webster NY', 'french drain Penfield NY', 'drainage contractor Monroe County', 'skid steer work Rochester NY'],
+  },
+  'demolition-debris-junk-removal.html': {
+    title: 'Demolition, Debris & Junk Removal in Rochester, NY',
+    desc: 'Shed, deck and fence demolition, debris and junk removal, lot clearing and landscape tear-outs in Rochester, Webster, Penfield and Greece, NY. Hauled away.',
+    kw: ['junk removal Rochester NY', 'debris removal Rochester NY', 'shed demolition Rochester NY', 'deck removal Rochester NY', 'fence removal Rochester NY', 'yard debris removal Monroe County', 'storm debris cleanup Rochester NY', 'land clearing Rochester NY', 'lot clearing Monroe County', 'junk removal Webster NY', 'junk removal Penfield NY', 'debris removal Greece NY', 'landscape tear out Rochester NY'],
   },
   'patios-pavers-retaining-walls.html': {
     title: 'Paver Patios & Retaining Walls in Rochester, NY',
-    desc: 'Paver patios and walkways, flagstone steps, retaining walls and polymeric sand in Rochester and Monroe County, built and cleaned up by the owner.',
-    kw: ['paver patio Rochester NY', 'retaining wall contractor Rochester NY', 'paver walkway Rochester NY', 'flagstone steps Rochester NY', 'hardscaping Rochester NY', 'polymeric sand Monroe County'],
+    desc: 'Paver patios, walkways, flagstone steps and retaining walls in Rochester, Webster, Fairport, Pittsford and Brighton, NY. Full landscape rebuilds.',
+    kw: ['paver patio Rochester NY', 'retaining wall contractor Rochester NY', 'paver walkway Rochester NY', 'flagstone steps Rochester NY', 'hardscaping Rochester NY', 'polymeric sand Monroe County', 'paver patio Webster NY', 'retaining wall Fairport NY', 'paver walkway Pittsford NY', 'landscape rebuild Webster NY', 'hardscaping Brighton NY'],
   },
   'concrete-stone-driveways.html': {
     title: 'Concrete Driveways in Rochester, NY | Wreck & Refine',
-    desc: 'Concrete driveways, sidewalks and slabs, gravel driveways and stone pads in Rochester and Monroe County. Owner on every job. Call (585) 727-5050.',
-    kw: ['concrete driveway Rochester NY', 'concrete contractor Rochester NY', 'gravel driveway Rochester NY', 'concrete sidewalk Rochester NY', 'concrete slab Monroe County', 'stone driveway Rochester NY'],
+    desc: 'Concrete driveways, sidewalks, slabs, gravel drives and stone pads in Rochester, Webster, Penfield, Greece and Henrietta, NY. (585) 727-5050.',
+    kw: ['concrete driveway Rochester NY', 'concrete contractor Rochester NY', 'gravel driveway Rochester NY', 'concrete sidewalk Rochester NY', 'concrete slab Monroe County', 'stone driveway Rochester NY', 'concrete driveway Webster NY', 'driveway contractor Penfield NY', 'gravel driveway Greece NY'],
   },
   'property-maintenance.html': {
     title: 'Power Washing & Gutter Cleaning in Rochester, NY',
-    desc: 'Power washing for siding, decks, walks, patios and fences, plus gutter cleanouts and mailbox installs in Rochester, NY. Call (585) 727-5050.',
-    kw: ['power washing Rochester NY', 'pressure washing Rochester NY', 'gutter cleaning Rochester NY', 'deck washing Rochester NY', 'paver cleaning Rochester NY', 'mailbox installation Monroe County'],
+    desc: 'Power washing for siding, decks, walks, patios and fences, plus gutter cleanouts, in Rochester, Webster, Penfield, Fairport and Greece, NY.',
+    kw: ['power washing Rochester NY', 'pressure washing Rochester NY', 'gutter cleaning Rochester NY', 'deck washing Rochester NY', 'paver cleaning Rochester NY', 'house washing Monroe County', 'power washing Webster NY', 'pressure washing Penfield NY', 'gutter cleaning Fairport NY'],
   },
   'snow-plowing.html': {
     title: 'Snow Plowing in Rochester, NY | Wreck & Refine',
-    desc: 'Residential and commercial snow plowing in Rochester and Monroe County, seasonal or per trip, with shoveling add-ons. Call (585) 727-5050.',
-    kw: ['snow plowing Rochester NY', 'snow removal Rochester NY', 'commercial snow plowing Rochester NY', 'residential snow plowing Monroe County', 'driveway plowing Rochester NY', 'seasonal snow plowing contract Rochester'],
+    desc: 'Residential and commercial snow plowing in Rochester, Webster, Penfield, Irondequoit and Greece, NY. Seasonal or per trip. Call (585) 727-5050.',
+    kw: ['snow plowing Rochester NY', 'snow removal Rochester NY', 'commercial snow plowing Rochester NY', 'residential snow plowing Monroe County', 'driveway plowing Rochester NY', 'seasonal snow plowing contract Rochester', 'snow plowing Webster NY', 'snow removal Penfield NY', 'snow plowing Irondequoit NY', 'snow plowing Greece NY'],
   },
   'projects.html': {
     title: 'Landscaping Before & After Photos | Rochester, NY',
-    desc: 'Real before and after photos from Wreck & Refine jobs around Rochester, NY: cleanups, mulch beds, tree work, lawns, walkways, driveways and power washing.',
-    kw: ['landscaping before and after Rochester NY', 'landscaping projects Rochester NY', 'paver walkway photos', 'yard cleanup before and after', 'Wreck & Refine projects'],
+    desc: 'Before and after photos from Wreck & Refine jobs around Rochester and Monroe County: landscape rebuilds, cleanups, mulch, tree work, lawns and walls.',
+    kw: ['landscaping before and after Rochester NY', 'landscaping projects Rochester NY', 'paver walkway photos', 'yard cleanup before and after', 'Wreck & Refine projects', 'landscape rebuild before and after', 'Webster NY landscaping projects'],
     og: 'walk-finished', ogAlt: 'Finished paver walkway at a Rochester, NY home',
   },
   'estimate.html': {
     title: 'Get a Landscaping Estimate in Rochester, NY | Wreck & Refine',
-    desc: 'Request an estimate for landscaping, tree work, patios, driveways, power washing or snow plowing in Rochester and Monroe County. The owner walks every job.',
+    desc: 'Free landscaping estimate in Rochester, Webster, Penfield, Fairport, Pittsford and across Monroe County. Tree work, patios, driveways and plowing too.',
     kw: ['landscaping estimate Rochester NY', 'landscaping quote Rochester NY', 'hardscape estimate Monroe County', 'snow plowing quote Rochester NY'],
     og: 'concrete-drive', ogAlt: 'New concrete driveway poured by Wreck & Refine',
   },
   'contact.html': {
     title: 'Contact Wreck & Refine Landscape | Rochester, NY Landscaper',
-    desc: 'Call or text (585) 727-5050 to reach the owner of Wreck & Refine Landscape, serving homes and businesses across Rochester and Monroe County.',
-    kw: ['Wreck & Refine Landscape', 'Wreck and Refine Landscaping', 'landscaper near me Rochester NY', 'contact landscaper Rochester NY'],
+    desc: 'Call, text or email Wreck & Refine, (585) 727-5050. Owner-operated landscaping for Rochester, Webster, Penfield, Fairport, Pittsford and Monroe County.',
+    kw: ['Wreck & Refine Landscape', 'Wreck and Refine Landscaping', 'landscaper near me Rochester NY', 'contact landscaper Rochester NY', 'landscaper Webster NY', 'landscaping company Penfield NY', 'landscaper Fairport NY'],
     og: 'bucket-sunset', ogAlt: 'Wreck & Refine bucket truck at sundown',
   },
 }
@@ -81,7 +86,7 @@ export const pathOf = (file) => (file === 'index.html' ? '/' : '/' + file.replac
 export const urlOf = (file) => SITE + pathOf(file)
 const ID = SITE + '/#business'
 const areaServed = [
-  { '@type': 'City', name: 'Rochester', containedInPlace: { '@type': 'State', name: 'New York' } },
+  ...biz.towns.map((name) => ({ '@type': 'City', name: `${name}, NY`, containedInPlace: { '@type': 'AdministrativeArea', name: 'Monroe County, NY' } })),
   { '@type': 'AdministrativeArea', name: 'Monroe County, NY' },
 ]
 const bizRef = (logo) => ({
