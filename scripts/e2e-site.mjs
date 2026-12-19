@@ -643,6 +643,18 @@ for (const kind of ['desktop', 'phone']) {
       /do not sell/i.test(priv.text),
     '',
   )
+  const phone = await page.evaluate(() => ({
+    footer: document.querySelector('footer a.foot-phone')?.getAttribute('href'),
+    contact: document.querySelector('#inquiry .inq-call a')?.textContent,
+  }))
+  check(
+    'UX-31',
+    `${kind}: business phone in Contact, footer and SMS terms`,
+    phone.footer === 'tel:+17726779221' &&
+      phone.contact === '(772) 677-9221' &&
+      /\(772\) 677-9221/.test(sms),
+    JSON.stringify(phone),
+  )
   check('UX-19', `${kind}: no page errors in find, founder and legal`, !errors.length, errors.join(' | '))
   await ctx.close()
 }

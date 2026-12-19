@@ -26,6 +26,9 @@ export const CONFIG = {
   // 'auto'  = decide from the URL
   FORM_MODE: pick('FORM_MODE', null, 'auto'),
   CONTACT_EMAIL: pick('CONTACT_EMAIL', null, ''),
+  // The System-Based business line, shown in Contact, the footer and the legal pages.
+  // Empty hides it everywhere.
+  PHONE: pick('PHONE', null, '+1 772-677-9221'),
 
   // System-Based Business Community join link (GHL Communities, Skool...). Only set it once
   // the link really works. Empty = the site offers an honest waitlist instead.

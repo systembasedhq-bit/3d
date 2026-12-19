@@ -5,14 +5,20 @@
  * Keep them plain and true. Change the date when the wording changes.
  */
 import { CONFIG } from './config.js'
-import { esc } from './experience/util.js'
+import { esc, phoneParts } from './experience/util.js'
 
 const UPDATED = 'December 18, 2026'
 
-const contact = () =>
-  CONFIG.CONTACT_EMAIL
-    ? `email <a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a> or use the chat on this website`
-    : 'use the chat on this website'
+const contact = () => {
+  const tel = phoneParts(CONFIG.PHONE)
+  const ways = [
+    tel && `call <a href="tel:${esc(tel.href)}">${esc(tel.label)}</a>`,
+    CONFIG.CONTACT_EMAIL &&
+      `email <a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`,
+    'use the chat on this website',
+  ].filter(Boolean)
+  return ways.length > 1 ? ways.slice(0, -1).join(', ') + ' or ' + ways.at(-1) : ways[0]
+}
 
 const sms = () => `
 <article class="legal">

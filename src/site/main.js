@@ -28,7 +28,7 @@ import { SYSTEM_LINES, PACKAGE_FIT, FAQ } from './content.js'
 import { WORK } from './work.js'
 import { createShowcase } from './experience/showcase.js'
 import { webglAvailable, createHero } from './scenes.js'
-import { $, $$, esc, safeUrl, session, REDUCED, scrollToId } from './experience/util.js'
+import { $, $$, esc, safeUrl, session, REDUCED, scrollToId, phoneParts } from './experience/util.js'
 import { getScope, setScope, onScope, toggleService } from './experience/scope-store.js'
 import { track } from './experience/analytics.js'
 import { createDiagnostic } from './experience/diagnostic.js'
@@ -51,6 +51,18 @@ const safe = (fn) => {
 document.documentElement.classList.add('js')
 if (REDUCED) document.documentElement.classList.add('reduced')
 $('#year').textContent = new Date().getFullYear()
+
+/* ---------- business phone (CONFIG.PHONE): Contact and footer ---------- */
+{
+  const tel = phoneParts(CONFIG.PHONE)
+  $$('[data-phone]').forEach((a) => {
+    if (!tel) return
+    a.href = 'tel:' + tel.href
+    a.textContent = tel.label
+    a.hidden = false
+  })
+  $$('[data-phone-wrap]').forEach((w) => (w.hidden = !tel))
+}
 
 /* ---------- Commercial decisions: approved vs proposed ---------- */
 const showValue = (dec) => dec && dec.value != null && (dec.approved || CONFIG.SHOW_PROPOSED)
@@ -331,7 +343,9 @@ $('#compare-btn').addEventListener('click', (e) => {
 
 $('#comp-list').innerHTML = SYSTEMS.map(
   (s) =>
-    `<fieldset class="comp-group" id="cg-${s.code}"><legend>${esc(s.name)}</legend><p class="cg-line">${esc(SYSTEM_LINES[s.code])}</p>${servicesOf(s.code)
+    `<fieldset class="comp-group" id="cg-${s.code}"><legend>${esc(s.name)}</legend><p class="cg-line">${esc(SYSTEM_LINES[s.code])}</p>${servicesOf(
+      s.code,
+    )
       .map(
         (
           v,

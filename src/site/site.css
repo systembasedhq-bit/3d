@@ -7282,3 +7282,20 @@ footer .legal-links a {
     transform: none;
   }
 }
+
+/* business phone: Contact and footer */
+.inq-call {
+  margin-top: 14px;
+  color: var(--text);
+}
+.inq-call a {
+  color: var(--head);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+footer .foot-phone {
+  color: var(--head);
+  white-space: nowrap;
+}

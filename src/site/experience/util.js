@@ -49,3 +49,15 @@ export const uid = () =>
     0,
     36,
   )
+
+/** '+1 772-677-9221' → { href: '+17726779221', label: '(772) 677-9221' }; null when empty */
+export function phoneParts(raw = '') {
+  const digits = String(raw).replace(/\D/g, '')
+  if (digits.length < 10) return null
+  const us = digits.length === 10 ? '1' + digits : digits
+  const label =
+    us.length === 11 && us[0] === '1'
+      ? `(${us.slice(1, 4)}) ${us.slice(4, 7)}-${us.slice(7)}`
+      : String(raw).trim()
+  return { href: '+' + us, label }
+}

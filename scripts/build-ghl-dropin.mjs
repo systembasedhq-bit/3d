@@ -67,6 +67,7 @@ const snippet = `<!--
     FORM_MODE: 'auto',   // 'relay' | 'ghl' | 'auto' (decides from the URL)
     BOOKING_URL: '',     // GHL calendar booking link, shown after an inquiry is sent
     CONTACT_EMAIL: '',   // shown on the privacy and SMS pages, and if online sending isn't switched on yet
+    PHONE: '+1 772-677-9221', // business line: Contact, footer, privacy and SMS pages. Blank hides it
     PORTRAIT_URL: '',    // Luke's photo for the founder section (an https image link). Blank = monogram
     SHOW_PROPOSED: false, // keep false until the owner approves prices in the catalog
     CHAT_WIDGET_ID: '6b1da8640101dca0e4764eb0', // GHL chat widget id. Loaded once by this block; do not paste the widget code too
