@@ -183,6 +183,23 @@ const PHONE_SMS = '+15857275050'
     $$('.band .head2, .bas > .figure, .pairs > .figure, .gal figure, .svcs article, .catcard, .others a, .how > div, .winter .in > div, .faq > div').forEach((el) => { el.classList.add('rv'); stage(el) })
   }
 
+  // panel background videos: load only when the panel comes into view, pick the cut for the screen shape,
+  // pause when it leaves. Reduced-motion visitors keep the photo.
+  const pvs = $$('.panel video.pv')
+  if (pvs.length && 'IntersectionObserver' in window && !reduce) {
+    const pio = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target
+      if (e.isIntersecting) {
+        if (!v.getAttribute('src')) {
+          const k = matchMedia('(max-aspect-ratio: 4/5)').matches ? 'Tall' : 'Land'
+          v.poster = v.dataset['poster' + k]; v.src = v.dataset['src' + k]
+        }
+        const pr = v.play(); if (pr) pr.catch(() => {})
+      } else v.pause()
+    }), { threshold: 0.2 })
+    pvs.forEach((v) => { v.addEventListener('playing', () => v.classList.add('on')); pio.observe(v) })
+  }
+
   // full-screen photo viewer: every a.lb on the page, in page order; arrows, swipe, Esc
   const lbs = $$('a.lb')
   if (lbs.length) {
